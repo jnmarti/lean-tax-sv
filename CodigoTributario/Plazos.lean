@@ -38,12 +38,21 @@ private def buscarDesde (calendario : Calendario) (inicio : Day.Offset)
     let porRevisar := (calendario.hasta.toEpochDay.toInt - inicio.toInt + 1).toNat
     buscarHabil calendario inicio habilesPrevios porRevisar
 
-/-- Art. 10(a). Cuenta desde el día siguiente a la notificación del acto administrativo.
-`none` indica un plazo de cero días o cobertura insuficiente del calendario. -/
-def vencimientoDiasHabiles (calendario : Calendario) (notificacion : PlainDate) :
+private def contarHabiles (calendario : Calendario) (inicio : Day.Offset) :
     Nat → Option PlainDate
   | 0 => none
-  | diasPrevios + 1 => buscarDesde calendario (notificacion.toEpochDay + 1) diasPrevios
+  | diasPrevios + 1 => buscarDesde calendario inicio diasPrevios
+
+/-- Cuenta días hábiles con inclusión de la fecha indicada si ella es hábil. -/
+def vencimientoDiasHabilesDesde (calendario : Calendario) (inicio : PlainDate) (dias : Nat) :
+    Option PlainDate :=
+  contarHabiles calendario inicio.toEpochDay dias
+
+/-- Art. 10(a). Cuenta desde el día siguiente a la notificación del acto administrativo.
+`none` indica un plazo de cero días o cobertura insuficiente del calendario. -/
+def vencimientoDiasHabiles (calendario : Calendario) (notificacion : PlainDate) (dias : Nat) :
+    Option PlainDate :=
+  contarHabiles calendario (notificacion.toEpochDay + 1) dias
 
 /-- Art. 10(b). Fecha equivalente en el mes de vencimiento, con ajuste al último día
 si ese mes carece del día equivalente. El mes de destino se calcula desde la fecha inicial. -/
@@ -88,12 +97,12 @@ del mes identifica el mismo período. -/
 def vencimientoPagoACuenta152 (calendario : Calendario) (mesLiquidado : PlainDate) :
     Option PlainDate :=
   let finDeMes := mesLiquidado.withDaysClip 31
-  buscarDesde calendario (finDeMes.toEpochDay + 1) 9
+  vencimientoDiasHabiles calendario finDeMes 10
 
 /-- Art. 270, inciso primero. Plazo de Tesorería para iniciar el cobro de deuda firme. -/
 def vencimientoInicioCobro270 (calendario : Calendario) (recepcion : PlainDate) :
     Option PlainDate :=
-  buscarDesde calendario (recepcion.toEpochDay + 1) 29
+  vencimientoDiasHabiles calendario recepcion 30
 
 /-- La presentación cumple el límite superior del plazo si ocurre a más tardar el día
 calculado de vencimiento. La validez del emplazamiento, el pago y los demás requisitos

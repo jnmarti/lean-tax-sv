@@ -87,7 +87,7 @@ def reglasTituloII : List Regla := [
   reglaSi "44" .determina "adquirente o sucesor enumerado" ["deuda o incumplimiento tributario del anterior propietario"]
     "Responde solidariamente con el anterior propietario sujeto a los límites aplicables",
   reglaSi "45" .determina "intermediario del art. 41" ["mandante no pagó el IVA de la operación efectuada por su cuenta"]
-    "El intermediario responde solidariamente por el IVA de la operación",
+    "El intermediario responde subsidiariamente por el IVA de la operación y puede repetir lo pagado",
   reglaSi "46" .permite "heredero o legatario" ["impuesto sobre la renta adeudado por sucesión", "interés fiscal garantizado"]
     "Pedir la distribución a prorrata de sus derechos sucesorios",
   reglaSi "47" .determina "agente" ["designación legal o administrativa de retención o percepción"]

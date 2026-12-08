@@ -92,3 +92,82 @@ example : multaCumplimientoTardio262A 11 1000 100 = some 500 := by decide
     throw (IO.userError "No se pudo recuperar la primera línea del artículo 10")
   unless (leerFuente 9664 1).any (·.startsWith "FIN DE NOTA") do
     throw (IO.userError "La transcripción incorporada en Lean debe llegar a la nota final")
+
+private def datosMulta (patrimonioAjustado : DatoMulta) : ConceptoMulta → DatoMulta
+  | .salarioMinimoMensual => .conocido 1000
+  | .patrimonioAjustado => patrimonioAjustado
+  | .montoRetenidoNoEnterado => .conocido 900
+  | .diasDeAtraso => .conocido 300
+  | _ => .desconocido
+
+#eval show IO Unit from do
+  unless articulado.size == indice.size do
+    throw (IO.userError "El articulado debe incluir cada artículo del índice")
+  for entrada in articulado do
+    let some localizador := buscarArticulo entrada.articulo
+      | throw (IO.userError s!"Artículo estructurado sin índice: {repr entrada.articulo}")
+    unless entrada.clausulas[0]?.any (·.tramo.primeraLinea == localizador.linea) do
+      throw (IO.userError s!"Inicio de artículo incorrecto: {repr entrada.articulo}")
+    for (clausula, posicion) in entrada.clausulas.toList.zipIdx do
+      unless clausula.ordinal == posicion + 1 &&
+          (clausula.padre.all fun padre => padre > 0 && padre < clausula.ordinal) do
+        throw (IO.userError s!"Ordinal o padre inválido: {repr entrada.articulo}/{clausula.ordinal}")
+  let mut siguiente := 1
+  for parte in partesDocumento do
+    unless parte.primeraLinea == siguiente && parte.primeraLinea ≤ parte.ultimaLinea do
+      throw (IO.userError s!"Solapamiento o salto en la línea {siguiente}")
+    siguiente := parte.ultimaLinea + 1
+  let reconstruido := String.intercalate "\n" (partesDocumento.filterMap ParteFuente.texto)
+  unless siguiente == cantidadLineasFuente + 1 && reconstruido == textoFuente do
+    throw (IO.userError "La partición debe reconstruir exactamente la transcripción")
+  unless (buscarClausula ⟨ct "114", 15⟩).map ClausulaFuente.padre == some (some 2) do
+    throw (IO.userError "El numeral 11 pertenece al literal a) del art. 114")
+  unless (buscarClausula ⟨ct "23", 12⟩).any (fun c => c.tramo.primeraPagina == 8 && c.tramo.ultimaPagina == 9) do
+    throw (IO.userError "Un párrafo partido por el salto de página debe conservarse unido")
+  unless (buscarArticuloFuente (ct "218")).any
+      (fun a => a.clausulas.any fun c => c.forma == .literal "f" && c.tramo.primeraLinea == 7017) do
+    throw (IO.userError "El literal 218(f) debe seguir vinculado al Código tras las notas de otros decretos")
+  unless (textoDeClausula ⟨⟨730, "1"⟩, 1⟩).any (·.startsWith "Art. 1.- Suspéndase") do
+    throw (IO.userError "El texto de la nota del D.L. 730 debe consultarse independientemente")
+  for multa in multas do
+    unless (buscarClausula multa.fuente).isSome && multa.referenciasAdicionales.all
+        (fun ordinal => (buscarClausula ⟨multa.fuente.articulo, ordinal⟩).isSome) do
+      throw (IO.userError s!"Multa sin fuente: {repr multa.fuente}")
+  for plazo in plazosPorClausula do
+    unless (buscarClausula plazo.fuente).isSome && plazo.referenciasAdicionales.all
+        (fun ordinal => (buscarClausula ⟨plazo.fuente.articulo, ordinal⟩).isSome) do
+      throw (IO.userError s!"Plazo sin fuente: {repr plazo.fuente}")
+
+#eval show IO Unit from do
+  let some multa := (multasDe (ct "241-A")).head?
+    | throw (IO.userError "Falta la multa del artículo 241-A")
+  let monto (valor : DatoMulta) := (multa.importe (datosMulta valor)).map ImporteMulta.minimo
+  unless monto (.conocido 100000) == some 4000 && monto (.conocido 2000000) == some 10000 &&
+      monto .noDeterminable == some 9000 && monto .desconocido == none do
+    throw (IO.userError "La multa del art. 241-A debe distinguir porcentaje, piso y falta legal de balance")
+  unless multa.evaluar (fun _ => none) (datosMulta (.conocido 100000)) == .supuestoPendiente do
+    throw (IO.userError "Los datos monetarios conocidos no bastan para establecer el incumplimiento")
+  let some banda := (multasDe (ct "242")).find? (fun multa => multa.fuente.ordinal == 8)
+    | throw (IO.userError "Falta la banda del art. 242(c)(4)")
+  unless banda.importe (datosMulta .desconocido) == some ⟨9000, 16000, .caso⟩ do
+    throw (IO.userError "La multa del art. 242(c)(4) debe conservar ambos límites")
+  let some tope := (multasDe (ct "242")).find? (fun multa => multa.fuente.ordinal == 5)
+    | throw (IO.userError "Falta la multa del art. 242(c)(1)")
+  unless (tope.importe (datosMulta .desconocido)).map ImporteMulta.minimo == some 20000 do
+    throw (IO.userError "El incremento por atraso debe quedar limitado a veinte salarios")
+  let some retencion := (multasDe (ct "246")).head?
+    | throw (IO.userError "Falta la multa del art. 246(a)")
+  unless (retencion.importe (datosMulta .desconocido)).map ImporteMulta.minimo == some 980 do
+    throw (IO.userError "El mínimo de retenciones debe aplicarse en colones")
+
+example : (FormaPlazo.calendario 2 .fecha).calcular date("2010-10-01") =
+    some date("2010-10-02") := by decide
+
+example : (FormaPlazo.habiles 1 .fecha).calcular date("2010-10-04") (some calendario) =
+    some date("2010-10-04") := by decide
+
+example : (FormaPlazo.habiles 1 .diaSiguiente).calcular date("2010-10-04") (some calendario) =
+    some date("2010-10-05") := by decide
+
+example : (FormaPlazo.finMesPosterior 2).calcular date("2010-01-15") =
+    some date("2010-03-31") := by decide
