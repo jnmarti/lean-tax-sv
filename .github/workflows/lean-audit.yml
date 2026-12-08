@@ -39,8 +39,6 @@ jobs:
         run: |
           lake exe auditar --json > "$RUNNER_TEMP/lean-audit.json"
           jq . "$RUNNER_TEMP/lean-audit.json"
-      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
-        with:
-          name: lean-audit-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/lean-audit.json
-          if-no-files-found: error
+          printf '%s\n' LEAN_TAX_AUDIT_BEGIN
+          base64 --wrap=120 "$RUNNER_TEMP/lean-audit.json"
+          printf '%s\n' LEAN_TAX_AUDIT_END

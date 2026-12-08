@@ -23,47 +23,40 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      # This workflow lives on the default branch. It treats artifacts from PR code
-      # as data and never checks out or runs code from the audited revision.
-      - name: Locate the report artifact
-        id: artifact
-        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
-        with:
-          script: |
-            const run = context.payload.workflow_run;
-            const name = `lean-audit-${run.run_attempt}`;
-            const {data} = await github.rest.actions.listWorkflowRunArtifacts({
-              ...context.repo, run_id: run.id, name,
-            });
-            const artifact = data.artifacts.find(item =>
-              item.name === name && !item.expired && item.size_in_bytes <= 1024 * 1024);
-            if (artifact) core.setOutput('name', name);
-      - name: Download the report artifact
-        if: steps.artifact.outputs.name != ''
-        continue-on-error: true
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
-        with:
-          name: ${{ steps.artifact.outputs.name }}
-          path: ${{ runner.temp }}/lean-audit-comment
-          github-token: ${{ github.token }}
-          run-id: ${{ github.event.workflow_run.id }}
+      # This workflow lives on the default branch and reads the report as data.
+      # It never checks out or runs code from the audited revision.
       - name: Publish the report
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
           script: |
-            const fs = require('node:fs');
-            const path = require('node:path');
             const run = context.payload.workflow_run;
             const repo = context.repo;
             const sha = run.head_sha;
             const runUrl = `${context.serverUrl}/${repo.owner}/${repo.repo}/actions/runs/${run.id}`;
             const marker = '<!-- lean-tax-audit -->';
-            const file = path.join(process.env.RUNNER_TEMP, 'lean-audit-comment', 'lean-audit.json');
             let report;
             try {
-              const stat = fs.lstatSync(file);
-              if (!stat.isFile() || stat.size > 1024 * 1024) throw Error('Unexpected report file');
-              const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+              const {data: attempt} = await github.request(
+                'GET /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/jobs',
+                {...repo, run_id: run.id, attempt_number: run.run_attempt},
+              );
+              const job = attempt.jobs.find(job => job.name === 'audit');
+              if (!job) throw Error('Missing audit job');
+              const {data: rawLog} = await github.request(
+                'GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs', {...repo, job_id: job.id},
+              );
+              const log = Buffer.from(rawLog).toString('utf8');
+              if (Buffer.byteLength(log, 'utf8') > 8 * 1024 * 1024) throw Error('Oversized audit log');
+              const lines = log.split(/\r?\n/).map(line => line.replace(/^\d{4}-\d{2}-\d{2}T\S+ /, ''));
+              const start = lines.indexOf('LEAN_TAX_AUDIT_BEGIN');
+              const end = lines.indexOf('LEAN_TAX_AUDIT_END');
+              if (start < 0 || end <= start || lines.lastIndexOf('LEAN_TAX_AUDIT_BEGIN') !== start ||
+                  lines.lastIndexOf('LEAN_TAX_AUDIT_END') !== end) throw Error('Missing or ambiguous audit result');
+              const encoded = lines.slice(start + 1, end).join('');
+              if (encoded.length > 1024 * 1024 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {
+                throw Error('Invalid report encoding');
+              }
+              const data = JSON.parse(Buffer.from(encoded, 'base64').toString('utf8'));
               const isTextList = value => Array.isArray(value) && value.every(item =>
                 typeof item === 'string' && item.trim().length > 0);
               if (!Number.isSafeInteger(data.total) || data.total < 0 ||
