@@ -97,23 +97,30 @@ def normasCuantiaRenta : List NormaCuantiaRenta := [
 private def diferenciasEntre (primera segunda : NormaCuantiaRenta) (restricciones : Condicion)
     (preferencias : List Preferencia) :
     List ChoqueCuantiaRenta :=
-  if primera.magnitud != segunda.magnitud then [] else
-    let condiciones := Condicion.y restricciones (.y primera.supuesto (.y segunda.supuesto
-      (sinPreferenciaDecisiva preferencias primera.fuente segunda.fuente)))
-    match buscarAsignacion condiciones with
-    | none => []
-    | some hechos => primera.tramos.flatMap fun tramoPrimero =>
-        segunda.tramos.filterMap fun tramoSegundo => do
-          let entrada ← if tramoPrimero.difiere tramoSegundo 100000 then some 100000
-            else tramoPrimero.testigo tramoSegundo
-          return ⟨primera.fuente, segunda.fuente, primera.magnitud, hechos, entrada,
-            tramoPrimero.formula.enColones entrada, tramoSegundo.formula.enColones entrada⟩
+  let condiciones := Condicion.y restricciones (.y primera.supuesto (.y segunda.supuesto
+    (sinPreferenciaDecisiva preferencias primera.fuente segunda.fuente)))
+  match buscarAsignacion condiciones with
+  | none => []
+  | some hechos => primera.tramos.flatMap fun tramoPrimero =>
+      segunda.tramos.filterMap fun tramoSegundo => do
+        let entrada ← if tramoPrimero.difiere tramoSegundo 100000 then some 100000
+          else tramoPrimero.testigo tramoSegundo
+        return ⟨primera.fuente, segunda.fuente, primera.magnitud, hechos, entrada,
+          tramoPrimero.formula.enColones entrada, tramoSegundo.formula.enColones entrada⟩
+
+/-- Un resultado por cada par de reglas con la misma base y efecto. Un resultado vacío
+indica que ningún tramo del par produjo una diferencia bajo sus supuestos comunes. -/
+def compararParesCuantiaRenta (normas : List NormaCuantiaRenta) (restricciones : Condicion := .siempre)
+    (preferencias : List Preferencia := []) : List (List ChoqueCuantiaRenta) :=
+  match normas with
+  | [] => []
+  | primera :: demas =>
+    let comparables := demas.filter (·.magnitud == primera.magnitud)
+    comparables.map (fun segunda => diferenciasEntre primera segunda restricciones preferencias) ++
+      compararParesCuantiaRenta demas restricciones preferencias
 
 def buscarDiferenciasRenta (normas : List NormaCuantiaRenta) (restricciones : Condicion := .siempre)
     (preferencias : List Preferencia := []) : List ChoqueCuantiaRenta :=
-  match normas with
-  | [] => []
-  | primera :: demas => demas.flatMap (fun segunda => diferenciasEntre primera segunda restricciones preferencias) ++
-      buscarDiferenciasRenta demas restricciones preferencias
+  (compararParesCuantiaRenta normas restricciones preferencias).flatten
 
 end CodigoTributario

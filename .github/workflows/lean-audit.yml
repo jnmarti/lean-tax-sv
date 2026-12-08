@@ -1,0 +1,46 @@
+name: Lean tax audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+      - name: Verify source indexes
+        run: |
+          python3 herramientas/generar_indice.py --verificar
+          python3 herramientas/generar_clausulas.py --verificar
+          python3 herramientas/generar_remisiones.py --verificar
+          python3 herramientas/generar_renta.py --verificar
+          python3 herramientas/generar_cruces_renta.py --verificar
+      - name: Build and run regression examples
+        run: |
+          lake build CodigoTributario auditar
+          lake env lean Ejemplos.lean
+      - name: Run the legal audit
+        run: |
+          lake exe auditar --json > "$RUNNER_TEMP/lean-audit.json"
+          jq . "$RUNNER_TEMP/lean-audit.json"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: lean-audit-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lean-audit.json
+          if-no-files-found: error

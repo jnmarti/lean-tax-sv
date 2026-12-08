@@ -73,6 +73,12 @@ open CodigoTributario
 
 La transcripción y su índice cubren toda la edición. La verificación lógica cubre los supuestos, las relaciones de precedencia y las consecuencias formalizadas. Las cláusulas pendientes de formalizar y las reformas posteriores quedan fuera de esa verificación. `lake exe auditar --estricto` devuelve 1 cuando hay hallazgos bajo sus comprobaciones actuales.
 
+## Integración continua
+
+GitHub Actions ejecuta la auditoría en cada actualización de `main` y al abrir, actualizar o reabrir un pull request. El informe se publica en un comentario del commit o del pull request. Las ejecuciones siguientes actualizan el comentario correspondiente. El flujo que publica los comentarios debe estar en la rama predeterminada del repositorio.
+
+Cada remisión, número de artículo normalizado, par comparable de mandatos o de cuantías y caso de multa evaluado cuenta como una aserción. El informe presenta un testigo por aserción fallida y distingue las observaciones que requieren revisión, como las diferencias entre versiones de un artículo. El total excluye las pruebas de regresión y las verificaciones de generación de archivos. CI falla cuando no puede completar esas verificaciones o ejecutar el auditor. Los hallazgos jurídicos se informan en el comentario y en el artefacto JSON que también se puede generar con `lake exe auditar --json`. [Flujo de auditoría](.github/workflows/lean-audit.yml) · [Flujo de publicación](.github/workflows/lean-audit-comment.yml)
+
 ## Verificación
 
 Ejecute estos comandos desde la raíz del repositorio con `elan` y Python 3 instalados.

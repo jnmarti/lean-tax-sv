@@ -1,6 +1,8 @@
 import CodigoTributario.Renta.Auditoria
+import Lean.Data.Json
 
 open CodigoTributario CodigoTributario.Auditoria
+open Lean (Json toJson)
 
 private def nombreDecreto (decreto : Nat) : String :=
   match decreto with
@@ -34,96 +36,94 @@ private def magnitud (concepto : MagnitudRenta) : String :=
   | .cargaFinalDeposito => "carga definitiva sobre el interés de un depósito"
   | otro => reprStr otro
 
-private def mostrarHechos (hechos : Asignacion) (relevantes : List String) : IO Unit := do
-  for (hecho, valor) in hechos do
-    if relevantes.contains hecho then
-      let estado := if valor then "sí" else "no"
-      IO.println s!"    {estado} · {hecho}"
+private def describirHechos (hechos : Asignacion) (relevantes : List String) : String :=
+  let seleccion := hechos.filterMap fun (hecho, valor) =>
+    if relevantes.contains hecho then some s!"{hecho} ({if valor then "sí" else "no"})" else none
+  if seleccion.isEmpty then "" else s!" Supuesto del testigo — {String.intercalate "; " seleccion}."
 
-private def informeRenta : IO Nat := do
-  IO.println "Ley de Impuesto sobre la Renta y cruces con el Código Tributario"
-  IO.println s!"Remisiones adicionales verificadas ({remisionesRenta.length})"
-  for hallazgo in hallazgosRemisionesRenta do
-    IO.println (describirRemision hallazgo)
-  for (primera, segunda) in numeracionesRepetidasRenta do
-    IO.println s!"Numeración repetida en la edición. {describirUbicacion ⟨primera, 1⟩} y {describirUbicacion ⟨segunda, 1⟩}."
-  for articulo in derogatoriasConTextoPosterior do
-    IO.println s!"Revisar secuencia de reformas de {describirArticulo articulo}. Figura en la derogación del CT art. 281(a) y la compilación posterior contiene texto."
-  let conductas := choquesRenta
-  IO.println s!"Pares de mandatos contrapuestos para revisar ({conductas.length})"
-  for hallazgo in conductas do
-    IO.println s!"  {describirUbicacion hallazgo.obligacion} y {describirUbicacion hallazgo.prohibicion}"
-    let normas := normasConductaRenta.filter (fun norma =>
-      norma.fuente == hallazgo.obligacion || norma.fuente == hallazgo.prohibicion)
-    mostrarHechos hallazgo.hechos (normas.flatMap (·.supuesto.atomos))
-  let cuantias := diferenciasRenta
-  let mut pares : List (ClausulaId × ClausulaId) := []
-  IO.println s!"Intersecciones de tramos con cuantías distintas ({cuantias.length})"
-  for hallazgo in cuantias do
-    let par := (hallazgo.primera, hallazgo.segunda)
-    if !pares.contains par then
-      pares := par :: pares
-      let entrada := Rat.normalize (Int.ofNat hallazgo.entrada) 100
-      IO.println s!"  {magnitud hallazgo.magnitud} con base de ¢{entrada}"
-      IO.println s!"    {describirUbicacion hallazgo.primera} arroja ¢{hallazgo.importePrimera}."
-      IO.println s!"    {describirUbicacion hallazgo.segunda} arroja ¢{hallazgo.importeSegunda}."
-      if hallazgo.primera == ⟨lisr "35", 1⟩ && hallazgo.segunda == ⟨lisr "35", 2⟩ then
-        IO.println "    El D.L. 957 de 2011 derogó el segundo inciso a partir del ejercicio 2012 y sustituyó la tabla del art. 37 por una en dólares."
-      let normas := normasCuantiaRenta.filter fun norma => norma.magnitud == hallazgo.magnitud &&
-        (norma.fuente == hallazgo.primera || norma.fuente == hallazgo.segunda)
-      mostrarHechos hallazgo.hechos (normas.flatMap (·.supuesto.atomos))
-  for salto in saltosTabla37 do
+private def describirConducta (normas : NormaConducta × NormaConducta) (hallazgo : ChoqueConducta) : String :=
+  let hechos := describirHechos hallazgo.hechos (normas.1.supuesto.atomos ++ normas.2.supuesto.atomos)
+  s!"Mandatos contrapuestos sobre {hallazgo.conducta.acto}. Lo exige {describirUbicacion hallazgo.obligacion} y lo excluye {describirUbicacion hallazgo.prohibicion}.{hechos}"
+
+private def describirCuantia (hallazgo : ChoqueCuantiaRenta) : String :=
+  let entrada := Rat.normalize (Int.ofNat hallazgo.entrada) 100
+  let normas := normasCuantiaRenta.filter fun norma => norma.magnitud == hallazgo.magnitud &&
+    (norma.fuente == hallazgo.primera || norma.fuente == hallazgo.segunda)
+  let hechos := describirHechos hallazgo.hechos (normas.flatMap (·.supuesto.atomos))
+  let vigencia := if hallazgo.primera == ⟨lisr "35", 1⟩ && hallazgo.segunda == ⟨lisr "35", 2⟩ then
+      " El D.L. 957 de 2011 derogó el segundo inciso a partir del ejercicio 2012 y sustituyó la tabla del art. 37 por una en dólares."
+    else ""
+  s!"Cuantías distintas para {magnitud hallazgo.magnitud} sobre ¢{entrada}. {describirUbicacion hallazgo.primera} arroja ¢{hallazgo.importePrimera} y {describirUbicacion hallazgo.segunda} arroja ¢{hallazgo.importeSegunda}.{hechos}{vigencia}"
+
+private def comprobarMulta (caso : String) (resultado : Option ResultadoComparacion) :
+    Except String (Option String) :=
+  match resultado with
+  | some .bandasConInterseccion => .ok none
+  | some (.discrepancia hallazgo) =>
+    .ok (some s!"{caso} {describirUbicacion hallazgo.primera} arroja ¢{hallazgo.importePrimera.minimo} y {describirUbicacion hallazgo.segunda} arroja ¢{hallazgo.importeSegunda.minimo}.")
+  | otro => .error s!"No se pudo evaluar la comparación de multas. {caso} {repr otro}"
+
+private def observaciones : List String :=
+  let sanciones := supuestosSancionRepetidos.map fun coincidencia =>
+    let fuentes := String.intercalate " y " (coincidencia.fuentes.map describirUbicacion)
+    s!"Supuesto de sanción con redacción repetida. «{coincidencia.supuesto}», en {fuentes}."
+  let derogatorias := derogatoriasConTextoPosterior.map fun articulo =>
+    s!"Revisar secuencia de reformas de {describirArticulo articulo}. Figura en la derogación del CT art. 281(a) y la compilación posterior contiene texto."
+  let saltos := saltosTabla37.map fun salto =>
     let anterior := Rat.normalize (Int.ofNat salto.baseAnterior) 100
     let siguiente := Rat.normalize (Int.ofNat salto.baseSiguiente) 100
-    IO.println s!"Salto en la tabla del art. 37 LISR. Al pasar de base ¢{anterior} a ¢{siguiente}, el impuesto pasa de ¢{salto.impuestoAnterior} a ¢{salto.impuestoSiguiente}."
-  let multas ← match compararOmisionAnticipo 0 (some true) with
-    | some (.discrepancia hallazgo) => do
-      IO.println "Multas por omitir la declaración del anticipo con ¢0 por enterar, si ambas normas fueran aplicables y fijaran una sola multa."
-      IO.println s!"  {describirUbicacion hallazgo.primera} arroja ¢{hallazgo.importePrimera.minimo}."
-      IO.println s!"  {describirUbicacion hallazgo.segunda} arroja ¢{hallazgo.importeSegunda.minimo}."
-      pure 1
-    | _ => pure 0
-  return hallazgosRemisionesRenta.length + numeracionesRepetidasRenta.length + conductas.length + pares.length + multas
+    s!"Salto en la tabla del art. 37 LISR. Al pasar de base ¢{anterior} a ¢{siguiente}, el impuesto pasa de ¢{salto.impuestoAnterior} a ¢{salto.impuestoSiguiente}."
+  sanciones ++ derogatorias ++ saltos
+
+private def alcance := "Compilaciones históricas de la OEA con corte de publicación del 21 de diciembre de 2009 (CT hasta D.L. 233 y LISR hasta D.L. 236). Las cuantías conservan su unidad de origen. El tipo legal es de ¢8.75 por US$1 (D.L. 201, art. 1)."
+
+private structure Informe where
+  total : Nat
+  hallazgos : List String
+
+private def auditar : Except String Informe := do
+  let remisiones := (remisionesExpresas ++ remisionesRenta).map fun remision =>
+    remision.verificar.map describirRemision
+  let numeros := gruposNumeracionRenta.map fun grupo =>
+    if grupo.length ≤ 1 then none else
+      some s!"Numeración repetida en la edición. {String.intercalate " y " (grupo.map fun articulo => describirUbicacion ⟨articulo, 1⟩)}."
+  let mandatos := (paresConductaComparables normasConductaRenta).map fun par =>
+    (buscarChoqueConducta par.1 par.2 coherenciaCasoRenta preferenciasConductaRenta).map (describirConducta par)
+  let cuantias := (compararParesCuantiaRenta normasCuantiaRenta coherenciaCasoRenta).map fun diferencias =>
+    diferencias.head?.map describirCuantia
+  let errorAritmetico ← comprobarMulta
+    "Discrepancia si ambos artículos fijan una sola multa por la misma declaración con error aritmético. El testigo usa ¢1000 de diferencia y ¢500 de salario mínimo."
+    (compararErrorAritmetico 1000 500 (some true))
+  let omisionAnticipo ← comprobarMulta
+    "Multas distintas por omitir la declaración del anticipo con ¢0 por enterar, si ambas normas fueran aplicables y fijaran una sola multa."
+    (compararOmisionAnticipo 0 (some true))
+  let comprobaciones := remisiones ++ numeros ++ mandatos ++ cuantias ++ [errorAritmetico, omisionAnticipo]
+  return ⟨comprobaciones.length, comprobaciones.filterMap id⟩
+
+private def Informe.json (informe : Informe) : Json :=
+  Json.mkObj [("scope", toJson alcance), ("total", toJson informe.total),
+    ("failed", toJson informe.hallazgos.length), ("findings", toJson informe.hallazgos),
+    ("observations", toJson observaciones)]
 
 def main (args : List String) : IO UInt32 := do
-  if !args.isEmpty && args != ["--estricto"] then
-    IO.eprintln "Uso de lake exe auditar [--estricto]"
+  if args.any (fun arg => arg != "--estricto" && arg != "--json") || args.eraseDups.length != args.length then
+    IO.eprintln "Uso de lake exe auditar [--estricto] [--json]"
     return 2
-  IO.println "Auditoría de las compilaciones históricas remitidas a la OEA"
-  IO.println "Corte de publicación del 21 de diciembre de 2009 (Código hasta D.L. 233 y Ley de Renta hasta D.L. 236)."
-  IO.println "Las cuantías conservan las unidades del texto fuente. El tipo legal es de ¢8.75 por US$1 (D.L. 201, art. 1)."
-  IO.println s!"Remisiones expresas verificadas ({remisionesExpresas.length})"
-  for hallazgo in hallazgosRemisiones do
-    IO.println (describirRemision hallazgo)
-    IO.println s!"  «{hallazgo.remision.cita}»"
-  let repeticiones := supuestosSancionRepetidos
-  IO.println s!"Supuestos de sanción con redacción repetida ({repeticiones.length})"
-  for coincidencia in repeticiones do
-    IO.println s!"  «{coincidencia.supuesto}»"
-    for fuente in coincidencia.fuentes do
-      IO.println s!"  {describirUbicacion fuente}"
-  let choquesRetencion := buscarChoquesConducta retencionArt155 .siempre preferenciaArt155
-  IO.println s!"Choques sin resolver en el modelo del art. 155 ({choquesRetencion.length})"
-  for choque in choquesRetencion do
-    IO.println s!"{describirUbicacion choque.obligacion} y {describirUbicacion choque.prohibicion}"
-    IO.println s!"  Hechos del testigo {repr choque.hechos}"
-  let diferencia : Rat := 1000
-  let salario : Rat := 500
-  let some comparacion := compararErrorAritmetico diferencia salario (some true)
-    | IO.eprintln "Falta una regla de multa por error aritmético en el catálogo."
-      return 2
-  let mut discrepancias := hallazgosRemisiones.length + choquesRetencion.length
-  match comparacion with
-  | .discrepancia hallazgo =>
-    discrepancias := discrepancias + 1
-    IO.println "Discrepancia bajo la hipótesis de una sola multa por el mismo error aritmético"
-    IO.println s!"  Caso hipotético con una diferencia de {diferencia} colones y salario mínimo de {salario} colones."
-    IO.println s!"  {describirUbicacion hallazgo.primera} arroja {hallazgo.importePrimera.minimo} colones."
-    IO.println s!"  {describirUbicacion hallazgo.segunda} arroja {hallazgo.importeSegunda.minimo} colones."
-    IO.println "  La diferencia requiere revisar el alcance y la relación jurídica entre ambas disposiciones."
-  | .bandasConInterseccion => IO.println "Cuantías compatibles en el ejemplo de error aritmético."
-  | resultado =>
-    IO.eprintln s!"El ejemplo de error aritmético quedó sin comparación ({repr resultado})."
+  match auditar with
+  | .error mensaje =>
+    IO.eprintln mensaje
     return 2
-  let renta ← informeRenta
-  return if args == ["--estricto"] && discrepancias + renta > 0 then 1 else 0
+  | .ok informe =>
+    if args.contains "--json" then
+      IO.println informe.json.compress
+    else
+      IO.println "Auditoría tributaria en Lean"
+      IO.println alcance
+      IO.println s!"Aserciones evaluadas {informe.total}. Fallidas {informe.hallazgos.length}."
+      for hallazgo in informe.hallazgos do
+        IO.println s!"- {hallazgo}"
+      unless observaciones.isEmpty do
+        IO.println "Observaciones para revisión"
+        for observacion in observaciones do
+          IO.println s!"- {observacion}"
+    return if args.contains "--estricto" && !informe.hallazgos.isEmpty then 1 else 0

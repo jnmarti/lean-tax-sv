@@ -224,12 +224,17 @@ def buscarChoqueConducta (obligar prohibir : NormaConducta)
     let hechos ← buscarAsignacion simultaneas
     return ⟨obligar.conducta, obligar.fuente, prohibir.fuente, hechos⟩
 
-def buscarChoquesConducta (normas : List NormaConducta) (restricciones : Condicion := .siempre)
-    (preferencias : List Preferencia := []) : List ChoqueConducta :=
+def paresConductaComparables (normas : List NormaConducta) : List (NormaConducta × NormaConducta) :=
   let obligaciones := normas.filter (·.mandato == .obligatoria)
   let prohibiciones := normas.filter (·.mandato == .prohibida)
   obligaciones.flatMap fun obligar =>
-    prohibiciones.filterMap fun prohibir => buscarChoqueConducta obligar prohibir restricciones preferencias
+    prohibiciones.filterMap fun prohibir =>
+      if obligar.conducta == prohibir.conducta then some (obligar, prohibir) else none
+
+def buscarChoquesConducta (normas : List NormaConducta) (restricciones : Condicion := .siempre)
+    (preferencias : List Preferencia := []) : List ChoqueConducta :=
+  (paresConductaComparables normas).filterMap fun (obligar, prohibir) =>
+    buscarChoqueConducta obligar prohibir restricciones preferencias
 
 end Auditoria
 end CodigoTributario

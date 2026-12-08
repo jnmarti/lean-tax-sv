@@ -1,0 +1,133 @@
+name: Publish Lean tax audit
+
+on:
+  workflow_run:
+    workflows: [Lean tax audit]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  comment:
+    if: >-
+      github.event.workflow_run.path == '.github/workflows/lean-audit.yml' &&
+      github.event.workflow_run.conclusion != 'cancelled' &&
+      (github.event.workflow_run.event == 'pull_request' ||
+      (github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.id == github.event.repository.id))
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # This workflow lives on the default branch. It treats artifacts from PR code
+      # as data and never checks out or runs code from the audited revision.
+      - name: Locate the report artifact
+        id: artifact
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const name = `lean-audit-${run.run_attempt}`;
+            const {data} = await github.rest.actions.listWorkflowRunArtifacts({
+              ...context.repo, run_id: run.id, name,
+            });
+            const artifact = data.artifacts.find(item =>
+              item.name === name && !item.expired && item.size_in_bytes <= 1024 * 1024);
+            if (artifact) core.setOutput('name', name);
+      - name: Download the report artifact
+        if: steps.artifact.outputs.name != ''
+        continue-on-error: true
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: ${{ runner.temp }}/lean-audit-comment
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: Publish the report
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+        with:
+          script: |
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const run = context.payload.workflow_run;
+            const repo = context.repo;
+            const sha = run.head_sha;
+            const runUrl = `${context.serverUrl}/${repo.owner}/${repo.repo}/actions/runs/${run.id}`;
+            const marker = '<!-- lean-tax-audit -->';
+            const file = path.join(process.env.RUNNER_TEMP, 'lean-audit-comment', 'lean-audit.json');
+            let report;
+            try {
+              const stat = fs.lstatSync(file);
+              if (!stat.isFile() || stat.size > 1024 * 1024) throw Error('Unexpected report file');
+              const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+              const isTextList = value => Array.isArray(value) && value.every(item =>
+                typeof item === 'string' && item.trim().length > 0);
+              if (!Number.isSafeInteger(data.total) || data.total < 0 ||
+                  !Number.isSafeInteger(data.failed) || data.failed < 0 || data.failed > data.total ||
+                  typeof data.scope !== 'string' || !data.scope.trim() || data.scope.length > 1500 ||
+                  !isTextList(data.findings) || data.findings.length !== data.failed ||
+                  !isTextList(data.observations)) throw Error('Invalid audit report');
+              report = data;
+            } catch (error) {
+              core.warning(`Audit report unavailable (${error.name}).`);
+            }
+
+            const escapeText = value => value.replace(/[\p{Cc}\p{Cf}\s]+/gu, ' ').trim()
+              .replace(/[&<>]/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[char]))
+              .replaceAll('@', '＠').replaceAll('#', '＃').replace(/[\\`*_~\[\]|!]/g, '\\$&');
+            let body = `${marker}\n## Auditoría tributaria en Lean\n\n` +
+              `Commit \`${sha}\` · [Ejecución de CI](${runUrl})\n\n`;
+            const addList = (title, items) => {
+              body += `\n**${title}**\n\n`;
+              for (const [index, item] of items.entries()) {
+                const line = `- ${escapeText(item)}\n`;
+                if (Buffer.byteLength(body + line, 'utf8') > 56000) {
+                  body += `- ${items.length - index} entradas adicionales en el informe de la ejecución.\n`;
+                  break;
+                }
+                body += line;
+              }
+            };
+            if (report) {
+              body += `${escapeText(report.scope)}\n\n` +
+                `**Aserciones evaluadas:** ${report.total} · **Fallidas:** ${report.failed}\n`;
+              if (report.failed) addList('Inconsistencias y posibles conflictos', report.findings);
+              else body += '\nNo se encontraron inconsistencias.\n';
+              if (report.observations.length) addList('Observaciones para revisión', report.observations);
+            } else {
+              body += 'La ejecución no produjo un informe de aserciones válido. Consulta el registro de CI.\n';
+            }
+
+            const isAuditComment = comment => comment.user?.login === 'github-actions[bot]' &&
+              comment.body?.startsWith(marker);
+            if (run.event === 'push') {
+              const comments = await github.paginate(github.rest.repos.listCommentsForCommit, {
+                ...repo, commit_sha: sha,
+              });
+              const previous = comments.find(isAuditComment);
+              if (previous) await github.rest.repos.updateCommitComment({...repo, comment_id: previous.id, body});
+              else await github.rest.repos.createCommitComment({...repo, commit_sha: sha, body});
+              return;
+            }
+
+            // GitHub can omit pull_requests for a fork. Match open PRs using the
+            // source repository, branch and current SHA from GitHub's own metadata.
+            if (!run.head_repository) return;
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              ...repo, state: 'open', head: `${run.head_repository.owner.login}:${run.head_branch}`,
+            });
+            const linked = new Set(run.pull_requests?.map(pr => pr.number) ?? []);
+            for (const pr of pulls) {
+              if ((linked.size && !linked.has(pr.number)) || pr.head.sha !== sha ||
+                  pr.head.repo?.id !== run.head_repository.id) continue;
+              const comments = await github.paginate(github.rest.issues.listComments, {
+                ...repo, issue_number: pr.number,
+              });
+              const previous = comments.find(isAuditComment);
+              if (previous) await github.rest.issues.updateComment({...repo, comment_id: previous.id, body});
+              else await github.rest.issues.createComment({...repo, issue_number: pr.number, body});
+            }

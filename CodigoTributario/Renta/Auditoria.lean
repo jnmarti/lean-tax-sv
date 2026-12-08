@@ -29,16 +29,18 @@ def derogatoriasConTextoPosterior : List ArticuloId :=
 
 private def numeroNormalizado (id : ArticuloId) : String := id.numero.replace ".-" "-"
 
+def gruposNumeracionRenta : List (List ArticuloId) :=
+  let articulos := (indiceRenta.toList.map Localizador.articulo).filter (·.decreto == 134)
+  (articulos.map numeroNormalizado).eraseDups.map fun numero =>
+    articulos.filter (fun articulo => numeroNormalizado articulo == numero)
+
 /-- Localiza números de artículo repetidos bajo diferencias de puntuación. -/
 def numeracionesRepetidasRenta : List (ArticuloId × ArticuloId) :=
-  let articulos := (indiceRenta.toList.map Localizador.articulo).filter (·.decreto == 134)
   let rec duplicados : List ArticuloId → List (ArticuloId × ArticuloId)
     | [] => []
     | primero :: resto =>
-      (resto.filterMap fun segundo =>
-        if numeroNormalizado primero == numeroNormalizado segundo then some (primero, segundo) else none) ++
-      duplicados resto
-  duplicados articulos
+      (resto.map fun segundo => (primero, segundo)) ++ duplicados resto
+  gruposNumeracionRenta.flatMap duplicados
 
 /-- Saltos de cuota en límites adyacentes. La diferencia se mide de un céntimo al siguiente. -/
 structure SaltoTablaRenta where
