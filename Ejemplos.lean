@@ -171,3 +171,39 @@ example : (FormaPlazo.habiles 1 .diaSiguiente).calcular date("2010-10-04") (some
 
 example : (FormaPlazo.finMesPosterior 2).calcular date("2010-01-15") =
     some date("2010-03-31") := by decide
+
+open CodigoTributario.Auditoria
+
+-- El supuesto general y la excepción pueden coincidir antes de aplicar la preferencia.
+example : (buscarChoquesConducta retencionArt155).length = 1 := by decide
+
+example : (buscarChoquesConducta retencionArt155 .siempre preferenciaArt155).isEmpty = true := by decide
+
+example : (buscarAsignacion (.y (.hecho "hecho") (.no (.hecho "hecho")))).isNone = true := by decide
+
+#eval show IO Unit from do
+  for remision in remisionesExpresas do
+    unless (buscarClausula remision.origen).isSome do
+      throw (IO.userError s!"Remisión sin cláusula de origen: {repr remision.origen}")
+  let some remision := remisionesExpresas.find? (·.origen == ⟨ct "249-A", 2⟩)
+    | throw (IO.userError "Falta la remisión literal del art. 249-A(a)")
+  unless remision.destino == ct "149-B" &&
+      remision.verificar.any (·.problema == .literalesAusentes ["a", "b", "c", "d", "e"]) do
+    throw (IO.userError "La auditoría debe detectar los literales faltantes del art. 149-B")
+  unless ({remision with destino := ct "149-C"}).verificar.isNone do
+    throw (IO.userError "El art. 149-C sí contiene esos cinco literales")
+  unless supuestosSancionRepetidos.any
+      (fun coincidencia => coincidencia.supuesto == "presentar la declaración con error aritmético" &&
+        coincidencia.fuentes == [⟨ct "235", 6⟩, ⟨ct "238", 10⟩]) do
+    throw (IO.userError "La búsqueda de texto repetido debe encontrar el mismo supuesto en ambos artículos")
+  let some (.discrepancia discrepancia) := compararErrorAritmetico 1000 500 (some true)
+    | throw (IO.userError "Las cuantías difieren por debajo del mínimo de dos salarios")
+  unless discrepancia.primera == ⟨ct "235", 6⟩ && discrepancia.segunda == ⟨ct "238", 10⟩ &&
+      discrepancia.importePrimera.minimo == 1000 && discrepancia.importeSegunda.minimo == 100 do
+    throw (IO.userError "El testigo monetario debe conservar sus cuantías y fuentes")
+  let some .bandasConInterseccion := compararErrorAritmetico 10000 500 (some true)
+    | throw (IO.userError "Cuando se alcanza el mínimo las dos cuantías coinciden")
+  let some .supuestoPendiente := compararErrorAritmetico 1000 500 none
+    | throw (IO.userError "Una hipótesis desconocida debe quedar pendiente")
+  let some .inaplicable := compararErrorAritmetico 1000 500 (some false)
+    | throw (IO.userError "El análisis de una multa única requiere esa hipótesis")
