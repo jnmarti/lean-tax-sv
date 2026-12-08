@@ -67,6 +67,8 @@ private def informeRenta : IO Nat := do
       IO.println s!"  {magnitud hallazgo.magnitud} con base de ¢{entrada}"
       IO.println s!"    {describirUbicacion hallazgo.primera} arroja ¢{hallazgo.importePrimera}."
       IO.println s!"    {describirUbicacion hallazgo.segunda} arroja ¢{hallazgo.importeSegunda}."
+      if hallazgo.primera == ⟨lisr "35", 1⟩ && hallazgo.segunda == ⟨lisr "35", 2⟩ then
+        IO.println "    El D.L. 957 de 2011 derogó el segundo inciso a partir del ejercicio 2012 y sustituyó la tabla del art. 37 por una en dólares."
       let normas := normasCuantiaRenta.filter fun norma => norma.magnitud == hallazgo.magnitud &&
         (norma.fuente == hallazgo.primera || norma.fuente == hallazgo.segunda)
       mostrarHechos hallazgo.hechos (normas.flatMap (·.supuesto.atomos))
@@ -88,6 +90,8 @@ def main (args : List String) : IO UInt32 := do
     IO.eprintln "Uso de lake exe auditar [--estricto]"
     return 2
   IO.println "Auditoría de las compilaciones históricas remitidas a la OEA"
+  IO.println "Corte de publicación del 21 de diciembre de 2009 (Código hasta D.L. 233 y Ley de Renta hasta D.L. 236)."
+  IO.println "Las cuantías conservan las unidades del texto fuente. El tipo legal es de ¢8.75 por US$1 (D.L. 201, art. 1)."
   IO.println s!"Remisiones expresas verificadas ({remisionesExpresas.length})"
   for hallazgo in hallazgosRemisiones do
     IO.println (describirRemision hallazgo)
