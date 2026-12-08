@@ -17,8 +17,7 @@ structure ParteFuente where
   deriving DecidableEq, BEq, Repr
 
 def buscarArticuloFuente (articulo : ArticuloId) : Option ArticuloFuente :=
-  (articulado.find? fun entrada => entrada.articulo == articulo).orElse fun () =>
-    articuladoRenta.find? fun entrada => entrada.articulo == articulo
+  (articulado ++ articuladoRenta ++ articuladoIva).find? (·.articulo == articulo)
 
 def buscarClausula (id : ClausulaId) : Option ClausulaFuente := do
   let entrada ← buscarArticuloFuente id.articulo
@@ -30,6 +29,8 @@ def textoDelTramo (tramo : TramoFuente) : Option String :=
 def textoDelTramoDe (articulo : ArticuloId) (tramo : TramoFuente) : Option String :=
   if indiceRenta.any (·.articulo == articulo) then
     leerFuenteRenta tramo.primeraLinea (tramo.ultimaLinea + 1 - tramo.primeraLinea)
+  else if indiceIva.any (·.articulo == articulo) then
+    leerFuenteIva tramo.primeraLinea (tramo.ultimaLinea + 1 - tramo.primeraLinea)
   else textoDelTramo tramo
 
 def textoDeClausula (id : ClausulaId) : Option String := do
@@ -72,10 +73,15 @@ def partesDocumento : List ParteFuente := particion articulado cantidadLineasFue
 
 def partesDocumentoRenta : List ParteFuente := particion articuladoRenta cantidadLineasRenta
 
+def partesDocumentoIva : List ParteFuente := particion articuladoIva cantidadLineasIva
+
 def ParteFuente.texto (parte : ParteFuente) : Option String :=
   leerFuente parte.primeraLinea (parte.ultimaLinea + 1 - parte.primeraLinea)
 
 def ParteFuente.textoRenta (parte : ParteFuente) : Option String :=
   leerFuenteRenta parte.primeraLinea (parte.ultimaLinea + 1 - parte.primeraLinea)
+
+def ParteFuente.textoIva (parte : ParteFuente) : Option String :=
+  leerFuenteIva parte.primeraLinea (parte.ultimaLinea + 1 - parte.primeraLinea)
 
 end CodigoTributario

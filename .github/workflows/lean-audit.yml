@@ -31,6 +31,8 @@ jobs:
           python3 herramientas/generar_remisiones.py --verificar
           python3 herramientas/generar_renta.py --verificar
           python3 herramientas/generar_cruces_renta.py --verificar
+          python3 herramientas/generar_iva.py --verificar
+          python3 herramientas/generar_cruces_iva.py --verificar
       - name: Build and run regression examples
         run: |
           lake build CodigoTributario auditar

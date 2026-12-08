@@ -40,16 +40,24 @@ CONTEXTUALES = {
 }
 
 
-def extraer(fuente, localizar_documento, repartir_documento, segmentar_documento):
+def articulos_con_texto(fuente, localizar_documento, repartir_documento, segmentar_documento):
     lineas = fuente.read_text(encoding='utf-8').splitlines()
     registros = localizar_documento(lineas)
     _, cuerpos, _ = repartir_documento(lineas, registros)
     for decreto, articulo, *_ in registros:
-        contextuales = CONTEXTUALES.get(articulo, []) if decreto == 134 else []
-        encontradas = []
-        for ordinal, clausula in enumerate(segmentar_documento(cuerpos[decreto, articulo]), 1):
+        textos = []
+        for clausula in segmentar_documento(cuerpos[decreto, articulo]):
             texto = ' '.join(' '.join(linea.split()) for linea in lineas[clausula.primera - 1:clausula.ultima]
                              if linea.strip() and not PAGINA.fullmatch(linea))
+            textos.append(texto)
+        yield decreto, articulo, textos
+
+
+def extraer(*configuracion):
+    for decreto, articulo, textos in articulos_con_texto(*configuracion):
+        contextuales = CONTEXTUALES.get(articulo, []) if decreto == 134 else []
+        encontradas = []
+        for ordinal, texto in enumerate(textos, 1):
             for remision in REMISION.finditer(texto):
                 familia = remision['familia'].lower()
                 if familia.startswith('del código') or familia.startswith('del codigo'):
@@ -73,17 +81,22 @@ def extraer(fuente, localizar_documento, repartir_documento, segmentar_documento
             raise ValueError(f'Cambió la ubicación de las remisiones contextuales de {decreto} art. {articulo}')
 
 
-def generar():
+def formatear_remisiones(remisiones, nombre, generador):
     filas = []
-    for configuracion in ((FUENTE, localizar, repartir, segmentar),
-                          (FUENTE_RENTA, localizar_renta, repartir_renta, segmentar_renta)):
-        for de, art, ordinal, destino, numero, literales, cita in extraer(*configuracion):
-            letras = json.dumps(literales, ensure_ascii=False)
-            cita = json.dumps(cita, ensure_ascii=False)
-            filas.append(f'  ⟨⟨⟨{de}, "{art}"⟩, {ordinal}⟩, ⟨{destino}, "{numero}"⟩, {letras}, {cita}⟩')
-    return ('-- Generado con herramientas/generar_cruces_renta.py.\nimport CodigoTributario.Auditoria.Remision\n\n'
-            'namespace CodigoTributario.Auditoria\n\ndef crucesRentaExpresos : List Remision := [\n'
+    for de, art, ordinal, destino, numero, literales, cita in remisiones:
+        letras = json.dumps(literales, ensure_ascii=False)
+        cita = json.dumps(cita, ensure_ascii=False)
+        filas.append(f'  ⟨⟨⟨{de}, "{art}"⟩, {ordinal}⟩, ⟨{destino}, "{numero}"⟩, {letras}, {cita}⟩')
+    return (f'-- Generado con herramientas/{generador}.py.\nimport CodigoTributario.Auditoria.Remision\n\n'
+            f'namespace CodigoTributario.Auditoria\n\ndef {nombre} : List Remision := [\n'
             + ',\n'.join(filas) + '\n]\n\nend CodigoTributario.Auditoria\n')
+
+
+def generar():
+    configuraciones = ((FUENTE, localizar, repartir, segmentar),
+                       (FUENTE_RENTA, localizar_renta, repartir_renta, segmentar_renta))
+    return formatear_remisiones((r for c in configuraciones for r in extraer(*c)),
+                                'crucesRentaExpresos', 'generar_cruces_renta')
 
 
 def main():

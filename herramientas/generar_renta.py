@@ -92,10 +92,7 @@ def segmentar_renta(renglones):
     return segmentar(renglones, paginas_continuadas=CONTINUADAS, codigo=False)
 
 
-def generar():
-    lineas = FUENTE_RENTA.read_text(encoding='utf-8').splitlines()
-    registros = localizar_renta(lineas)
-    rubricas, cuerpos, paginas = repartir_renta(lineas, registros)
+def formatear_datos(registros, rubricas, cuerpos, paginas, segmentar_documento, nombre, generador):
     indices = []
     bloques = []
     for decreto, numero, titulo, pagina, inicio, derogado in registros:
@@ -103,7 +100,7 @@ def generar():
         identificador = f'⟨{decreto}, "{numero}"⟩'
         indices.append(f'  ⟨{identificador}, "{titulo}", {pagina}, {inicio}, {str(derogado).lower()}⟩')
         rubrica = f'some {tramo(*rubricas[articulo], paginas)}' if articulo in rubricas else 'none'
-        clausulas = segmentar_renta(cuerpos[articulo])
+        clausulas = segmentar_documento(cuerpos[articulo])
         if not clausulas or clausulas[0].primera != inicio:
             raise ValueError(f'Falta el encabezado de {articulo}')
         renglones = {linea for linea, _ in cuerpos[articulo]}
@@ -119,15 +116,21 @@ def generar():
     nombres = []
     grupos = []
     for inicio in range(0, len(bloques), 16):
-        nombre = f'renta{len(nombres) + 1}'
-        nombres.append(nombre)
-        grupos.append(f'private def {nombre} : Array ArticuloFuente := #[\n'
+        nombre_grupo = f'{nombre.lower()}{len(nombres) + 1}'
+        nombres.append(nombre_grupo)
+        grupos.append(f'private def {nombre_grupo} : Array ArticuloFuente := #[\n'
                       + ',\n'.join(bloques[inicio:inicio + 16]) + '\n]')
-    return ('-- Generado con herramientas/generar_renta.py.\nimport CodigoTributario.Indice\n'
+    return (f'-- Generado con herramientas/{generador}.py.\nimport CodigoTributario.Indice\n'
             'import CodigoTributario.TextoEstructura\n\nnamespace CodigoTributario\n\n'
-            'def indiceRenta : Array Localizador := #[\n' + ',\n'.join(indices) + '\n]\n\n'
-            + '\n\n'.join(grupos) + '\n\ndef articuladoRenta : Array ArticuloFuente :=\n  '
+            f'def indice{nombre} : Array Localizador := #[\n' + ',\n'.join(indices) + '\n]\n\n'
+            + '\n\n'.join(grupos) + f'\n\ndef articulado{nombre} : Array ArticuloFuente :=\n  '
             + ' ++ '.join(nombres) + '\n\nend CodigoTributario\n')
+
+
+def generar():
+    lineas = FUENTE_RENTA.read_text(encoding='utf-8').splitlines()
+    registros = localizar_renta(lineas)
+    return formatear_datos(registros, *repartir_renta(lineas, registros), segmentar_renta, 'Renta', 'generar_renta')
 
 
 def main():
