@@ -73,6 +73,28 @@ def vencimientoEmplazamiento106 (calendario : Calendario) (notificacion : PlainD
     Option PlainDate :=
   vencimientoDiasHabiles calendario notificacion 10
 
+/-- Art. 84. Vencimiento nominal de diez años para la obligación sustantiva o multa
+aislada, a partir del día siguiente al vencimiento aplicable del pago. El cálculo
+presupone que el art. 84 aplica y que el cómputo no ha sido alterado por otros hechos. -/
+def vencimientoPrescripcion84 (vencimientoPago : PlainDate) : PlainDate :=
+  vencimientoAnios (vencimientoPago.addDays 1) 10
+
+/-- Art. 134, inciso primero. Fecha nominal de presentación del dictamen ordinario. -/
+def vencimientoOrdinarioDictamen134 (anioDictaminado : Year.Offset) : PlainDate :=
+  PlainDate.ofYearMonthDayClip (anioDictaminado + 1) 5 31
+
+/-- Art. 152. Décimo día hábil posterior al mes liquidado. Cualquier fecha civil
+del mes identifica el mismo período. -/
+def vencimientoPagoACuenta152 (calendario : Calendario) (mesLiquidado : PlainDate) :
+    Option PlainDate :=
+  let finDeMes := mesLiquidado.withDaysClip 31
+  buscarDesde calendario (finDeMes.toEpochDay + 1) 9
+
+/-- Art. 270, inciso primero. Plazo de Tesorería para iniciar el cobro de deuda firme. -/
+def vencimientoInicioCobro270 (calendario : Calendario) (recepcion : PlainDate) :
+    Option PlainDate :=
+  buscarDesde calendario (recepcion.toEpochDay + 1) 29
+
 /-- La presentación cumple el límite superior del plazo si ocurre a más tardar el día
 calculado de vencimiento. La validez del emplazamiento, el pago y los demás requisitos
 quedan fuera de esta verificación de fecha. -/
