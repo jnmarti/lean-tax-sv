@@ -17,7 +17,8 @@ structure ParteFuente where
   deriving DecidableEq, BEq, Repr
 
 def buscarArticuloFuente (articulo : ArticuloId) : Option ArticuloFuente :=
-  articulado.find? fun entrada => entrada.articulo == articulo
+  (articulado.find? fun entrada => entrada.articulo == articulo).orElse fun () =>
+    articuladoRenta.find? fun entrada => entrada.articulo == articulo
 
 def buscarClausula (id : ClausulaId) : Option ClausulaFuente := do
   let entrada ← buscarArticuloFuente id.articulo
@@ -26,16 +27,21 @@ def buscarClausula (id : ClausulaId) : Option ClausulaFuente := do
 def textoDelTramo (tramo : TramoFuente) : Option String :=
   leerFuente tramo.primeraLinea (tramo.ultimaLinea + 1 - tramo.primeraLinea)
 
+def textoDelTramoDe (articulo : ArticuloId) (tramo : TramoFuente) : Option String :=
+  if indiceRenta.any (·.articulo == articulo) then
+    leerFuenteRenta tramo.primeraLinea (tramo.ultimaLinea + 1 - tramo.primeraLinea)
+  else textoDelTramo tramo
+
 def textoDeClausula (id : ClausulaId) : Option String := do
   let clausula ← buscarClausula id
-  textoDelTramo clausula.tramo
+  textoDelTramoDe id.articulo clausula.tramo
 
 /-- Reúne la rúbrica y los bloques del artículo. Las notas de otros decretos tienen
 su propio identificador y permanecen accesibles en orden físico mediante `partesDocumento`. -/
 def textoDeArticulo (articulo : ArticuloId) : Option String := do
   let entrada ← buscarArticuloFuente articulo
   let tramos := entrada.rubrica.toList ++ entrada.clausulas.toList.map ClausulaFuente.tramo
-  let textos ← tramos.mapM textoDelTramo
+  let textos ← tramos.mapM (textoDelTramoDe articulo)
   some (String.intercalate "\n\n" textos)
 
 private def partesDeArticulo (entrada : ArticuloFuente) : List ParteFuente :=
@@ -55,14 +61,21 @@ private def incorporarContexto (siguiente ultima : Nat) : List ParteFuente → L
     else
       posterior
 
-/-- Partición de la transcripción sin pérdida de líneas, incluidos preámbulo, divisiones,
-firmas, tabla de reformas y notas. El orden corresponde al PDF. -/
-def partesDocumento : List ParteFuente :=
+private def particion (articulado : Array ArticuloFuente) (cantidad : Nat) : List ParteFuente :=
   let articulos := articulado.toList.flatMap partesDeArticulo
   let ordenados := articulos.mergeSort (fun primera segunda => primera.primeraLinea ≤ segunda.primeraLinea)
-  incorporarContexto 1 cantidadLineasFuente ordenados
+  incorporarContexto 1 cantidad ordenados
+
+/-- Partición de la transcripción sin pérdida de líneas, incluidos preámbulo, divisiones,
+firmas, tabla de reformas y notas. El orden corresponde al PDF. -/
+def partesDocumento : List ParteFuente := particion articulado cantidadLineasFuente
+
+def partesDocumentoRenta : List ParteFuente := particion articuladoRenta cantidadLineasRenta
 
 def ParteFuente.texto (parte : ParteFuente) : Option String :=
   leerFuente parte.primeraLinea (parte.ultimaLinea + 1 - parte.primeraLinea)
+
+def ParteFuente.textoRenta (parte : ParteFuente) : Option String :=
+  leerFuenteRenta parte.primeraLinea (parte.ultimaLinea + 1 - parte.primeraLinea)
 
 end CodigoTributario

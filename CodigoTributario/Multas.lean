@@ -206,7 +206,10 @@ def multasEspecialesYAjustes : List ReglaMulta := [
 ]
 
 def multas : List ReglaMulta :=
-  multasInscripcionYDocumentos ++ multasInformacionYControl ++ multasRetencionesYDictamen ++ multasEspecialesYAjustes
+  multasInscripcionYDocumentos ++ multasInformacionYControl ++ multasRetencionesYDictamen ++ multasEspecialesYAjustes ++ [
+    ⟨⟨lisr "105-A", 1⟩, .hecho "omisión de declaración del anticipo",
+      .piso (puntos 5000 .anticipoOmitido) (.colones 1000), none, .caso, []⟩
+  ]
 
 def multasDe (articulo : ArticuloId) : List ReglaMulta :=
   multas.filter fun multa => multa.fuente.articulo == articulo

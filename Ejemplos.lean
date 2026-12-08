@@ -181,6 +181,14 @@ example : (buscarChoquesConducta retencionArt155 .siempre preferenciaArt155).isE
 
 example : (buscarAsignacion (.y (.hecho "hecho") (.no (.hecho "hecho")))).isNone = true := by decide
 
+example : (buscarChoquesConducta [
+    ⟨⟨lisr "35", 1⟩, declararRenta, .obligatoria, .siempre⟩,
+    ⟨⟨lisr "35", 1⟩, declararRenta, .prohibida, .siempre⟩]).length = 1 := by decide
+
+example : (buscarDiferenciasRenta [
+    ⟨⟨lisr "35", 1⟩, .impuestoSucesion, .siempre, [⟨0, none, ⟨0, 0⟩⟩]⟩,
+    ⟨⟨lisr "35", 1⟩, .impuestoSucesion, .siempre, [⟨0, none, ⟨2500, 0⟩⟩]⟩]).length = 1 := by decide
+
 #eval show IO Unit from do
   for remision in remisionesExpresas do
     unless (buscarClausula remision.origen).isSome do
@@ -207,3 +215,82 @@ example : (buscarAsignacion (.y (.hecho "hecho") (.no (.hecho "hecho")))).isNone
     | throw (IO.userError "Una hipótesis desconocida debe quedar pendiente")
   let some .inaplicable := compararErrorAritmetico 1000 500 (some false)
     | throw (IO.userError "El análisis de una multa única requiere esa hipótesis")
+
+private def impuestoTabla37 (base : Nat) : Option Rat :=
+  (tablaArt37.find? fun tramo => decide (tramo.admite base)).map (·.formula.enColones base)
+
+#eval show IO Unit from do
+  unless indiceRenta.size == 151 && articuladoRenta.size == indiceRenta.size &&
+      (articuladoRenta.foldl (fun cantidad articulo => cantidad + articulo.clausulas.size) 0) == 488 do
+    throw (IO.userError "El índice de renta debe conservar cada entrada de la edición")
+  for articulo in articuladoRenta do
+    let some localizador := buscarArticulo articulo.articulo
+      | throw (IO.userError s!"Artículo de renta sin índice {repr articulo.articulo}")
+    unless articulo.clausulas[0]?.any (·.tramo.primeraLinea == localizador.linea) do
+      throw (IO.userError s!"Inicio incorrecto en {repr articulo.articulo}")
+  let mut siguiente := 1
+  for parte in partesDocumentoRenta do
+    unless siguiente == parte.primeraLinea && parte.primeraLinea ≤ parte.ultimaLinea do
+      throw (IO.userError "La partición de renta tiene un salto o solapamiento")
+    siguiente := parte.ultimaLinea + 1
+  unless siguiente == cantidadLineasRenta + 1 &&
+      String.intercalate "\n" (partesDocumentoRenta.filterMap ParteFuente.textoRenta) == textoFuenteRenta do
+    throw (IO.userError "El articulado de renta debe reconstruir la transcripción")
+  for remision in remisionesRenta do
+    unless (buscarClausula remision.origen).isSome && (buscarArticulo remision.destino).isSome do
+      throw (IO.userError s!"Falta el localizador de una remisión {repr remision}")
+  unless remisionesRenta.any (fun remision => remision.origen == ⟨lisr "35", 1⟩ &&
+      remision.destino == lisr "37") do
+    throw (IO.userError "Debe localizarse la tabla citada por las reglas para sucesiones")
+  unless remisionesRenta.all (fun remision => remision.origen.articulo != lisr "130-A" ||
+      remision.destino != lisr "22") do
+    throw (IO.userError "La cita de LISR 130-A apunta a la ley anterior, no al artículo 22 del D.L. 134")
+  for fuente in (normasConductaRenta.map (·.fuente) ++ normasCuantiaRenta.map (·.fuente) ++ plazosLeyRenta.map (·.fuente)) do
+    unless (buscarClausula fuente).isSome do
+      throw (IO.userError s!"Falta una fuente de regla normalizada {repr fuente}")
+  for destino in ["72", "107"] do
+    unless hallazgosRemisionesRenta.any (fun hallazgo => hallazgo.remision.destino == lisr destino &&
+        hallazgo.remision.origen.articulo == lisr "105-A" && hallazgo.problema == .articuloDerogado) do
+      throw (IO.userError s!"Falta la remisión derogada desde LISR 105-A a LISR {destino}")
+  unless numeracionesRepetidasRenta == [(lisr "130.-A", lisr "130-A")] do
+    throw (IO.userError "Las dos grafías de LISR 130-A deben conservarse como entradas distintas")
+  unless derogatoriasConTextoPosterior == [lisr "126"] do
+    throw (IO.userError "El cotejo con CT 281 debe señalar el texto posterior de LISR 126")
+
+#eval show IO Unit from do
+  let verifica (primera segunda : ClausulaId) (importePrimera importeSegunda : Rat) :=
+    diferenciasRenta.any fun hallazgo => hallazgo.primera == primera && hallazgo.segunda == segunda &&
+      hallazgo.entrada == 100000 && hallazgo.importePrimera == importePrimera && hallazgo.importeSegunda == importeSegunda
+  unless verifica ⟨lisr "35", 1⟩ ⟨lisr "35", 2⟩ 0 250 do
+    throw (IO.userError "Una sucesión domiciliada con base de ¢1000 debe dar dos cuantías según LISR 35")
+  unless verifica ⟨lisr "40", 1⟩ ⟨ct "158", 1⟩ 50 200 do
+    throw (IO.userError "El evento de conjunto no domiciliado debe comparar 5% y 20%")
+  unless verifica ⟨ct "68", 6⟩ ⟨lisr "27", 4⟩ 0 1000 do
+    throw (IO.userError "El impuesto extranjero debe dar una diferencia de imputación")
+  unless verifica ⟨lisr "4", 10⟩ ⟨ct "159", 6⟩ 0 100 do
+    throw (IO.userError "El supuesto de depósito exento debe contrastarse con la retención definitiva")
+  unless choquesRenta.any (fun hallazgo => hallazgo.obligacion == ⟨lisr "38", 1⟩ &&
+      hallazgo.prohibicion == ⟨lisr "29", 24⟩ &&
+      !hallazgo.hechos.valor "la renta del caso fue objeto de la retención correspondiente") do
+    throw (IO.userError "La falta de retención debe producir el testigo de declaración")
+  unless choquesRenta.all (fun hallazgo => hallazgo.obligacion.articulo != ct "155" &&
+      hallazgo.obligacion.articulo != ct "160") do
+    throw (IO.userError "Las excepciones expresas modeladas deben aplicar a los pagos correspondientes")
+  unless impuestoTabla37 2200000 == some 0 && impuestoTabla37 8000000 == some 6300 &&
+      impuestoTabla37 20000000 == some 30300 && impuestoTabla37 60000000 == some 150000 &&
+      saltosTabla37.length == 1 do
+    throw (IO.userError "La tabla del art. 37 debe conservar los tramos y el límite del 25%")
+  let some (.discrepancia multa) := compararOmisionAnticipo 0 (some true)
+    | throw (IO.userError "La omisión de declarar el anticipo debe comparar ambos pisos legales")
+  unless multa.importePrimera.minimo == 1000 && multa.importeSegunda.minimo == 980 do
+    throw (IO.userError "Los mínimos legales aplican incluso si no hay suma por enterar")
+  let some .bandasConInterseccion := compararOmisionAnticipo 2000 (some true)
+    | throw (IO.userError "Ambas multas deben coincidir cuando el 50% alcanza ¢1000")
+  let some .supuestoPendiente := compararOmisionAnticipo 0 none
+    | throw (IO.userError "La procedencia de una sola multa debe permanecer como hipótesis explícita")
+  let some plazo := (plazosDe (lisr "48")).head?
+    | throw (IO.userError "El plazo de declaración de renta debe estar disponible en plazosDe")
+  unless plazo.forma.calcular date("2010-12-31") == some date("2011-04-30") do
+    throw (IO.userError "La declaración anual de renta se presenta hasta el cuarto mes posterior")
+
+example : (FormaPlazo.finMesPosterior 4).calcular date("2010-12-31") = some date("2011-04-30") := by decide

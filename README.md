@@ -1,4 +1,4 @@
-# Código Tributario de El Salvador en Lean 4
+# Legislación tributaria de El Salvador en Lean 4
 
 El proyecto incorpora el texto completo de la compilación histórica del Código Tributario y un modelo de sus seis títulos. El índice abarca 324 artículos del Decreto Legislativo n.º 230, incluidos los artículos con sufijo y los tres marcados como derogados, y 12 disposiciones de otros decretos reproducidas en las notas. Cada entrada identifica el decreto, el artículo, la página y la línea de la transcripción. Sus 1572 cláusulas registran los párrafos y enumeradores de la edición y la relación entre cada enumeración y su encabezado inmediato. [Catálogo de Lean](CodigoTributario/Catalogo.lean) · [Consulta de cláusulas](CodigoTributario/Clausulas.lean)
 
@@ -44,7 +44,30 @@ La auditoría verifica las remisiones expresas reconocidas a un artículo de est
 - **Cuantía de los arts. 235(d) y 238(d).** Ambos describen la presentación de una declaración con error aritmético. Con una diferencia hipotética de 1000 colones y un salario mínimo de 500 colones, el art. 235(d) arroja 1000 colones y el art. 238(d) arroja 100. La diferencia es un hallazgo bajo la hipótesis de que ambos fijan una única multa para el mismo caso. [Artículo 235(d)](fuentes/codigo-tributario-oea.txt#L7344) · [Artículo 238(d)](fuentes/codigo-tributario-oea.txt#L7441)
 - **Excepción del art. 155.** La búsqueda proposicional puede encontrar hechos que activen la regla general de retención y la exclusión de la porción comprendida del aguinaldo. Al aplicar la excepción expresa, el par queda resuelto en el modelo. [Artículo 155](fuentes/codigo-tributario-oea.txt#L4364)
 
-La búsqueda de mandatos contrapuestos enumera los hechos booleanos de cada par normalizado y aplica las preferencias directas expresadas en el modelo. Lean prueba que los testigos devueltos satisfacen la condición examinada y que las bandas monetarias que el comparador declara disjuntas carecen de un importe común. El catálogo jurídico comparable es inicial. Ampliarlo requiere formalizar los actos, sujetos, condiciones de vigencia y relaciones de precedencia que correspondan a cada caso. El índice de remisiones reconoce patrones explícitos de la edición, y las citas de otras leyes y las remisiones más complejas requieren su propia cobertura. [Búsqueda proposicional](CodigoTributario/Auditoria/Logica.lean) · [Comparación de multas](CodigoTributario/Auditoria/Multa.lean) · [Reglas auditadas](CodigoTributario/Auditoria.lean)
+La búsqueda de mandatos contrapuestos evalúa los hechos booleanos de cada par normalizado y aplica las preferencias directas expresadas en el modelo. Lean prueba que todo testigo satisface la condición examinada y que la búsqueda encuentra un testigo si existe una asignación que la satisface. Las bandas monetarias que el comparador declara disjuntas carecen de un importe común. El catálogo jurídico comparable es parcial. Ampliarlo exige formalizar los actos, sujetos, condiciones de vigencia y relaciones de precedencia pertinentes. [Búsqueda proposicional](CodigoTributario/Auditoria/Logica.lean) · [Comparación de multas](CodigoTributario/Auditoria/Multa.lean) · [Reglas auditadas](CodigoTributario/Auditoria.lean)
+
+## Ley de Impuesto sobre la Renta
+
+La transcripción incluye las 50 páginas de la compilación que El Salvador remitió a la OEA, con 151 entradas y 488 cláusulas, incluidas disposiciones reproducidas de tres decretos. La ley original es el D.L. n.º 134, publicado el 21 de diciembre de 1991. La última reforma indicada en la edición es el D.L. n.º 236, publicado el 21 de diciembre de 2009 y vigente a partir del 1 de enero de 2010. Se usa esta edición histórica para cotejarla con la del Código Tributario. El SHA-256 del PDF es `28901b00cea35f07b4ca2ef776bfe57edcc8fc873bf340c430cf9d5b17639c53`. [PDF de la ley](https://www.oas.org/juridico/spanish/mesicic3_slv_renta.pdf) · [Transcripción](fuentes/ley-impuesto-renta-oea.txt)
+
+```lean
+import CodigoTributario
+
+open CodigoTributario
+
+#eval textoDeArticulo (lisr "35")
+#eval textoDeClausula ⟨lisr "35", 2⟩
+#eval plazosDe (lisr "48")
+#eval multasDe (lisr "105-A")
+```
+
+`partesDocumentoRenta` permite reconstruir la transcripción completa, incluidas las rúbricas y las notas editoriales. `lake exe auditar` comprueba 53 remisiones adicionales, contrasta la numeración y las derogaciones completas del art. 281(a) del Código, y busca casos con reglas contrapuestas entre 22 mandatos y exclusiones y 21 reglas de cuantía. Compara las reglas de cuantía que representan la misma consecuencia y base. Lean prueba que el comparador de tramos afines encuentra una diferencia si existe en algún céntimo de la intersección, incluso si el tramo carece de límite superior. [Auditoría de renta](CodigoTributario/Renta/Auditoria.lean) · [Pruebas de comparación de tramos](CodigoTributario/Auditoria/Tramos.lean)
+
+- **Art. 35.** Los dos incisos dicen «sucesiones domiciliadas». Con una renta neta imponible de 1000 colones, la tabla del primer inciso arroja 0 y el 25% del segundo arroja 250. [Texto del art. 35](fuentes/ley-impuesto-renta-oea.txt#L1806)
+- **Art. 105-A.** Remite a los arts. 72 y 107, marcados como derogados. Si las dos leyes fijaran una sola multa aplicable al mismo caso de omisión de la declaración del anticipo, incluso con 0 colones por enterar, el art. 105-A fijaría un mínimo de 1000 colones y el art. 247(d) del Código un mínimo de 980. [Art. 105-A](fuentes/ley-impuesto-renta-oea.txt#L2405) · [Art. 247(d) y su mínimo](fuentes/codigo-tributario-oea.txt#L8138)
+- **Cruces entre leyes.** El informe presenta casos de solapamiento para el gravamen de conjuntos no domiciliados, los intereses de depósitos y la imputación del impuesto pagado en el extranjero. Estos casos dependen de si dos disposiciones deben regir la misma consecuencia y de la precedencia que corresponda. [Reglas de cuantía](CodigoTributario/Renta/Cuantias.lean)
+
+La transcripción y su índice cubren toda la edición. La verificación lógica cubre los supuestos, las relaciones de precedencia y las consecuencias formalizadas. Las cláusulas pendientes de formalizar y las reformas posteriores quedan fuera de esa verificación. `lake exe auditar --estricto` devuelve 1 cuando hay hallazgos bajo sus comprobaciones actuales.
 
 ## Verificación
 
@@ -56,6 +79,8 @@ lake env lean Ejemplos.lean
 python3 herramientas/generar_indice.py --verificar
 python3 herramientas/generar_clausulas.py --verificar
 python3 herramientas/generar_remisiones.py --verificar
+python3 herramientas/generar_renta.py --verificar
+python3 herramientas/generar_cruces_renta.py --verificar
 ```
 
-Los ejemplos prueban casos de aplicación con hechos conocidos o pendientes, fechas límite, bandas y mínimos de multas. También comprueban que cada artículo indexado tiene una regla, que cada multa y plazo modelados señalan una cláusula y que las partes reconstruyen exactamente la transcripción. [Ejemplos](Ejemplos.lean)
+Los ejemplos prueban casos de aplicación con hechos conocidos o pendientes, fechas límite, bandas y mínimos de multas. Comprueban que cada artículo indexado del Código tiene una regla, que las reglas normalizadas señalan sus cláusulas y que las partes reconstruyen exactamente ambas transcripciones. [Ejemplos](Ejemplos.lean)
