@@ -13,7 +13,7 @@ DESTINO = RAIZ / "CodigoTributario" / "ClausulasDatos.lean"
 DIVISION = re.compile(r"^(?:T[IÍ]TULO|CAP[IÍ]TULO|SECCI[OÓ]N) (?:[IVX]+|[A-ZÁÉÍÓÚÑ]+)$")
 CIERRE_DECRETO = re.compile(r"^DADO EN EL SAL[ÓO]N AZUL")
 ENUMERADOR = re.compile(r"^\s*(?:(?P<letra>[a-z]{1,3})\)|(?P<romano>[ivx]+)\.|"
-                        r"(?P<numero>\d+)(?:\.-|[.)])|(?P<guion>[-–•]))\s+\S", re.I)
+                        r"(?P<numero>\d+)(?:\.-|[.)-])|(?P<guion>[-–•]))\s+\S", re.I)
 
 # Estos artículos aparecen sin rúbrica en esta edición. El bloque precedente es
 # parte del artículo anterior. El art. 110 tiene dos líneas de rúbrica separadas.

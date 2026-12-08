@@ -18,6 +18,8 @@ def ct (numero : String) : ArticuloId := ⟨230, numero⟩
 
 def lisr (numero : String) : ArticuloId := ⟨134, numero⟩
 
+def iva (numero : String) : ArticuloId := ⟨296, numero⟩
+
 /-- Proposiciones sobre los hechos de un caso. -/
 inductive Condicion where
   | siempre

@@ -23,7 +23,7 @@ inductive FormaPlazo where
   | primerosHabilesMesSiguiente (cantidad : Nat)
   | finMesPosterior (cantidad : Nat)
   | fechaAnioSiguiente (mes : Month.Ordinal) (dia : Day.Ordinal)
-  deriving Repr
+  deriving DecidableEq, Repr
 
 /-- Determina el vencimiento nominal. Los plazos hábiles requieren un calendario que
 cubra el intervalo contado. Las prórrogas especiales se aplican por separado. -/
@@ -143,7 +143,17 @@ def plazosLeyRenta : List PlazoDeClausula := [
   ⟨⟨lisr "62", 1⟩, "Enterar la retención de renta", "Vencimiento del período de retención", .habiles 10 .diaSiguiente, []⟩
 ]
 
+/-- Vencimientos nominales de IVA. Los arts. 162 y 163 del Código remiten al art. 94. -/
+def plazosIva : List PlazoDeClausula := [
+  ⟨⟨iva "81", 1⟩, "Pagar liquidación de oficio de IVA", "Firmeza de la resolución liquidatoria", .meses 2 .fecha, []⟩,
+  ⟨⟨iva "94", 1⟩, "Declarar y enterar el IVA del período, incluidas retenciones y percepciones",
+    "Una fecha del período mensual pertinente", .primerosHabilesMesSiguiente 10, []⟩,
+  plazo "162" 1 "Enterar retención general de IVA" "Una fecha del mes de la adquisición" (.primerosHabilesMesSiguiente 10),
+  plazo "162-A" 6 "Enterar percepción de IVA por tarjetas" "Una fecha del mes de la percepción" (.primerosHabilesMesSiguiente 10),
+  plazo "163" 1 "Enterar percepción general de IVA" "Una fecha del mes de la transferencia" (.primerosHabilesMesSiguiente 10)
+]
+
 def plazosDe (articulo : ArticuloId) : List PlazoDeClausula :=
-  (plazosPorClausula ++ plazosLeyRenta).filter fun plazo => plazo.fuente.articulo == articulo
+  (plazosPorClausula ++ plazosLeyRenta ++ plazosIva).filter fun plazo => plazo.fuente.articulo == articulo
 
 end CodigoTributario

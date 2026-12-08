@@ -1,5 +1,6 @@
 import CodigoTributario.Indice
 import CodigoTributario.Renta.Datos
+import CodigoTributario.Iva.Datos
 import CodigoTributario.Reglas.TituloI
 import CodigoTributario.Reglas.TituloII
 import CodigoTributario.Reglas.TituloIII
@@ -19,10 +20,16 @@ def textoFuenteRenta : String := include_str "../fuentes/ley-impuesto-renta-oea.
 
 private def lineasRenta : Array String := (textoFuenteRenta.splitOn "\n").toArray
 
+def textoFuenteIva : String := include_str "../fuentes/ley-iva-oea.txt"
+
+private def lineasIva : Array String := (textoFuenteIva.splitOn "\n").toArray
+
 /-- El último segmento incluye el renglón vacío si la transcripción termina en salto de línea. -/
 def cantidadLineasFuente : Nat := lineasFuente.size
 
 def cantidadLineasRenta : Nat := lineasRenta.size
+
+def cantidadLineasIva : Nat := lineasIva.size
 
 private def leerRenglones (lineas : Array String) (linea cantidad : Nat) : Option String := do
   if linea == 0 || linea > lineas.size then none else
@@ -35,13 +42,14 @@ def leerFuente : Nat → Nat → Option String := leerRenglones lineasFuente
 
 def leerFuenteRenta : Nat → Nat → Option String := leerRenglones lineasRenta
 
+def leerFuenteIva : Nat → Nat → Option String := leerRenglones lineasIva
+
 def reglas : List Regla :=
   reglasTituloI ++ reglasTituloII ++ reglasTituloIII ++ reglasProcedimientos ++ reglasSanciones ++
     reglasTituloV ++ reglasTituloVI ++ reglasOtrosDecretos
 
 def buscarArticulo (articulo : ArticuloId) : Option Localizador :=
-  (indice.find? fun localizador => localizador.articulo == articulo).orElse fun () =>
-    indiceRenta.find? fun localizador => localizador.articulo == articulo
+  (indice ++ indiceRenta ++ indiceIva).find? (·.articulo == articulo)
 
 def reglasDe (articulo : ArticuloId) : List Regla :=
   reglas.filter fun regla => regla.articulo == articulo

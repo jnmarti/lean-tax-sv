@@ -73,6 +73,27 @@ open CodigoTributario
 
 La transcripción y su índice cubren toda la edición. La verificación lógica cubre los supuestos, las relaciones de precedencia y las consecuencias formalizadas. Las cláusulas pendientes de formalizar y las reformas posteriores quedan fuera de esa verificación. `lake exe auditar --estricto` devuelve 1 cuando hay hallazgos bajo sus comprobaciones actuales.
 
+## Ley de IVA
+
+La *Ley de Impuesto a la Transferencia de Bienes Muebles y a la Prestación de Servicios* se incorpora mediante la compilación que El Salvador remitió a la OEA junto con las del Código y de Renta. La ley original es el D.L. n.º 296, publicado el 31 de julio de 1992. La última reforma indicada en la compilación es el D.L. n.º 224, publicado el 17 de diciembre de 2009. La transcripción conserva las 50 páginas, con 178 artículos del D.L. 296 y 14 disposiciones reproducidas de otros decretos, para un total de 441 cláusulas. El SHA-256 del PDF es `7fb9d17fcc07d6a05088ceb26e8f9ce5617bbbaad4bc8dc01b93fb5de9398950`. [PDF de IVA](https://www.oas.org/juridico/spanish/mesicic3_slv_transferencia.pdf) · [Transcripción](fuentes/ley-iva-oea.txt)
+
+```lean
+import CodigoTributario
+
+open CodigoTributario
+
+#eval textoDeArticulo (iva "94")
+#eval plazosDe (iva "94")
+#eval creditoProporcionalIva 1300 600 300 100
+#eval reintegroExportadorMixtoIva 300 500 1000
+```
+
+El auditor verifica 74 remisiones asociadas a IVA, compara plazos y busca solapamientos de cuantías y mandatos. La base de `TasaIva.cuota` se expresa en centavos de dólar sin IVA para las retenciones y percepciones ordinarias indicadas. La cuota se devuelve en dólares exactos. Se distinguen los anticipos del débito fiscal. Las reglas de crédito comprueban requisitos documentales y de registro y calculan la proporcionalidad del art. 66 y el límite de reintegro del art. 77(c) sobre los datos elegibles aportados. Los resultados corresponden a la compilación histórica y a los supuestos formalizados. [Reglas y cálculos](CodigoTributario/Iva/Reglas.lean) · [Auditoría](CodigoTributario/Iva/Auditoria.lean)
+
+- **Plazos concordantes.** El art. 94 fija diez días hábiles del mes siguiente. Es el plazo al que remiten los arts. 162 y 163 del Código, y coincide en su cómputo con el del art. 162-A para las percepciones por tarjeta. El plazo de pago de liquidaciones de oficio coincide entre el art. 81 de IVA y el art. 74 del Código. [Art. 94](fuentes/ley-iva-oea.txt#L2061) · [Art. 81](fuentes/ley-iva-oea.txt#L1940)
+- **Remisiones a disposiciones derogadas.** El informe detecta ocho citas en seis artículos de IVA. Los arts. 18, 49, 57 y 62 todavía mencionan documentos de los arts. 97 o 100, que el Código derogó. La regulación de los documentos y del comprobante de retención figura en los arts. 107 y 112 del Código. El informe también señala citas de los arts. 44 y 73. [Art. 18 de IVA](fuentes/ley-iva-oea.txt#L534) · [Art. 107 del Código](fuentes/codigo-tributario-oea.txt#L2130) · [Art. 112 del Código](fuentes/codigo-tributario-oea.txt#L2280)
+- **Posible solapamiento en dietas laborales.** El art. 17(p) de IVA excluye las dietas regidas por la legislación laboral, mientras que el art. 162 del Código menciona dietas al regular una retención del 13%. El testigo supone que la retención cubre esa misma dieta y que la exclusión se aplica a la retención. El alcance de ambos supuestos requiere interpretación conjunta. [Art. 17(p) de IVA](fuentes/ley-iva-oea.txt#L512) · [Art. 162 del Código](fuentes/codigo-tributario-oea.txt#L4736)
+
 ## Integración continua
 
 GitHub Actions ejecuta la auditoría en cada actualización de `main` y al abrir, actualizar o reabrir un pull request. El informe se publica en un comentario del commit o del pull request. Las ejecuciones siguientes actualizan el comentario correspondiente. El flujo que publica los comentarios debe estar en la rama predeterminada del repositorio.
@@ -91,6 +112,8 @@ python3 herramientas/generar_clausulas.py --verificar
 python3 herramientas/generar_remisiones.py --verificar
 python3 herramientas/generar_renta.py --verificar
 python3 herramientas/generar_cruces_renta.py --verificar
+python3 herramientas/generar_iva.py --verificar
+python3 herramientas/generar_cruces_iva.py --verificar
 ```
 
-Los ejemplos prueban casos de aplicación con hechos conocidos o pendientes, fechas límite, bandas y mínimos de multas. Comprueban que cada artículo indexado del Código tiene una regla, que las reglas normalizadas señalan sus cláusulas y que las partes reconstruyen exactamente ambas transcripciones. [Ejemplos](Ejemplos.lean)
+Los ejemplos prueban casos de aplicación con hechos conocidos o pendientes, fechas límite, bandas y mínimos de multas. Comprueban que cada artículo indexado del Código tiene una regla, que las reglas normalizadas señalan sus cláusulas y que las partes reconstruyen exactamente las transcripciones. [Ejemplos](Ejemplos.lean)

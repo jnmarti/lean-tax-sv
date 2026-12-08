@@ -294,3 +294,77 @@ private def impuestoTabla37 (base : Nat) : Option Rat :=
     throw (IO.userError "La declaración anual de renta se presenta hasta el cuarto mes posterior")
 
 example : (FormaPlazo.finMesPosterior 4).calcular date("2010-12-31") = some date("2011-04-30") := by decide
+
+#eval show IO Unit from do
+  unless indiceIva.size == 192 && articuladoIva.size == indiceIva.size &&
+      (articuladoIva.foldl (fun cantidad entrada => cantidad + entrada.clausulas.size) 0) == 441 do
+    throw (IO.userError "El índice de IVA debe conservar cada entrada y cláusula de la edición")
+  let mut siguiente := 1
+  for parte in partesDocumentoIva do
+    unless siguiente == parte.primeraLinea && parte.primeraLinea ≤ parte.ultimaLinea do
+      throw (IO.userError "La partición de IVA tiene un salto o solapamiento")
+    siguiente := parte.ultimaLinea + 1
+  unless siguiente == cantidadLineasIva + 1 &&
+      String.intercalate "\n" (partesDocumentoIva.filterMap ParteFuente.textoIva) == textoFuenteIva do
+    throw (IO.userError "La edición de IVA debe reconstruirse sin perder renglones")
+  unless (textoDeClausula ⟨iva "94", 1⟩).any (·.startsWith "Artículo 94.-") do
+    throw (IO.userError "El buscador de cláusulas debe leer el texto de IVA")
+  for remision in remisionesIva do
+    unless (buscarClausula remision.origen).isSome && (buscarArticulo remision.destino).isSome do
+      throw (IO.userError s!"Falta el localizador de una remisión de IVA {repr remision}")
+  for fuente in (plazosIva.map (·.fuente) ++ tasasIva.map (·.fuente) ++ normasConductaIva.map (·.fuente)) do
+    unless (buscarClausula fuente).isSome do
+      throw (IO.userError s!"Falta una fuente de regla de IVA {repr fuente}")
+  let hallazgos := remisionesIva.filterMap Remision.verificar
+  for (origen, destino) in [("18", "97"), ("18", "100"), ("45", "44"), ("171", "73")] do
+    unless hallazgos.any (fun h => h.remision.origen.articulo == iva origen &&
+        h.remision.destino == iva destino && h.problema == .articuloDerogado) do
+      throw (IO.userError s!"Debe señalarse la remisión de IVA {origen} al derogado art. {destino}")
+  unless hallazgos.length == 8 && derogatoriasConTextoPosteriorIva == [iva "165"] do
+    throw (IO.userError "El auditor debe distinguir remisiones rotas de texto posterior a la derogación")
+  for articulo in ["162", "163"] do
+    unless remisionesIva.any (fun r => r.origen == ⟨ct articulo, 1⟩ && r.destino == iva "94") do
+      throw (IO.userError s!"El plazo del CT art. {articulo} debe remitir al art. 94 IVA")
+  for (primero, segundo) in paresPlazoIva do
+    unless plazosIvaConcordantes primero segundo == some true do
+      throw (IO.userError "Los plazos concordantes de IVA y el Código deben computarse de la misma forma")
+  let some plazo := (plazosDe (iva "94")).head?
+    | throw (IO.userError "El plazo del art. 94 IVA debe estar disponible en plazosDe")
+  let calendarioIva := { calendario with desde := date("2010-10-01") }
+  unless plazo.forma.calcular date("2010-09-30") (some calendarioIva) == some date("2010-10-15") do
+    throw (IO.userError "El plazo del art. 94 debe contar diez días hábiles en el mes siguiente")
+
+#eval show IO Unit from do
+  let some ordinaria := tasasIva.find? (·.fuente == ⟨ct "162", 1⟩)
+    | throw (IO.userError "Falta la retención ordinaria de IVA")
+  let some especial := tasasIva.find? (·.fuente == ⟨ct "162", 7⟩)
+    | throw (IO.userError "Falta la retención especial de IVA")
+  let hechoInscrito := "proveedor inscrito en IVA"
+  let hechosInscrito _ := some true
+  let hechosNoInscrito hecho := some (hecho != hechoInscrito)
+  unless ordinaria.cuota hechosInscrito 9999 == none && ordinaria.cuota hechosInscrito 10000 == some 1 &&
+      especial.cuota hechosInscrito 10000 == none && especial.cuota hechosNoInscrito 10000 == some 13 do
+    throw (IO.userError "CT 162 debe distinguir el umbral de US$100 y el estado de inscripción")
+  let some debito := tasasIva.find? (·.fuente == ⟨iva "54", 1⟩)
+    | throw (IO.userError "Falta la tasa general de IVA")
+  let gravada := "operación en principio sujeta a IVA"
+  let vivienda := "arrendamiento de inmueble destinado a vivienda"
+  unless debito.cuota (fun hecho => some (hecho == gravada)) 10000 == some 13 &&
+      debito.cuota (fun hecho => some (hecho == gravada || hecho == vivienda)) 10000 == none do
+    throw (IO.userError "El arrendamiento exento debe quedar fuera de la tasa general")
+  unless (compararParesTasaIva tasasIva).all Option.isNone do
+    throw (IO.userError "Las tasas de distinto ámbito o concepto no deben originar choques")
+  let conflicto := compararParesTasaIva [{ debito with supuesto := .siempre },
+    { debito with supuesto := .siempre, puntosBase := 1200 }]
+  unless conflicto.any (·.isSome) do
+    throw (IO.userError "Una divergencia entre tasas aplicables debe producir un testigo")
+  let choques := buscarChoquesConducta normasConductaIva
+  unless choques.length == 1 && choques.any (fun h => h.obligacion == ⟨ct "162", 7⟩ &&
+      h.prohibicion == ⟨iva "17", 17⟩) do
+    throw (IO.userError "El auditor debe producir el caso condicionado de dietas laborales")
+
+example : creditoProporcionalIva 1300 600 300 100 = some 780 := by decide
+example : creditoProporcionalIva 1300 0 0 0 = none := by decide
+example : reintegroExportadorMixtoIva 300 500 1000 = some 65 := by decide
+example : reintegroExportadorMixtoIva 50 500 1000 = some 25 := by decide
+example : reintegroExportadorMixtoIva 50 1001 1000 = none := by decide
