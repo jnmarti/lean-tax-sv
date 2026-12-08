@@ -1,0 +1,5 @@
+name = "lean-tax-sv"
+defaultTargets = ["CodigoTributario"]
+
+[[lean_lib]]
+name = "CodigoTributario"
