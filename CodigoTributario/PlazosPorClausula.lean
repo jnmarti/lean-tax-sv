@@ -135,7 +135,15 @@ def plazosPorClausula : List PlazoDeClausula := [
   ⟨⟨⟨233, "91"⟩, 1⟩, "Adecuación para aplicar percepción del art. 163", "Vigencia del D.L. 233", .meses 3 .diaSiguiente, []⟩
 ]
 
+/-- Vencimientos nominales de renta, una vez establecida su procedencia. -/
+def plazosLeyRenta : List PlazoDeClausula := [
+  ⟨⟨lisr "48", 1⟩, "Presentar declaración jurada anual", "Fin del ejercicio o período", .finMesPosterior 4, []⟩,
+  ⟨⟨lisr "49", 1⟩, "Liquidar renta de conjunto no domiciliado", "Realización del evento", .habiles 1 .diaSiguiente, []⟩,
+  ⟨⟨lisr "51", 1⟩, "Pagar impuesto anual", "Fin del ejercicio o período", .finMesPosterior 4, []⟩,
+  ⟨⟨lisr "62", 1⟩, "Enterar la retención de renta", "Vencimiento del período de retención", .habiles 10 .diaSiguiente, []⟩
+]
+
 def plazosDe (articulo : ArticuloId) : List PlazoDeClausula :=
-  plazosPorClausula.filter fun plazo => plazo.fuente.articulo == articulo
+  (plazosPorClausula ++ plazosLeyRenta).filter fun plazo => plazo.fuente.articulo == articulo
 
 end CodigoTributario

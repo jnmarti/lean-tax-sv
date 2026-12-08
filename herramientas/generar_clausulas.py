@@ -99,7 +99,7 @@ def leer_forma(linea):
     return '.guion'
 
 
-def segmentar(renglones):
+def segmentar(renglones, *, paginas_continuadas=PAGINAS_CONTINUADAS, codigo=True):
     clausulas = []
     niveles = []
     renglon_anterior = 0
@@ -110,7 +110,7 @@ def segmentar(renglones):
         separada_por_nota = separada_por_nota or (renglon_anterior != 0 and numero > renglon_anterior + 1)
         renglon_anterior = numero
         if PAGINA.fullmatch(linea):
-            pagina_continuada = numero in PAGINAS_CONTINUADAS
+            pagina_continuada = numero in paginas_continuadas
             separacion = False
             continue
         if not linea.strip():
@@ -118,12 +118,14 @@ def segmentar(renglones):
             continue
 
         forma = leer_forma(linea)
-        sangria = SANGRIAS.get(numero, len(linea) - len(linea.lstrip()))
-        if 7630 < numero < 7764 and forma:
+        sangria = len(linea) - len(linea.lstrip())
+        if codigo:
+            sangria = SANGRIAS.get(numero, sangria)
+        if codigo and 7630 < numero < 7764 and forma:
             sangria = 8
-        if 2443 <= numero <= 2462 and forma and forma.startswith('.numeral'):
+        if codigo and 2443 <= numero <= 2462 and forma and forma.startswith('.numeral'):
             sangria = 16
-        if 2472 <= numero <= 2483 and forma and forma.startswith('.numeral'):
+        if codigo and 2472 <= numero <= 2483 and forma and forma.startswith('.numeral'):
             sangria = 16
         if not clausulas or forma or (separacion and not pagina_continuada) or separada_por_nota:
             if forma or sangria:

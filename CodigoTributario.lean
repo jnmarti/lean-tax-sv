@@ -2,3 +2,5 @@ import CodigoTributario.Clausulas
 import CodigoTributario.Calculos
 import CodigoTributario.Multas
 import CodigoTributario.PlazosPorClausula
+import CodigoTributario.Auditoria
+import CodigoTributario.Renta.Auditoria

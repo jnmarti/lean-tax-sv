@@ -16,6 +16,8 @@ structure ArticuloId where
 
 def ct (numero : String) : ArticuloId := ⟨230, numero⟩
 
+def lisr (numero : String) : ArticuloId := ⟨134, numero⟩
+
 /-- Proposiciones sobre los hechos de un caso. -/
 inductive Condicion where
   | siempre
@@ -47,6 +49,21 @@ private def disy : Option Bool → Option Bool → Option Bool
   | some false, some false => some false
   | _, _ => none
 
+private def conserva (anterior posterior : Option Bool) : Prop :=
+  ∀ valor, anterior = some valor → posterior = some valor
+
+private theorem conj_conserva {a b c d : Option Bool} (izquierda : conserva a c) (derecha : conserva b d) :
+    conserva (conj a b) (conj c d) := by
+  rcases a with _ | (a | a) <;> rcases b with _ | (b | b) <;>
+    rcases c with _ | (c | c) <;> rcases d with _ | (d | d) <;>
+    simp_all [conserva, conj]
+
+private theorem disy_conserva {a b c d : Option Bool} (izquierda : conserva a c) (derecha : conserva b d) :
+    conserva (disy a b) (disy c d) := by
+  rcases a with _ | (a | a) <;> rcases b with _ | (b | b) <;>
+    rcases c with _ | (c | c) <;> rcases d with _ | (d | d) <;>
+    simp_all [conserva, disy]
+
 /-- `some true` confirma el supuesto, `some false` lo descarta y `none` deja su aplicación abierta. -/
 def evaluar (hechos : String → Option Bool) : Condicion → Option Bool
   | .siempre => some true
@@ -54,6 +71,28 @@ def evaluar (hechos : String → Option Bool) : Condicion → Option Bool
   | .no condicion => (evaluar hechos condicion).map Bool.not
   | .y izq der => conj (evaluar hechos izq) (evaluar hechos der)
   | .o izq der => disy (evaluar hechos izq) (evaluar hechos der)
+
+/-- Si los hechos conocidos se conservan, también se conserva toda evaluación ya determinada. -/
+theorem evaluar_conserva {parcial extension : String → Option Bool}
+    (conocidos : ∀ hecho valor, parcial hecho = some valor → extension hecho = some valor)
+    (condicion : Condicion) {valor : Bool} (decidido : evaluar parcial condicion = some valor) :
+    evaluar extension condicion = some valor := by
+  have conservaCondicion : conserva (evaluar parcial condicion) (evaluar extension condicion) := by
+    clear decidido
+    induction condicion with
+    | siempre => simp [conserva, evaluar]
+    | hecho descripcion => exact conocidos descripcion
+    | no condicion ih =>
+      intro valor evaluado
+      cases previo : evaluar parcial condicion with
+      | none => simp [evaluar, previo] at evaluado
+      | some conocido =>
+        change (evaluar parcial condicion).map Bool.not = some valor at evaluado
+        rw [previo] at evaluado
+        simpa [evaluar, ih conocido previo] using evaluado
+    | y izq der ihIzq ihDer => exact conj_conserva ihIzq ihDer
+    | o izq der ihIzq ihDer => exact disy_conserva ihIzq ihDer
+  exact conservaCondicion valor decidido
 
 /-- Interpretación lógica con hechos determinados. -/
 def seCumple (hechos : String → Prop) : Condicion → Prop

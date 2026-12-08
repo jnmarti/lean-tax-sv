@@ -1,4 +1,5 @@
 import CodigoTributario.Indice
+import CodigoTributario.Renta.Datos
 import CodigoTributario.Reglas.TituloI
 import CodigoTributario.Reglas.TituloII
 import CodigoTributario.Reglas.TituloIII
@@ -14,22 +15,33 @@ def textoFuente : String := include_str "../fuentes/codigo-tributario-oea.txt"
 
 private def lineasFuente : Array String := (textoFuente.splitOn "\n").toArray
 
+def textoFuenteRenta : String := include_str "../fuentes/ley-impuesto-renta-oea.txt"
+
+private def lineasRenta : Array String := (textoFuenteRenta.splitOn "\n").toArray
+
 /-- El último segmento incluye el renglón vacío si la transcripción termina en salto de línea. -/
 def cantidadLineasFuente : Nat := lineasFuente.size
 
-/-- Devuelve líneas consecutivas de la transcripción, numeradas desde 1. -/
-def leerFuente (linea cantidad : Nat) : Option String := do
-  if linea == 0 || linea > lineasFuente.size then none else
+def cantidadLineasRenta : Nat := lineasRenta.size
+
+private def leerRenglones (lineas : Array String) (linea cantidad : Nat) : Option String := do
+  if linea == 0 || linea > lineas.size then none else
     let inicio := linea - 1
     let fin := inicio + cantidad
-    some (String.intercalate "\n" (lineasFuente.extract inicio fin).toList)
+    some (String.intercalate "\n" (lineas.extract inicio fin).toList)
+
+/-- Devuelve líneas consecutivas de la transcripción, numeradas desde 1. -/
+def leerFuente : Nat → Nat → Option String := leerRenglones lineasFuente
+
+def leerFuenteRenta : Nat → Nat → Option String := leerRenglones lineasRenta
 
 def reglas : List Regla :=
   reglasTituloI ++ reglasTituloII ++ reglasTituloIII ++ reglasProcedimientos ++ reglasSanciones ++
     reglasTituloV ++ reglasTituloVI ++ reglasOtrosDecretos
 
 def buscarArticulo (articulo : ArticuloId) : Option Localizador :=
-  indice.find? fun localizador => localizador.articulo == articulo
+  (indice.find? fun localizador => localizador.articulo == articulo).orElse fun () =>
+    indiceRenta.find? fun localizador => localizador.articulo == articulo
 
 def reglasDe (articulo : ArticuloId) : List Regla :=
   reglas.filter fun regla => regla.articulo == articulo

@@ -3,3 +3,7 @@ defaultTargets = ["CodigoTributario"]
 
 [[lean_lib]]
 name = "CodigoTributario"
+
+[[lean_exe]]
+name = "auditar"
+root = "Auditar"
