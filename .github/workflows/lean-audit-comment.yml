@@ -72,14 +72,50 @@ jobs:
             const escapeText = value => value.replace(/[\p{Cc}\p{Cf}\s]+/gu, ' ').trim()
               .replace(/[&<>]/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[char]))
               .replaceAll('@', '＠').replaceAll('#', '＃').replace(/[\\`*_~\[\]|!]/g, '\\$&');
-            let body = `${marker}\n## Auditoría tributaria en Lean\n\n` +
-              `Commit \`${sha}\` · [Ejecución de CI](${runUrl})\n\n`;
+            // Treat the audited revision's output as untrusted data. Only allow links
+            // to the three source transcriptions and pin them to the audited commit.
+            const sourceRepo = run.head_repository?.full_name ?? `${repo.owner}/${repo.repo}`;
+            const sourceBase = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(sourceRepo) &&
+              /^[0-9a-f]{40}$/.test(sha) ? `${context.serverUrl}/${sourceRepo}/blob/${sha}/` : null;
+            // Lean prints exact rational amounts; show finite decimals without rounding.
+            const readableAmounts = value => value.replace(/(¢|US\$)(-?\d{1,30})\/([1-9]\d{0,29})/g,
+              (whole, currency, num, den) => {
+                const n = BigInt(num), d = BigInt(den), abs = n < 0n ? -n : n;
+                let remainder = abs % d, decimals = '';
+                for (let i = 0; remainder && i < 12; i++) {
+                  remainder *= 10n;
+                  decimals += String(remainder / d);
+                  remainder %= d;
+                }
+                if (remainder) return whole;
+                return currency + (n < 0n ? '-' : '') + String(abs / d) + (decimals ? '.' + decimals : '');
+              });
+            const renderText = value => {
+              value = readableAmounts(value);
+              const pattern = /\[([^\]\r\n]{1,160})\]\((fuentes\/(?:codigo-tributario-oea|ley-impuesto-renta-oea|ley-iva-oea)\.txt#L([1-9]\d{0,6})-L([1-9]\d{0,6}))\)/g;
+              const fragment = text => text.trim() ?
+                (/^\s/.test(text) ? ' ' : '') + escapeText(text) + (/\s$/.test(text) ? ' ' : '') :
+                (text.length ? ' ' : '');
+              let result = '', cursor = 0;
+              for (const match of value.matchAll(pattern)) {
+                result += fragment(value.slice(cursor, match.index));
+                const label = escapeText(match[1]);
+                result += sourceBase && Number(match[3]) <= Number(match[4])
+                  ? `[${label}](${sourceBase}${match[2]})` : label;
+                cursor = match.index + match[0].length;
+              }
+              return (result + fragment(value.slice(cursor))).trim();
+            };
+            let body = `${marker}\n## Informe de revisión de la legislación tributaria\n\n` +
+              `Versión revisada: \`${sha.slice(0, 7)}\` · [Registro técnico](${runUrl})\n\n`;
             const addList = (title, items) => {
-              body += `\n**${title}**\n\n`;
+              body += `\n### ${title}\n\n`;
               for (const [index, item] of items.entries()) {
-                const line = `- ${escapeText(item)}\n`;
+                const [summary, ...assumptions] = item.split(' Para este ejemplo se supone lo siguiente: ');
+                const detail = assumptions.length ? `\n   **Datos del ejemplo:** ${renderText(assumptions.join(' Para este ejemplo se supone lo siguiente: '))}\n` : '';
+                const line = `${index + 1}. ${renderText(summary)}\n${detail}\n`;
                 if (Buffer.byteLength(body + line, 'utf8') > 56000) {
-                  body += `- ${items.length - index} entradas adicionales en el informe de la ejecución.\n`;
+                  body += `- Hay ${items.length - index} puntos adicionales en el registro técnico.\n`;
                   break;
                 }
                 body += line;
@@ -87,12 +123,13 @@ jobs:
             };
             if (report) {
               body += `${escapeText(report.scope)}\n\n` +
-                `**Aserciones evaluadas:** ${report.total} · **Fallidas:** ${report.failed}\n`;
-              if (report.failed) addList('Inconsistencias y posibles conflictos', report.findings);
-              else body += '\nNo se encontraron inconsistencias.\n';
-              if (report.observations.length) addList('Observaciones para revisión', report.observations);
+                `**Comprobaciones realizadas:** ${report.total} · **Hallazgos que requieren revisión:** ${report.failed}\n`;
+              body += '\nLos resultados son avisos para revisión jurídica, no una declaración definitiva de que la ley sea contradictoria. El análisis abarca únicamente las reglas formalizadas y las versiones históricas indicadas; no comprueba la legislación vigente. Los enlaces llevan al texto de la disposición en la versión revisada.\n';
+              if (report.failed) addList('Posibles errores o conflictos', report.findings);
+              else body += '\nNo se encontraron conflictos en las comprobaciones realizadas. Esto no garantiza que toda la legislación sea consistente.\n';
+              if (report.observations.length) addList('Otros puntos que conviene verificar', report.observations);
             } else {
-              body += 'La ejecución no produjo un informe de aserciones válido. Consulta el registro de CI.\n';
+              body += 'No se pudo completar el informe automático. Consulta el registro técnico; no debe interpretarse como ausencia de conflictos.\n';
             }
 
             const isAuditComment = comment => comment.user?.login === 'github-actions[bot]' &&
