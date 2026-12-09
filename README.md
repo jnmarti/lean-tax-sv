@@ -1,5 +1,7 @@
 # Legislación tributaria de El Salvador en Lean 4
 
+[Plain-English README](README.en.md)
+
 El proyecto incorpora el texto completo de la compilación histórica del Código Tributario y un modelo de sus seis títulos. El índice abarca 324 artículos del Decreto Legislativo n.º 230, incluidos los artículos con sufijo y los tres marcados como derogados, y 12 disposiciones de otros decretos reproducidas en las notas. Cada entrada identifica el decreto, el artículo, la página y la línea de la transcripción. Sus 1572 cláusulas registran los párrafos y enumeradores de la edición y la relación entre cada enumeración y su encabezado inmediato. [Catálogo de Lean](CodigoTributario/Catalogo.lean) · [Consulta de cláusulas](CodigoTributario/Clausulas.lean)
 
 El Decreto Legislativo n.º 230, del 14 de diciembre de 2000, se publicó en el Diario Oficial n.º 241, tomo 349, del 22 de diciembre de 2000. La última reforma indicada en la compilación es el Decreto Legislativo n.º 233, publicado el 21 de diciembre de 2009. La edición de referencia es la que El Salvador remitió a la OEA. [Ficha de El Salvador ante el MESICIC](https://www.oas.org/juridico/spanish/mesicic3_slv_sp.htm) · [PDF del Código](https://www.oas.org/juridico/spanish/mesicic3_slv_tributario.pdf)
