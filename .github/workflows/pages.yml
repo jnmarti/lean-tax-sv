@@ -27,6 +27,14 @@ jobs:
           lake build auditar
           lake exe auditar --json > "$RUNNER_TEMP/audit.json"
           jq --arg sha "$GITHUB_SHA" '. + {sha: $sha}' "$RUNNER_TEMP/audit.json" > site/audit.json
+      - name: Render website preview
+        run: |
+          python3 -m http.server 8765 --directory site >/tmp/lex-server.log 2>&1 &
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --window-size=1440,2280 --virtual-time-budget=4000 --screenshot=/tmp/lex-preview.png http://localhost:8765/
+          convert /tmp/lex-preview.png -resize 1200x -quality 82 /tmp/lex-preview.jpg
+          echo LEX_PREVIEW_BEGIN
+          base64 -w 120 /tmp/lex-preview.jpg
+          echo LEX_PREVIEW_END
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
