@@ -35,7 +35,8 @@ jobs:
           python3 herramientas/generar_cruces_iva.py --verificar
       - name: Build and run regression examples
         run: |
-          lake build CodigoTributario auditar
+          lake build CodigoTributario auditar investigar CodigoTributario.Investigacion.Pruebas
+          lake exe investigar
           lake env lean Ejemplos.lean
       - name: Run the legal audit
         run: |

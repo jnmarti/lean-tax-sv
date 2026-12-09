@@ -1,3 +1,4 @@
+import CodigoTributario.Investigacion.Pruebas
 import CodigoTributario
 
 open Std.Time CodigoTributario

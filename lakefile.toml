@@ -7,3 +7,7 @@ name = "CodigoTributario"
 [[lean_exe]]
 name = "auditar"
 root = "Auditar"
+
+[[lean_exe]]
+name = "investigar"
+root = "Investigar"
