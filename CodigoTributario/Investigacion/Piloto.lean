@@ -1,4 +1,4 @@
-import CodigoTributario.Investigacion.Deduccion
+import CodigoTributario.Investigacion.Simbolico
 
 namespace CodigoTributario.Investigacion
 
@@ -9,7 +9,7 @@ inductive AtomoFiscal where
   | remuneracionComprendida | aguinaldoDiciembre | beneficiarioComprendido
   | porcionDentroDelMinimo | excepcionDescartada
   | exigirRetencion | excluirRetencion
-  deriving Repr, DecidableEq
+  deriving Repr, DecidableEq, Hashable
 
 open AtomoFiscal
 
@@ -43,10 +43,14 @@ def admisibleRetencion (datos : List AtomoFiscal) : Bool :=
   !(decide (excepcionDescartada ∈ datos) &&
     [aguinaldoDiciembre, beneficiarioComprendido, porcionDentroDelMinimo].all datos.contains)
 
+def observablesRetencion := [remuneracionComprendida, aguinaldoDiciembre,
+  beneficiarioComprendido, porcionDentroDelMinimo, excepcionDescartada]
+
+def incompatiblesRetencion := [[excepcionDescartada, aguinaldoDiciembre,
+  beneficiarioComprendido, porcionDentroDelMinimo]]
+
 def buscarRetencion (aplicarExcepcion : Bool) :=
-  buscarPar (retencion aplicarExcepcion)
-    (escenarios [remuneracionComprendida, aguinaldoDiciembre, beneficiarioComprendido,
-      porcionDentroDelMinimo, excepcionDescartada])
-    admisibleRetencion exigirRetencion excluirRetencion
+  buscarParSimbolico (retencion aplicarExcepcion) observablesRetencion
+    incompatiblesRetencion exigirRetencion excluirRetencion
 
 end CodigoTributario.Investigacion
