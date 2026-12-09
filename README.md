@@ -6,6 +6,10 @@ El Decreto Legislativo n.º 230, del 14 de diciembre de 2000, se publicó en el 
 
 Las 163 páginas del PDF se extrajeron con `pdftotext -layout`. Se rotularon las páginas y se normalizaron los espacios al final de las líneas. El texto completo está disponible desde Lean mediante `textoFuente`. El SHA-256 del PDF es `8700833a99a5d6dafe9c6ee700777dc5f72cf486e82294c2d5f5f8f9596618bb`. [Transcripción](fuentes/codigo-tributario-oea.txt)
 
+## ¿Para qué sirve este proyecto?
+
+Busca posibles errores, contradicciones y diferencias de cálculo en tres leyes tributarias salvadoreñas. La idea es estudiar las consecuencias de las disposiciones como un sistema de reglas relacionadas: una conclusión de un artículo puede servir como punto de partida para aplicar otro, aunque no se citen entre sí. Lean comprueba matemáticamente el razonamiento formalizado; los hallazgos siguen sujetos a revisión jurídica. Se utilizan ediciones históricas de 2009, no la legislación vigente.
+
 ## Uso
 
 Importe `CodigoTributario` para consultar el articulado y evaluar los supuestos de un artículo. `ct` identifica artículos del Código. Para una disposición reproducida de otro decreto, use su número de decreto y su número de artículo. El ordinal de una cláusula empieza en uno y sigue el orden de los bloques de ese artículo en la edición. `partesDocumento` conserva el orden físico de la transcripción, incluidos las rúbricas y los materiales de la edición que rodean el articulado. [Estructura de la edición](CodigoTributario/TextoEstructura.lean)
@@ -94,11 +98,17 @@ El auditor verifica 74 remisiones asociadas a IVA, compara plazos y busca solapa
 - **Remisiones a disposiciones derogadas.** El informe detecta ocho citas en seis artículos de IVA. Los arts. 18, 49, 57 y 62 todavía mencionan documentos de los arts. 97 o 100, que el Código derogó. La regulación de los documentos y del comprobante de retención figura en los arts. 107 y 112 del Código. El informe también señala citas de los arts. 44 y 73. [Art. 18 de IVA](fuentes/ley-iva-oea.txt#L534) · [Art. 107 del Código](fuentes/codigo-tributario-oea.txt#L2130) · [Art. 112 del Código](fuentes/codigo-tributario-oea.txt#L2280)
 - **Posible solapamiento en dietas laborales.** El art. 17(p) de IVA excluye las dietas regidas por la legislación laboral, mientras que el art. 162 del Código menciona dietas al regular una retención del 13%. El testigo supone que la retención cubre esa misma dieta y que la exclusión se aplica a la retención. El alcance de ambos supuestos requiere interpretación conjunta. [Art. 17(p) de IVA](fuentes/ley-iva-oea.txt#L512) · [Art. 162 del Código](fuentes/codigo-tributario-oea.txt#L4736)
 
+## Cómo leer los informes automáticos
+
+Cada informe separa los **posibles errores o conflictos**, que surgen de las comprobaciones automáticas, de **otros puntos que conviene verificar**, como diferencias entre versiones de una disposición. Los enlaces en el nombre de cada artículo o literal abren directamente el texto correspondiente en la versión del repositorio que se analizó. No hace falta buscar el archivo ni su número de línea.
+
+Por ejemplo, si dos artículos establecen multas diferentes por un mismo hecho, el informe indica qué situación se examinó, cuánto daría cada disposición y qué debe confirmar la persona encargada de la revisión. Los datos de los ejemplos son hipotéticos: no describen expedientes reales. Un resultado sin hallazgos solo significa que las comprobaciones realizadas no encontraron conflictos. El motor deductivo del apartado anterior se ejecuta también en CI como piloto independiente; aún no incorpora todas sus posibles conclusiones al informe de hallazgos.
+
 ## Integración continua
 
 GitHub Actions ejecuta la auditoría en cada actualización de `main` y al abrir, actualizar o reabrir un pull request. El informe se publica en un comentario del commit o del pull request. Las ejecuciones siguientes actualizan el comentario correspondiente. El flujo que publica los comentarios debe estar en la rama predeterminada del repositorio.
 
-Cada remisión, número de artículo normalizado, par comparable de mandatos o de cuantías y caso de multa evaluado cuenta como una aserción. El informe presenta un testigo por aserción fallida y distingue las observaciones que requieren revisión, como las diferencias entre versiones de un artículo. El total excluye las pruebas de regresión y las verificaciones de generación de archivos. CI falla cuando no puede completar esas verificaciones o ejecutar el auditor. Los hallazgos jurídicos se informan en el comentario y en el registro de la ejecución. `lake exe auditar --json` genera el mismo informe estructurado. [Flujo de auditoría](.github/workflows/lean-audit.yml) · [Flujo de publicación](.github/workflows/lean-audit-comment.yml)
+Cada remisión, número de artículo normalizado, par comparable de mandatos o de cuantías y caso de multa evaluado cuenta como una comprobación. El informe presenta un ejemplo por comprobación que detecta un problema y distingue las observaciones que requieren revisión, como las diferencias entre versiones de un artículo. El total de comprobaciones excluye las pruebas de regresión y las verificaciones de generación de archivos. CI falla cuando no puede completar esas verificaciones o ejecutar el auditor. Los hallazgos jurídicos se informan en el comentario y en el registro de la ejecución. `lake exe auditar --json` genera el mismo informe estructurado. [Flujo de auditoría](.github/workflows/lean-audit.yml) · [Flujo de publicación](.github/workflows/lean-audit-comment.yml)
 
 ## Verificación
 
