@@ -41,11 +41,10 @@
       "id": 4,
       "estado": "remision_persistente",
       "articulos": "IVA 18(a) → 97",
-      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "corte": "IVA Asamblea 08/11/2019",
       "explicacion": "La referencia y la derogación del 97 subsisten en la edición cotejada. Revisar CT 107 y el régimen DTE; no equivale a una corrección expresa.",
       "fuentes": [
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=10",
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=40",
+        "https://www.asamblea.gob.sv/sites/default/files/documents/decretos/D4353A4C-CB73-4B82-9B9E-C0C94B40DE34.pdf",
         "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
       ]
     },
@@ -53,11 +52,10 @@
       "id": 5,
       "estado": "remision_persistente",
       "articulos": "IVA 18(a) → 100",
-      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "corte": "IVA Asamblea 08/11/2019",
       "explicacion": "El 100 sigue derogado en la edición cotejada; CT 110 regula ajustes documentales.",
       "fuentes": [
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=10",
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=41",
+        "https://www.asamblea.gob.sv/sites/default/files/documents/decretos/D4353A4C-CB73-4B82-9B9E-C0C94B40DE34.pdf",
         "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
       ]
     },
@@ -65,21 +63,23 @@
       "id": 6,
       "estado": "remision_persistente",
       "articulos": "IVA 18, bloque 7 → 97",
-      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "corte": "IVA Asamblea 08/11/2019",
       "explicacion": "Sigue la referencia al artículo derogado en la edición cotejada; contrastar CT 107 y 119-B/G.",
       "fuentes": [
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=11",
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=40",
+        "https://www.asamblea.gob.sv/sites/default/files/documents/decretos/D4353A4C-CB73-4B82-9B9E-C0C94B40DE34.pdf",
         "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
       ]
     },
     {
       "id": 7,
-      "estado": "diferencia_documental",
+      "estado": "remision_persistente",
       "articulos": "IVA 45(h) → 44",
-      "corte": "IVA compilación posterior a D.L. 498 (2013)",
-      "explicacion": "La otra compilación describe agua y alcantarillado en 45(h), sin la referencia histórica al 44. La redacción resulta extraña bajo importaciones; falta cotejar los decretos originales y la edición de 2019. No se declara corregido por reforma.",
+      "corte": "IVA Asamblea 08/11/2019; Hacienda 18/11/2025",
+      "explicacion": "La compilación de Asamblea de 2019 conserva maquinaria y la referencia al 44, derogado por D.L. 877 de 2000. Hacienda sigue identificando 45(h) como base legal de la exención en 2025. Una compilación anterior de Aduanas contiene texto discrepante sobre agua y alcantarillado; no se toma como reforma.",
       "fuentes": [
+        "https://www.asamblea.gob.sv/sites/default/files/documents/decretos/D4353A4C-CB73-4B82-9B9E-C0C94B40DE34.pdf#page=15",
+        "https://www.asamblea.gob.sv/sites/default/files/documents/decretos/A7D6593B-2E97-4607-9EC8-11C34E12D2DA.pdf",
+        "https://www.mh.gob.sv/servicios/exencion-del-iva-por-importacion-de-maquinaria/",
         "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=18"
       ]
     },
@@ -87,11 +87,10 @@
       "id": 8,
       "estado": "remision_persistente",
       "articulos": "IVA 49 → 97",
-      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "corte": "IVA Asamblea 08/11/2019",
       "explicacion": "Sigue la cita al 97 derogado; revisar CT 107 para documentación.",
       "fuentes": [
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=22",
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=40",
+        "https://www.asamblea.gob.sv/sites/default/files/documents/decretos/D4353A4C-CB73-4B82-9B9E-C0C94B40DE34.pdf",
         "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
       ]
     },
@@ -99,11 +98,10 @@
       "id": 9,
       "estado": "remision_persistente",
       "articulos": "IVA 57 → 97",
-      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "corte": "IVA Asamblea 08/11/2019",
       "explicacion": "Sigue la cita al 97 derogado; revisar CT 107 y DTE.",
       "fuentes": [
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=24",
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=40",
+        "https://www.asamblea.gob.sv/sites/default/files/documents/decretos/D4353A4C-CB73-4B82-9B9E-C0C94B40DE34.pdf",
         "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
       ]
     },
@@ -111,11 +109,10 @@
       "id": 10,
       "estado": "remision_persistente",
       "articulos": "IVA 62 → 100",
-      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "corte": "IVA Asamblea 08/11/2019",
       "explicacion": "Sigue la cita al 100 derogado; revisar CT 110.",
       "fuentes": [
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=26",
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=41",
+        "https://www.asamblea.gob.sv/sites/default/files/documents/decretos/D4353A4C-CB73-4B82-9B9E-C0C94B40DE34.pdf",
         "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
       ]
     },
@@ -123,11 +120,10 @@
       "id": 11,
       "estado": "transitoria",
       "articulos": "IVA 171 → 73",
-      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "corte": "IVA Asamblea 08/11/2019",
       "explicacion": "La cita subsiste, pero el plazo del 171 se cuenta desde la vigencia inicial de la ley de 1992; no es un deber periódico nuevo. Revisar efectos históricos antes de descartarlo en expedientes antiguos.",
       "fuentes": [
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=48",
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=34"
+        "https://www.asamblea.gob.sv/sites/default/files/documents/decretos/D4353A4C-CB73-4B82-9B9E-C0C94B40DE34.pdf"
       ]
     },
     {
@@ -225,10 +221,10 @@
       "id": 20,
       "estado": "conflicto_condicional",
       "articulos": "IVA 17(p) vs CT 162",
-      "corte": "IVA compilación posterior a D.L. 498; CT 2024",
+      "corte": "IVA Asamblea 08/11/2019; CT 2024",
       "explicacion": "La exclusión de servicios laborales y la retención por dietas subsisten en los textos cotejados. Debe acreditarse si la dieta es remuneración laboral o servicio gravable y si se aplica el régimen de retención.",
       "fuentes": [
-        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=10",
+        "https://www.asamblea.gob.sv/sites/default/files/documents/decretos/D4353A4C-CB73-4B82-9B9E-C0C94B40DE34.pdf",
         "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf#page=101"
       ]
     },
