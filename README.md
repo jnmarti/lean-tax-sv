@@ -57,6 +57,7 @@ El [piloto de jerarquía normativa y reserva de ley](fuentes/reglamento-codigo-p
 El [cotejo de Renta e IVA](fuentes/reglamentos-renta-iva.md) incorpora la lista de derogaciones de 2001, dos comparaciones de cuantías, un solapamiento condicionado y referencias derogadas.
 El [cotejo de requisitos y anticipos](fuentes/reglamentos-comparaciones.md) añade dos testigos sobre documentación, una concordancia sobre anticipos y controles del reintegro.
 El [cotejo de cuantías y retenciones](fuentes/reglamentos-cuantias.md) amplía las comparaciones a deudas incobrables, arrendamiento con opción de compra y retención definitiva de no domiciliados.
+El [inventario de cobertura](fuentes/reglamentos-cobertura.md) registra los 345 identificadores y genera estados por artículo en el JSON, sin equiparar cobertura parcial con vigencia.
 
 ## Uso
 
