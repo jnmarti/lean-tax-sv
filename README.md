@@ -55,6 +55,7 @@ La [herramienta de importación](herramientas/preparar_ediciones.py) permite pre
 El [piloto de jerarquía normativa y reserva de ley](fuentes/reglamento-codigo-piloto.md) incorpora los arts. 1 y 2.1 del Reglamento de Aplicación del Código Tributario (D.E. 117). Distingue el desarrollo de una ley de una posible innovación reglamentaria en materia reservada y exige evidencia de vigencia simultánea. El primer cotejo identifica una concordancia documental, no una contradicción. La cobertura sigue siendo parcial; la adquisición de fuentes pendientes de la fase 1 no bloquea este trabajo. El [cotejo de los arts. 90 y 147](fuentes/reglamento-codigo-auditoria.md) detecta referencias con contenido invertido y diferencias entre ediciones de una lista de derogaciones. `lake exe reglamentos` produce el informe JSON generado para la web; las consultas de Horn verifican escenarios sobre reconstrucción y aviso de pérdida sin afirmar una contradicción que el texto no establece.
 
 El [cotejo de Renta e IVA](fuentes/reglamentos-renta-iva.md) incorpora la lista de derogaciones de 2001, dos comparaciones de cuantías, un solapamiento condicionado y referencias derogadas.
+El [cotejo de requisitos y anticipos](fuentes/reglamentos-comparaciones.md) añade dos testigos sobre documentación, una concordancia sobre anticipos y controles del reintegro.
 
 ## Uso
 
