@@ -6,3 +6,4 @@ import CodigoTributario.Auditoria
 import CodigoTributario.Renta.Auditoria
 import CodigoTributario.Iva.Auditoria
 import CodigoTributario.ReformasPosteriores
+import CodigoTributario.Renta.Vigencia

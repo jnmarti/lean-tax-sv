@@ -16,6 +16,19 @@ El [inventario de las tres compilaciones oficiales](fuentes/inventario-reformas.
 
 El corte del primer cotejo es el **31 de octubre de 2013**. Incluye la derogación del segundo inciso del art. 35 de Renta, el anticipo general del art. 151 del Código y la exención de una transferencia de vehículos de transporte público del art. 45(i) de IVA. La auditoría mantiene los cálculos históricos y explica cuáles de estos efectos se verificaron después. [Decretos, vigencia y cobertura pendiente](fuentes/reformas-2011-2013.md) · [Consultas por fecha](CodigoTributario/Reformas.lean)
 
+## Auditoría temporal (fase I)
+
+La edición histórica y sus 22 hallazgos se conservan sin cambios. CI compara el informe completo con el [resultado congelado](informes/historico-2009.json). La consulta temporal reevalúa únicamente el par del art. 35 de Renta y selecciona la tabla del art. 37 según la fecha documental:
+
+```sh
+lake exe auditar --version historica-2009 --json
+lake exe auditar --fecha 2012-04-01 --ejercicio 2011
+lake exe auditar --fecha 2012-04-01 --ejercicio 2012
+lake exe auditar --fecha 2025-05-09 --ejercicio 2025
+```
+
+El ejercicio es independiente de la fecha de consulta. Las consultas de texto abarcan las reformas D.L. 957 (2012) y D.L. 293 (2025) hasta el corte documental del 31 de mayo de 2025. Se conserva la incertidumbre del día limítrofe y no se presume el tratamiento de liquidaciones anuales de transición de 2025. No es una auditoría de la legislación vigente completa. [Fuentes, supuestos y límites](fuentes/vigencia-renta-35-37.md) · [Modelo](CodigoTributario/Renta/Vigencia.lean).
+
 ## Uso
 
 Importe `CodigoTributario` para consultar el articulado y evaluar los supuestos de un artículo. `ct` identifica artículos del Código. Para una disposición reproducida de otro decreto, use su número de decreto y su número de artículo. El ordinal de una cláusula empieza en uno y sigue el orden de los bloques de ese artículo en la edición. `partesDocumento` conserva el orden físico de la transcripción, incluidos las rúbricas y los materiales de la edición que rodean el articulado. [Estructura de la edición](CodigoTributario/TextoEstructura.lean)
