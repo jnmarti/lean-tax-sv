@@ -1,0 +1,260 @@
+{
+  "version": "revision-fase-ii-2026-12-10",
+  "alcance": "Cotejos documentales de fechas distintas; no auditoría integral vigente.",
+  "hallazgos": [
+    {
+      "id": 1,
+      "estado": "remision_persistente",
+      "articulos": "CT 249-A(a) → 149-B",
+      "corte": "CT 2024; D.L. 233 de 2009, art. 75",
+      "explicacion": "El decreto original y el texto de 2024 citan 149-B, pero los literales están en 149-C. No se sustituye la referencia por interpretación.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf#page=173",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf#page=89",
+        "https://www.jurisprudencia.gob.sv/DocumentosBoveda/R/2/2000-2009/2000/12/894CF.HTML"
+      ]
+    },
+    {
+      "id": 2,
+      "estado": "remision_reutilizada",
+      "articulos": "Renta 105-A → 72",
+      "corte": "Renta 2025; D.L. 957 art. 7",
+      "explicacion": "El art. 72 volvió a tener texto relativo a utilidades distribuidas, no a la declaración del anticipo. Que exista el número no repara la remisión al antiguo numeral 6. Revisar CT 151–153 y 247.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf#page=45",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf#page=54",
+        "https://www.jurisprudencia.gob.sv/DocumentosBoveda/R/2/1990-1999/1991/12/9371A.HTML?embedded=true"
+      ]
+    },
+    {
+      "id": 3,
+      "estado": "remision_persistente",
+      "articulos": "Renta 105-A → 107",
+      "corte": "Renta 2025",
+      "explicacion": "El 107 continúa marcado como derogado; revisar el régimen sancionador y de reincidencia del Código.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf#page=54",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
+      ]
+    },
+    {
+      "id": 4,
+      "estado": "remision_persistente",
+      "articulos": "IVA 18(a) → 97",
+      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "explicacion": "La referencia y la derogación del 97 subsisten en la edición cotejada. Revisar CT 107 y el régimen DTE; no equivale a una corrección expresa.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=10",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=40",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
+      ]
+    },
+    {
+      "id": 5,
+      "estado": "remision_persistente",
+      "articulos": "IVA 18(a) → 100",
+      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "explicacion": "El 100 sigue derogado en la edición cotejada; CT 110 regula ajustes documentales.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=10",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=41",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
+      ]
+    },
+    {
+      "id": 6,
+      "estado": "remision_persistente",
+      "articulos": "IVA 18, bloque 7 → 97",
+      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "explicacion": "Sigue la referencia al artículo derogado en la edición cotejada; contrastar CT 107 y 119-B/G.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=11",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=40",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
+      ]
+    },
+    {
+      "id": 7,
+      "estado": "diferencia_documental",
+      "articulos": "IVA 45(h) → 44",
+      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "explicacion": "La otra compilación describe agua y alcantarillado en 45(h), sin la referencia histórica al 44. La redacción resulta extraña bajo importaciones; falta cotejar los decretos originales y la edición de 2019. No se declara corregido por reforma.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=18"
+      ]
+    },
+    {
+      "id": 8,
+      "estado": "remision_persistente",
+      "articulos": "IVA 49 → 97",
+      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "explicacion": "Sigue la cita al 97 derogado; revisar CT 107 para documentación.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=22",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=40",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
+      ]
+    },
+    {
+      "id": 9,
+      "estado": "remision_persistente",
+      "articulos": "IVA 57 → 97",
+      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "explicacion": "Sigue la cita al 97 derogado; revisar CT 107 y DTE.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=24",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=40",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
+      ]
+    },
+    {
+      "id": 10,
+      "estado": "remision_persistente",
+      "articulos": "IVA 62 → 100",
+      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "explicacion": "Sigue la cita al 100 derogado; revisar CT 110.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=26",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=41",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
+      ]
+    },
+    {
+      "id": 11,
+      "estado": "transitoria",
+      "articulos": "IVA 171 → 73",
+      "corte": "IVA compilación posterior a D.L. 498 (2013)",
+      "explicacion": "La cita subsiste, pero el plazo del 171 se cuenta desde la vigencia inicial de la ley de 1992; no es un deber periódico nuevo. Revisar efectos históricos antes de descartarlo en expedientes antiguos.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=48",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=34"
+      ]
+    },
+    {
+      "id": 12,
+      "estado": "error_edicion",
+      "articulos": "Renta 130-A / 132-A",
+      "corte": "D.L. 250 de 1992, arts. 15 y 17; Renta 2025",
+      "explicacion": "El decreto creó dos artículos distintos: 130-A (derogatoria) y 132-A (utilidades 1990–1991). La segunda etiqueta de la edición OEA es errónea.",
+      "fuentes": [
+        "https://www.jurisprudencia.gob.sv/DocumentosBoveda/R/2/1990-1999/1991/12/1062D2.HTML",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf"
+      ]
+    },
+    {
+      "id": 13,
+      "estado": "conflicto_condicional",
+      "articulos": "Renta 29(7) vs 38",
+      "corte": "Renta 2025; D.L. 957 arts. 1 y 4",
+      "explicacion": "El umbral cambió a US$9 100. En una lectura literal, remuneración exclusivamente laboral de US$5 000 de persona natural domiciliada sin retención correspondiente activa ambas reglas; falta resolver especialidad.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf#page=20",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf#page=39",
+        "https://www.jurisprudencia.gob.sv/DocumentosBoveda/R/2/1990-1999/1991/12/9371A.HTML?embedded=true"
+      ]
+    },
+    {
+      "id": 14,
+      "estado": "conflicto_condicional",
+      "articulos": "Renta 29(7) vs 53",
+      "corte": "Renta 2025; D.L. 957",
+      "explicacion": "El mismo umbral permite un ejemplo con beneficiario no domiciliado y renta salvadoreña sin retención; no se concluye que la exclusión general prevalezca.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf#page=20",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf#page=42",
+        "https://www.jurisprudencia.gob.sv/DocumentosBoveda/R/2/1990-1999/1991/12/9371A.HTML?embedded=true"
+      ]
+    },
+    {
+      "id": 15,
+      "estado": "conflicto_condicional",
+      "articulos": "Renta 29(7) vs CT 158",
+      "corte": "Renta 2025; CT 2024",
+      "explicacion": "Ejemplo de US$5 000 de renta local gravable exclusivamente laboral de no domiciliado sin retención. Hay que establecer la relación entre la exclusión general y el deber especial.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf#page=20",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf#page=98"
+      ]
+    },
+    {
+      "id": 16,
+      "estado": "resuelto_por_reforma",
+      "articulos": "Renta 35 incisos 1 y 2",
+      "corte": "D.L. 957, ejercicio 2012; modelo fase I",
+      "explicacion": "El segundo inciso se derogó a partir del ejercicio 2012 y cambió la tabla del 37. El comparador temporal ya no encuentra el par; no se elimina el hallazgo de 2009.",
+      "fuentes": [
+        "https://www.jurisprudencia.gob.sv/DocumentosBoveda/R/2/1990-1999/1991/12/9371A.HTML?embedded=true",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf"
+      ]
+    },
+    {
+      "id": 17,
+      "estado": "conflicto_condicional",
+      "articulos": "Renta 40 vs CT 158",
+      "corte": "Renta 2025; CT 2024",
+      "explicacion": "5% frente a 20% si coinciden la renta bruta de un evento y el pago gravado a conjunto no domiciliado y no hay exclusión ni tasa especial. No se presume doble cobro ni prevalencia.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf#page=39",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf#page=96"
+      ]
+    },
+    {
+      "id": 18,
+      "estado": "resuelto_por_reforma",
+      "articulos": "CT 68 vs Renta 27(a)",
+      "corte": "D.L. 969, arts. 1–3; ventana 23–31 marzo 2024",
+      "explicacion": "Se excluyen valores de fuente exterior acreditada y se derogan los incisos 2 a 4 del 27. El par antiguo de crédito por depósito extranjero no se aplica bajo dichos presupuestos; no basta que el banco esté fuera del país.",
+      "fuentes": [
+        "https://www.jurisprudencia.gob.sv/DocumentosBoveda/R/2/1990-1999/1991/12/100667.HTML",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf"
+      ]
+    },
+    {
+      "id": 19,
+      "estado": "conflicto_condicional",
+      "articulos": "Renta 4(5) vs CT 159",
+      "corte": "Renta 2025; CT 2024",
+      "explicacion": "Exención de intereses de depósito de persona natural domiciliada bajo las condiciones del 4(5) frente a carácter definitivo de retención del 10% ya practicada. Antes de alegar choque, determinar si procedía retener; cotejar la guía DG-002/2011.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf#page=99",
+        "https://transparencia.mh.gob.sv/laip/es/Temas/Ley_de_Acceso_a_Informacion_Publica/Marco_Normativo/Administracion_Tributaria.html"
+      ]
+    },
+    {
+      "id": 20,
+      "estado": "conflicto_condicional",
+      "articulos": "IVA 17(p) vs CT 162",
+      "corte": "IVA compilación posterior a D.L. 498; CT 2024",
+      "explicacion": "La exclusión de servicios laborales y la retención por dietas subsisten en los textos cotejados. Debe acreditarse si la dieta es remuneración laboral o servicio gravable y si se aplica el régimen de retención.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/DC5100_LEY_DE_IMPUESTO_A_LA_TRANSFERENCIA_DE_BIENES_MUEBLES_Y_A_LA_PRESTACION_DE_SERVICIOS_-IVA.pdf#page=10",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf#page=101"
+      ]
+    },
+    {
+      "id": 21,
+      "estado": "error_edicion",
+      "articulos": "CT 235(d) vs 238(d)",
+      "corte": "D.L. 233 de 2009, arts. 66–67; CT 2024",
+      "explicacion": "El decreto ya reformó 235(d) para sancionar falta de aviso societario con ocho salarios; 238(d) regula el error aritmético con 10% y mínimo dos salarios. No son la misma conducta. La compilación histórica no incorporó correctamente ambas reformas.",
+      "fuentes": [
+        "https://www.jurisprudencia.gob.sv/DocumentosBoveda/R/2/2000-2009/2000/12/894CF.HTML",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf#page=153",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf#page=155"
+      ]
+    },
+    {
+      "id": 22,
+      "estado": "conflicto_condicional",
+      "articulos": "Renta 105-A vs CT 247(d)",
+      "corte": "Renta 2025; CT 2024",
+      "explicacion": "Los mínimos literales de ¢1000 y ¢980 subsisten, pero 105-A depende de la antigua declaración del 72(6), hoy reutilizado. No se presume aplicabilidad concurrente ni acumulación de sanciones.",
+      "fuentes": [
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf#page=54",
+        "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf#page=171",
+        "https://www.jurisprudencia.gob.sv/DocumentosBoveda/R/2/1990-1999/1991/12/9371A.HTML?embedded=true"
+      ]
+    }
+  ]
+}
