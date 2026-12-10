@@ -40,6 +40,16 @@ lake exe revisar --json
 
 [Revisión en lenguaje accesible](fuentes/revision-fase-ii.md) · [Resultado JSON](informes/revision-fase-ii.json) · [Modelo y pruebas](CodigoTributario/RevisionHallazgos.lean). La consulta de fase I por fecha sigue limitada al art. 35, y la auditoría histórica permanece intacta.
 
+## Auditoría de reformas (fase III)
+
+El [inventario ampliado y documentación](fuentes/fase-iii.md) registra 35 publicaciones por ley, incluidas dos adicionales. El [modelo](CodigoTributario/FaseIII.lean) incorpora consultas acotadas sobre anticipos, retenciones, documentación, auditor fiscal, depreciación, IVA y aguinaldo 2026. Ejecuta búsquedas de casos para la reforma de identificación de facturas de 2024, distingue lagunas de posibles solapamientos y conserva los dos informes previos.
+
+```sh
+lake exe actualizar --json
+```
+
+La [herramienta de importación](herramientas/preparar_ediciones.py) permite preparar y verificar las tres ediciones oficiales completas por huella y páginas, sin sobrescribir el corpus histórico. Su adquisición binaria no pudo completarse en el entorno de trabajo; el nuevo corpus aún es parcial. No se certifica legislación vigente integral.
+
 ## Uso
 
 Importe `CodigoTributario` para consultar el articulado y evaluar los supuestos de un artículo. `ct` identifica artículos del Código. Para una disposición reproducida de otro decreto, use su número de decreto y su número de artículo. El ordinal de una cláusula empieza en uno y sigue el orden de los bloques de ese artículo en la edición. `partesDocumento` conserva el orden físico de la transcripción, incluidos las rúbricas y los materiales de la edición que rodean el articulado. [Estructura de la edición](CodigoTributario/TextoEstructura.lean)

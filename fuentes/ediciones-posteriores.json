@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "ediciones": [
+    {
+      "id": "ct-2024-09-19",
+      "ley": "CT",
+      "corte": "2024-09-19",
+      "url": "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/C%C3%93DIGO-TRIBUTARIO-ACTUALIZADO-CON-EL-D.O.-N%C2%B0-178-TOMO-444-DE-FECHA-19-DE-SEPTIEMBRE-DEL-2024.pdf"
+    },
+    {
+      "id": "renta-2025-04-30",
+      "ley": "Renta",
+      "corte": "2025-04-30",
+      "url": "https://sitio.aduana.gob.sv/wp-content/uploads/download-manager-files/LEY-DE-IMPUESTO-SOBRE-LA-RENTA-ACTUALIZADA-CON-EL-D.-O.-N%C2%B0-79-T.-447-30-DE-ABRIL-DE-2025.pdf"
+    },
+    {
+      "id": "iva-2019-10-15",
+      "ley": "IVA",
+      "corte": "2019-10-15",
+      "url": "https://www.asamblea.gob.sv/sites/default/files/documents/decretos/D4353A4C-CB73-4B82-9B9E-C0C94B40DE34.pdf"
+    }
+  ]
+}
