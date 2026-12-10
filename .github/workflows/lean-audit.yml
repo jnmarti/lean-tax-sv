@@ -35,12 +35,16 @@ jobs:
           python3 herramientas/generar_cruces_iva.py --verificar
       - name: Build and run regression examples
         run: |
-          lake build CodigoTributario auditar investigar CodigoTributario.Investigacion.Pruebas
+          lake build CodigoTributario auditar investigar revisar CodigoTributario.Investigacion.Pruebas
           lake exe investigar
           lake env lean Ejemplos.lean
           lake env lean CodigoTributario/Renta/PruebasVigencia.lean
           lake exe auditar --fecha 2012-04-01 --ejercicio 2011
           lake exe auditar --fecha 2012-04-01 --ejercicio 2012
+      - name: Verify Phase II review
+        run: |
+          lake exe revisar --json > "$RUNNER_TEMP/revision-fase-ii.json"
+          python3 -c 'import json,sys; a,b,h=map(lambda p:json.load(open(p)),sys.argv[1:]); assert a==b; assert [r["id"] for r in a["hallazgos"]]==list(range(1,len(h["findings"])+1)); assert all(r["fuentes"] and r["corte"] for r in a["hallazgos"])' informes/revision-fase-ii.json "$RUNNER_TEMP/revision-fase-ii.json" informes/historico-2009.json
       - name: Run the legal audit
         run: |
           lake exe auditar --json > "$RUNNER_TEMP/lean-audit.json"

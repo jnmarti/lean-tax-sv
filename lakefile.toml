@@ -11,3 +11,7 @@ root = "Auditar"
 [[lean_exe]]
 name = "investigar"
 root = "Investigar"
+
+[[lean_exe]]
+name = "revisar"
+root = "Revisar"

@@ -29,6 +29,17 @@ lake exe auditar --fecha 2025-05-09 --ejercicio 2025
 
 El ejercicio es independiente de la fecha de consulta. Las consultas de texto abarcan las reformas D.L. 957 (2012) y D.L. 293 (2025) hasta el corte documental del 31 de mayo de 2025. Se conserva la incertidumbre del día limítrofe y no se presume el tratamiento de liquidaciones anuales de transición de 2025. No es una auditoría de la legislación vigente completa. [Fuentes, supuestos y límites](fuentes/vigencia-renta-35-37.md) · [Modelo](CodigoTributario/Renta/Vigencia.lean).
 
+## Revisión de hallazgos (fase II)
+
+Se cotejaron las 22 entradas históricas con decretos y compilaciones oficiales posteriores. Los resultados distinguen remisiones persistentes, numeración reutilizada, diferencias documentales, normas transitorias, errores editoriales, conflictos condicionados y pares resueltos por reforma. Cada entrada identifica su fuente y corte; los cortes son distintos y no certifican vigencia integral.
+
+```sh
+lake exe revisar
+lake exe revisar --json
+```
+
+[Revisión en lenguaje accesible](fuentes/revision-fase-ii.md) · [Resultado JSON](informes/revision-fase-ii.json) · [Modelo y pruebas](CodigoTributario/RevisionHallazgos.lean). La consulta de fase I por fecha sigue limitada al art. 35, y la auditoría histórica permanece intacta.
+
 ## Uso
 
 Importe `CodigoTributario` para consultar el articulado y evaluar los supuestos de un artículo. `ct` identifica artículos del Código. Para una disposición reproducida de otro decreto, use su número de decreto y su número de artículo. El ordinal de una cláusula empieza en uno y sigue el orden de los bloques de ese artículo en la edición. `partesDocumento` conserva el orden físico de la transcripción, incluidos las rúbricas y los materiales de la edición que rodean el articulado. [Estructura de la edición](CodigoTributario/TextoEstructura.lean)
