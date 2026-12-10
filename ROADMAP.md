@@ -13,7 +13,7 @@ El objetivo es ampliar las relaciones jurídicas que pueden verificarse matemát
 
 **Avance de la fase 1.** Las fases I–III de la migración temporal se incorporaron; el [inventario ampliado](fuentes/fase-iii.md) registra 35 publicaciones por ley. Sigue pendiente la adquisición de las compilaciones oficiales completas (la descarga falló), el cotejo de cláusulas restantes y el cierre independiente del Diario Oficial. Se difiere ese trabajo sin dar por terminada la fase ni certificar vigencia integral. No bloquea la fase 2: cada comparación deberá declarar su cobertura y vigencia.
 
-**Avance de la fase 2.** Se inicia con el [piloto de jerarquía y reserva de ley](fuentes/reglamento-codigo-piloto.md), que coteja los arts. 1 y 2.1 del Reglamento de Aplicación del Código Tributario (D.E. 117). La próxima entrega ampliará su corpus y las consultas de conflictos; después se incorporarán los reglamentos de Renta e IVA.
+**Avance de la fase 2.** Se inicia con el [piloto de jerarquía y reserva de ley](fuentes/reglamento-codigo-piloto.md), que coteja los arts. 1 y 2.1 del Reglamento de Aplicación del Código Tributario (D.E. 117). El [cotejo de los arts. 90 y 147](fuentes/reglamento-codigo-auditoria.md) incorpora dos remisiones invertidas, una divergencia documental y consultas deductivas certificadas sobre las obligaciones por pérdida de registros. Sigue pendiente ampliar la cobertura, analizar las derogaciones y sus transitorios, e incorporar los reglamentos de Renta e IVA.
 
 ## Criterios de aceptación
 

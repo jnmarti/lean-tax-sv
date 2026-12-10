@@ -19,3 +19,7 @@ root = "Revisar"
 [[lean_exe]]
 name = "actualizar"
 root = "Actualizar"
+
+[[lean_exe]]
+name = "reglamentos"
+root = "Reglamentos"

@@ -24,7 +24,7 @@ jobs:
           use-mathlib-cache: 'false'
       - name: Build and generate report
         run: |
-          lake build auditar revisar actualizar
+          lake build auditar revisar actualizar reglamentos
           python3 herramientas/generar_grafo.py
           lake exe auditar --json > "$RUNNER_TEMP/audit.json"
           jq --arg sha "$GITHUB_SHA" '. + {sha: $sha}' "$RUNNER_TEMP/audit.json" > site/audit.json
@@ -32,6 +32,8 @@ jobs:
           jq --arg sha "$GITHUB_SHA" '. + {sha: $sha}' "$RUNNER_TEMP/revision.json" > site/revision.json
           lake exe actualizar --json > "$RUNNER_TEMP/actualizar.json"
           jq --arg sha "$GITHUB_SHA" '. + {sha: $sha}' "$RUNNER_TEMP/actualizar.json" > site/reformas.json
+          lake exe reglamentos > "$RUNNER_TEMP/reglamentos.json"
+          jq --arg sha "$GITHUB_SHA" '. + {sha: $sha}' "$RUNNER_TEMP/reglamentos.json" > site/reglamentos.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

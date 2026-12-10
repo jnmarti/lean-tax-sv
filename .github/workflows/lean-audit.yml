@@ -35,12 +35,16 @@ jobs:
           python3 herramientas/generar_cruces_iva.py --verificar
       - name: Build and run regression examples
         run: |
-          lake build CodigoTributario auditar investigar revisar actualizar CodigoTributario.Investigacion.Pruebas
+          lake build CodigoTributario auditar investigar revisar actualizar reglamentos CodigoTributario.Investigacion.Pruebas
           lake exe investigar
           lake env lean Ejemplos.lean
           lake env lean CodigoTributario/Renta/PruebasVigencia.lean
           lake exe auditar --fecha 2012-04-01 --ejercicio 2011
           lake exe auditar --fecha 2012-04-01 --ejercicio 2012
+      - name: Verify regulatory audit
+        run: |
+          lake exe reglamentos > "$RUNNER_TEMP/reglamentos.json"
+          python3 herramientas/verificar_reglamentos.py "$RUNNER_TEMP/reglamentos.json"
       - name: Verify logical dependency graph
         run: |
           python3 herramientas/generar_grafo.py
