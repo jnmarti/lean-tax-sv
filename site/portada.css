@@ -12,8 +12,6 @@
 .entry-card:hover,.entry-card:focus-visible{border-color:var(--ink);transform:translateY(-4px)}
 .entry-card:not(.entry-primary):hover{background:#eeeee2}
 .entry-top{display:flex;align-items:center;justify-content:space-between;gap:4px;color:var(--muted)}
-.entry-arrow{font:22px/1 Arial,sans-serif;color:var(--ink);transition:transform .22s}
-.entry-card:hover .entry-arrow,.entry-card:focus-visible .entry-arrow{transform:translate(3px,-3px)}
 .entry-card h3{font:400 clamp(27px,3vw,37px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:18px 0 8px}
 .entry-card p{font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 18px}
 .entry-action{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700}
@@ -21,6 +19,8 @@
 .about .scope{margin-bottom:0}
 .about-detail{margin-top:14px!important}
 .section{scroll-margin-top:20px}
+/* Programmatically focused navigation destinations must not show the browser's ring. */
+.section[tabindex="-1"]:focus{outline:none}
 .trace{stroke-dasharray:1;stroke-dashoffset:0;opacity:.68}
 @media(prefers-reduced-motion:no-preference){
   .hero>div:first-child{animation:arrive .65s ease-out both}
@@ -47,7 +47,7 @@
   .entry-card h3{margin:8px 0 5px}
   .entry-card p{margin-bottom:10px}
 }
-@media(prefers-reduced-motion:reduce){.entry-card,.entry-arrow{transition:none}.entry-card:hover,.entry-card:focus-visible{transform:none}.model-signal{display:none}}
+@media(prefers-reduced-motion:reduce){.entry-card{transition:none}.entry-card:hover,.entry-card:focus-visible{transform:none}.model-signal{display:none}}
 .hero{row-gap:30px;padding-bottom:0}
 .entry{grid-column:1/-1}
 @media(max-width:760px){
