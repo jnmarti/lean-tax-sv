@@ -175,3 +175,22 @@ Los ejemplos prueban casos de aplicación con hechos conocidos o pendientes, fec
 `deducir_correcto` demuestra que cada hecho devuelto vale en toda interpretación que acepte los datos y satisfaga las implicaciones seleccionadas. La traza conserva la primera justificación encontrada para cada consecuencia. Las conclusiones «exigir» y «excluir» son átomos distintos sobre la misma conducta. Su coexistencia es un contraejemplo a la hipótesis de que nunca se derivan juntas en los escenarios admisibles. La ausencia de testigo está acotada a los escenarios suministrados. La prueba de corrección no certifica la interpretación jurídica, la vigencia simultánea ni la factibilidad material de un caso.
 
 **Ampliación del catálogo.** Seleccione cláusulas de la edición histórica y resuelva sus identificadores por decreto, artículo y ordinal. Introduzca constructores compartidos para hechos y consecuencias solo después de cotejar sujeto, conducta, objeto, período y unidades. Distinga hechos observables de consecuencias inferidas al generar escenarios. Normalice cada conjunción en premisas, y cada alternativa en otra regla. Modele excepciones mediante premisas explícitas y documente el filtro de factibilidad. Añada una derivación esperada con sus fuentes y un caso que deba fallar. Las reglas con descripciones libres siguen disponibles en el auditor original. La aplicación de prioridades más generales, la completitud del motor y la equivalencia con el conjunto de reglas históricas quedan pendientes de formalización. [Pruebas del piloto](CodigoTributario/Investigacion/Pruebas.lean)
+
+## Red de proposiciones en Lex SV
+
+`python3 herramientas/generar_grafo.py` compila todos los módulos de la biblioteca
+`CodigoTributario` y exporta el archivo `site/grafo.json`. Las conexiones se extraen
+del tipo y del cuerpo elaborados de cada declaración (incluidas las pruebas,
+declaraciones privadas y auxiliares de Lean), no de coincidencias de nombres en el
+texto. La red conserva las declaraciones aisladas. Los vínculos se limitan al
+proyecto, no incluyen dependencias de Lean ni de la biblioteca estándar.
+
+El explorador permite filtrar teoremas, consultar todas las declaraciones y navegar
+sus dependencias directas en ambos sentidos. Además exporta las implicaciones
+explícitas de clasificación y retención del piloto deductivo y el catálogo de
+reglas generales, mandatos, cuantías, tasas, multas, plazos y preferencias. La
+red de declaraciones es exhaustiva dentro de la biblioteca; el modelo de leyes
+sigue siendo parcial. El catálogo de reglas no presume conexiones deductivas
+entre descripciones textuales. La publicación de Pages regenera los datos
+asociados al commit analizado; CI comprueba la extracción y la identificación de
+todos los teoremas explícitos.

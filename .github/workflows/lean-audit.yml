@@ -41,6 +41,10 @@ jobs:
           lake env lean CodigoTributario/Renta/PruebasVigencia.lean
           lake exe auditar --fecha 2012-04-01 --ejercicio 2011
           lake exe auditar --fecha 2012-04-01 --ejercicio 2012
+      - name: Verify logical dependency graph
+        run: |
+          python3 herramientas/generar_grafo.py
+          node --check site/grafo.js
       - name: Verify Phase II review
         run: |
           lake exe revisar --json > "$RUNNER_TEMP/revision-fase-ii.json"

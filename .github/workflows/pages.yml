@@ -25,6 +25,7 @@ jobs:
       - name: Build and generate report
         run: |
           lake build auditar revisar actualizar
+          python3 herramientas/generar_grafo.py
           lake exe auditar --json > "$RUNNER_TEMP/audit.json"
           jq --arg sha "$GITHUB_SHA" '. + {sha: $sha}' "$RUNNER_TEMP/audit.json" > site/audit.json
           lake exe revisar --json > "$RUNNER_TEMP/revision.json"

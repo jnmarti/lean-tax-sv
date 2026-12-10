@@ -1,2 +1,5 @@
 /.lake/
 /herramientas/__pycache__/
+
+/site/grafo.json
+/site/grafo-raw.json
