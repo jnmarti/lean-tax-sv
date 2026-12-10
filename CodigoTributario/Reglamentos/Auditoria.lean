@@ -1,3 +1,4 @@
+import CodigoTributario.Reglamentos.Comparaciones
 import CodigoTributario.Reglamentos.RentaIva
 import CodigoTributario.Reglamentos.Codigo
 import CodigoTributario.Investigacion.Simbolico
@@ -126,7 +127,7 @@ def hallazgos : List Json :=
 
 def informe : Json := Json.mkObj [
   ("alcance", toJson ("Cotejo parcial de remisiones, obligaciones y derogaciones; no certifica vigencia integral." : String)),
-  ("hallazgos", Json.arr (hallazgos ++ RentaIva.hallazgos).toArray),
+  ("hallazgos", Json.arr (hallazgos ++ RentaIva.hallazgos ++ Comparaciones.hallazgos).toArray),
   ("remisionesComprobadas", toJson (referencias90.length + RentaIva.referenciasIVA.length))]
 
 example : hallazgos.length = 2 := by native_decide
