@@ -8,8 +8,8 @@ El inventario individual se genera en el campo `cobertura` de `lake exe reglamen
 |---|---:|---:|---:|---:|---:|---:|---:|
 | RIR | 145 | 107 | 0 | 2 | 6 | 7 | 23 |
 | RIVA | 52 | 24 | 2 | 0 | 6 | 3 | 17 |
-| RAC | 148 | 0 | 0 | 0 | 6 | 1 | 141 |
-| Total | 345 | 131 | 2 | 2 | 18 | 11 | 181 |
+| RAC | 148 | 0 | 0 | 0 | 9 | 19 | 120 |
+| Total | 345 | 131 | 2 | 2 | 21 | 29 | 160 |
 
 ## Primer barrido en orden y controles transversales
 
@@ -30,6 +30,10 @@ Los cotejos siguientes usan el corte legal histórico de diciembre de 2009. Una 
 | RIVA 9 | [LIVA 28](ley-iva-oea.txt#L720-L733) | Los dos umbrales son necesarios, no suficientes; el modelo comprueba estrictamente 50 000 y 20 000 colones y las excepciones de sociedades e importadores (un solo local y negocio en operación). |
 | RIVA 24 | [LIVA 67](ley-iva-oea.txt#L1710-L1714) | Ambos contemplan remanente a trasladar a períodos siguientes; no implica reintegro en efectivo. Falta cotejar condiciones particulares. |
 | RAC 145 | [CT 280](codigo-tributario-oea.txt#L9305-L9319) | Coincide continuidad de procedimientos ya iniciados; el inicio de aplicación a hechos instantáneos requiere separar fecha de vigencia y período de declaración siguiente. No se concluye contradicción sin reconstruir la transición. |
+
+## Segundo barrido
+
+El [cotejo RAC 3–23](reglamentos-rac-3-23.md) añade 21 artículos con revisión parcial, tres de ellos modelados y publicados como posibles contradicciones.
 
 ## Continuación
 

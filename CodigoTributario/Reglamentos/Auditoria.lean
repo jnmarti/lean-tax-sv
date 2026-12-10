@@ -1,3 +1,4 @@
+import CodigoTributario.Reglamentos.Responsabilidad
 import CodigoTributario.Reglamentos.Cobertura
 import CodigoTributario.Reglamentos.Barrido
 import CodigoTributario.Reglamentos.Cuantias
@@ -130,7 +131,7 @@ def hallazgos : List Json :=
 
 def informe : Json := Json.mkObj [
   ("alcance", toJson ("Cotejo parcial de remisiones, obligaciones y derogaciones; no certifica vigencia integral." : String)),
-  ("hallazgos", Json.arr (hallazgos ++ RentaIva.hallazgos ++ Comparaciones.hallazgos ++ Cuantias.hallazgos ++ Barrido.hallazgos).toArray),
+  ("hallazgos", Json.arr (hallazgos ++ RentaIva.hallazgos ++ Comparaciones.hallazgos ++ Cuantias.hallazgos ++ Barrido.hallazgos ++ Responsabilidad.hallazgos).toArray),
   ("cobertura", Cobertura.informe),
   ("remisionesComprobadas", toJson (referencias90.length + RentaIva.referenciasIVA.length))]
 

@@ -6,7 +6,7 @@ with open(sys.argv[1], encoding="utf-8") as f:
     data = json.load(f)
 assert data["remisionesComprobadas"] == 4
 hallazgos = {h["id"]: h for h in data["hallazgos"]}
-assert set(hallazgos) == {"RAC90", "RAC147", "RIR32", "RIR17", "RIR29", "RIVA22", "RIVA23", "RIR39", "RIVA20", "RIR38", "RIVA17", "RAC103", "RIR12"}
+assert set(hallazgos) == {"RAC90", "RAC147", "RIR32", "RIR17", "RIR29", "RIVA22", "RIVA23", "RIR39", "RIVA20", "RIR38", "RIVA17", "RAC103", "RIR12", "RAC11", "RAC12", "RAC19"}
 assert hallazgos["RAC90"]["clase"] == "Referencia defectuosa"
 assert "literal a)" in hallazgos["RAC90"]["descripcion"]
 assert "literal b)" in hallazgos["RAC90"]["descripcion"]
@@ -14,7 +14,7 @@ assert hallazgos["RAC147"]["clase"] == "Diferencia documental"
 assert "119" in hallazgos["RAC147"]["descripcion"] and "199" in hallazgos["RAC147"]["descripcion"]
 assert all(h["corte"] and h["fuentes"] and all(u.startswith("https://") for u in h["fuentes"]) for h in hallazgos.values())
 
-assert all(hallazgos[k]["clase"] == "Posible contradicción" for k in ("RIR32", "RIR17", "RIR29", "RIR39", "RIVA20", "RIR38", "RIVA17", "RAC103", "RIR12"))
+assert all(hallazgos[k]["clase"] == "Posible contradicción" for k in ("RIR32", "RIR17", "RIR29", "RIR39", "RIVA20", "RIR38", "RIVA17", "RAC103", "RIR12", "RAC11", "RAC12", "RAC19"))
 assert all(hallazgos[k]["clase"] == "Referencia defectuosa" for k in ("RIVA22", "RIVA23"))
 
 cobertura = {n["norma"]: n for n in data["cobertura"]}
@@ -29,4 +29,4 @@ for norma, total in {"RIR": 145, "RIVA": 52, "RAC": 148}.items():
     assert set(a["estado"] for a in n["articulos"]) <= set(n["estados"])
 assert cobertura["RIR"]["estados"] == {"derogado_lista_2001":107,"derogado_anterior":0,"discrepancia_documental":2,"pendiente":23,"cotejo_parcial":7,"modelo_parcial":6}
 assert cobertura["RIVA"]["estados"] == {"derogado_lista_2001":24,"derogado_anterior":2,"discrepancia_documental":0,"pendiente":17,"cotejo_parcial":3,"modelo_parcial":6}
-assert cobertura["RAC"]["estados"] == {"derogado_lista_2001":0,"derogado_anterior":0,"discrepancia_documental":0,"pendiente":141,"cotejo_parcial":1,"modelo_parcial":6}
+assert cobertura["RAC"]["estados"] == {"derogado_lista_2001":0,"derogado_anterior":0,"discrepancia_documental":0,"pendiente":120,"cotejo_parcial":19,"modelo_parcial":9}
