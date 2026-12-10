@@ -50,6 +50,10 @@ lake exe actualizar --json
 
 La [herramienta de importación](herramientas/preparar_ediciones.py) permite preparar y verificar las tres ediciones oficiales completas por huella y páginas, sin sobrescribir el corpus histórico. Su adquisición binaria no pudo completarse en el entorno de trabajo; el nuevo corpus aún es parcial. No se certifica legislación vigente integral.
 
+## Reglamentos de aplicación (fase 2)
+
+El [piloto de jerarquía normativa y reserva de ley](fuentes/reglamento-codigo-piloto.md) incorpora los arts. 1 y 2.1 del Reglamento de Aplicación del Código Tributario (D.E. 117). Distingue el desarrollo de una ley de una posible innovación reglamentaria en materia reservada y exige evidencia de vigencia simultánea. El primer cotejo identifica una concordancia documental, no una contradicción. La cobertura sigue siendo parcial; la adquisición de fuentes pendientes de la fase 1 no bloquea este trabajo.
+
 ## Uso
 
 Importe `CodigoTributario` para consultar el articulado y evaluar los supuestos de un artículo. `ct` identifica artículos del Código. Para una disposición reproducida de otro decreto, use su número de decreto y su número de artículo. El ordinal de una cláusula empieza en uno y sigue el orden de los bloques de ese artículo en la edición. `partesDocumento` conserva el orden físico de la transcripción, incluidos las rúbricas y los materiales de la edición que rodean el articulado. [Estructura de la edición](CodigoTributario/TextoEstructura.lean)
