@@ -34,12 +34,12 @@ def articulos : Norma → List String
 def modelados : Norma → List String
   | .renta => ["12","17","29","32","38","39"]
   | .iva => ["9","17","20","22","23","30"]
-  | .codigo => ["1","2","90","92","103","147"]
+  | .codigo => ["1","2","11","12","19","90","92","103","147"]
 
 def cotejados : Norma → List String
   | .renta => ["2","6","7","9","10","11","59"]
   | .iva => ["4","5","24"]
-  | .codigo => ["145"]
+  | .codigo => ["3","4","5","6","7","8","9","10","13","14","15","16","17","18","20","21","22","23","145"]
 
 def estado (n : Norma) (a : String) : Estado :=
   let lista := match n with
