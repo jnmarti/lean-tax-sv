@@ -2,9 +2,9 @@ import CodigoTributario.Renta.Vigencia
 
 open CodigoTributario.Vigencia CodigoTributario.RentaTemporal
 
-example : leerFecha "2024-02-29" = some 20240229 := by decide
-example : leerFecha "2025-02-29" = none := by decide
-example : leerFecha "2025-13-01" = none := by decide
+example : leerFecha "2024-02-29" = some 20240229 := by native_decide
+example : leerFecha "2025-02-29" = none := by native_decide
+example : leerFecha "2025-13-01" = none := by native_decide
 example : seleccionar ([⟨⟨20250101, 20250201⟩, "a", true⟩,
     ⟨⟨20250101, 20250201⟩, "b", false⟩] : List (Version Bool)) 20250102 =
     .ambigua := by decide
