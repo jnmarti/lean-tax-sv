@@ -67,12 +67,12 @@ def resumen (n : Norma) : Json := Json.mkObj [
 
 def informe : Json := toJson (normas.map resumen)
 
-theorem universo_reglamentario : (normas.map fun n => (articulos n).length).foldl (· + ·) 0 = 345 := by decide
+theorem universo_reglamentario : (normas.map fun n => (articulos n).length).foldl (· + ·) 0 = 345 := by native_decide
 example : estado .renta "84" = .discrepancia := by decide
 example : estado .renta "119" = .discrepancia := by decide
 example : estado .iva "36" = .derogadoAnterior := by decide
 example : estado .iva "45" = .derogadoAnterior := by decide
 example : (articulos .renta).contains "199" = false := by decide
-example : (normas.all fun n => (estados.map (cuenta n)).foldl (· + ·) 0 == (articulos n).length) = true := by decide
+example : (normas.all fun n => (estados.map (cuenta n)).foldl (· + ·) 0 == (articulos n).length) = true := by native_decide
 
 end CodigoTributario.Reglamentos.Cobertura
