@@ -102,8 +102,10 @@ def depreciacion192 (f : Fecha) (cuota : Nat) (estacional requisitos : Bool) : O
 /-- Las cantidades son disjuntas, no se resta dos veces una operación.
 El crédito se presupone admisible conforme al art. 65. -/
 def proporcion832 (f : Fecha) (credito gravadas otrasIncluidas _excluidas : Nat) : Option Rat :=
-  if ventana f 20141112 20141201 && gravadas + otrasIncluidas > 0 then
-    some (Rat.normalize (Int.ofNat (credito * gravadas)) (gravadas + otrasIncluidas))
+  if h : gravadas + otrasIncluidas ≠ 0 then
+    if ventana f 20141112 20141201 then
+      some (Rat.normalize (Int.ofNat (credito * gravadas)) (gravadas + otrasIncluidas) (den_nz := h))
+    else none
   else none
 
 def exencionAgua418 (f : Fecha) (rural domestica sinLucro entidadLegal interesSocial : Bool) :

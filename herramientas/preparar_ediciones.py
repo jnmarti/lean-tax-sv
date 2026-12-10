@@ -6,7 +6,6 @@ import hashlib
 import json
 import pathlib
 import subprocess
-import tempfile
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]

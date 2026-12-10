@@ -56,7 +56,7 @@ Se conserva el criterio de los ocho días de las fases anteriores. Los ejemplos 
 
 ## Adquisición de ediciones completas
 
-[Manifiesto de ediciones oficiales](ediciones-posteriores.json) con los tres cortes ya cotejados. La herramienta importa **PDF completos** en un directorio independiente, los transcribe por página y registra las huellas SHA-256; requiere disponer de los PDF o acceso de red al portal oficial, Python 3 y Poppler. El entorno de trabajo no pudo descargar los binarios (HTTP 503); por eso no se han congelado ni indexado los PDF completos posteriores ni se afirma que la migración integral del corpus haya concluido.
+[Manifiesto de ediciones oficiales](ediciones-posteriores.json) con los tres cortes ya cotejados. La herramienta importa **PDF completos** en un directorio independiente, los transcribe por página y registra las huellas SHA-256; requiere disponer de los PDF o acceso de red al portal oficial, Python 3 y Poppler. El entorno de trabajo no pudo descargar los binarios (HTTP 403/503); por eso no se han congelado ni indexado los PDF completos posteriores ni se afirma que la migración integral del corpus haya concluido.
 
 ```sh
 python3 herramientas/preparar_ediciones.py --directorio ediciones --descargar
