@@ -1,9 +1,11 @@
 import CodigoTributario.Renta.Auditoria
 import CodigoTributario.Iva.Auditoria
+import CodigoTributario.Reformas
 import Lean.Data.Json
 
 open CodigoTributario CodigoTributario.Auditoria
 open Lean (Json toJson)
+open Std.Time
 
 private def nombreDecreto (decreto : Nat) : String :=
   match decreto with
@@ -78,8 +80,9 @@ private def describirCuantia (hallazgo : ChoqueCuantiaRenta) : String :=
   let normas := normasCuantiaRenta.filter fun norma => norma.magnitud == hallazgo.magnitud &&
     (norma.fuente == hallazgo.primera || norma.fuente == hallazgo.segunda)
   let hechos := describirHechos hallazgo.hechos (normas.flatMap (·.supuesto.atomos))
-  let vigencia := if hallazgo.primera == ⟨lisr "35", 1⟩ && hallazgo.segunda == ⟨lisr "35", 2⟩ then
-      " El D.L. 957 de 2011 derogó el segundo inciso a partir del ejercicio 2012 y sustituyó la tabla del art. 37 por una en dólares."
+  let vigencia := if hallazgo.primera == ⟨lisr "35", 1⟩ && hallazgo.segunda == ⟨lisr "35", 2⟩ &&
+      Reformas.derogacionIncisoSegundo35 2012 date("2012-01-01") == .aplicable then
+      s!" Hallazgo histórico corregido para el ejercicio 2012: el [D.L. 957, arts. 10(a), 11(a) y 12]({Reformas.renta957.url}) derogó el segundo inciso. La tabla histórica tampoco corresponde al nuevo ejercicio."
     else ""
   s!"Posible diferencia en el cálculo de {magnitud hallazgo.magnitud}. Para una base de ¢{entrada}, {describirUbicacion hallazgo.primera} da ¢{hallazgo.importePrimera}, mientras que {describirUbicacion hallazgo.segunda} da ¢{hallazgo.importeSegunda}. Conviene confirmar si ambas normas regulan el mismo pago.{hechos}{vigencia}"
 
@@ -109,9 +112,14 @@ private def observaciones : List String :=
     s!"Cambio brusco en la tabla de {describirArticulo (lisr "37")}. Al pasar de una base ¢{anterior} a ¢{siguiente}, el impuesto pasa de ¢{salto.impuestoAnterior} a ¢{salto.impuestoSiguiente}."
   let reformasIva := derogatoriasConTextoPosteriorIva.map fun articulo =>
     s!"Revisar secuencia de reformas de {describirArticulo articulo}. El {describirArticulo (ct "281")}, literal b), incluyó este artículo entre los derogados y el D.L. 224 de 2009 le dio texto posterior. Conviene verificar cuándo volvió a estar vigente."
-  sanciones ++ derogatorias ++ saltos ++ reformasIva
+  let anticipo := Reformas.anticipoGeneral958 date("2012-01-01") 10000
+  let nuevoIva := Reformas.exencionTransferencia498 date("2013-10-31") true true true true true
+  let posteriores := [
+    s!"Anticipo mensual. La edición histórica de {describirUbicacion ⟨ct "151", 3⟩} indica 1,5 %. En enero de 2012, si se aplica la tasa general, US$10 000 de ingresos dan US${anticipo.map toString |>.getD "indeterminado"}. [D.L. 958, arts. 1 y 3]({Reformas.codigo958.url}).",
+    s!"IVA en transporte público. Al comparar {describirUbicacion ⟨iva "45", 13⟩} con el [D.L. 498, art. 1]({Reformas.iva498.url}), la transferencia del importador a un transportista el 31 de octubre de 2013, cumplidos los demás requisitos modelados, {if nuevoIva == some true then "queda comprendida en la exención" else "requiere revisión"}. Una reventa dentro del quinquenio exige otro análisis."]
+  sanciones ++ derogatorias ++ saltos ++ reformasIva ++ posteriores
 
-private def alcance := "Se revisaron las versiones históricas del Código Tributario, la Ley de Renta y la Ley de IVA publicadas hasta diciembre de 2009. Los montos se muestran en la moneda original. La equivalencia legal es de 8.75 colones por dólar estadounidense (D.L. 201, art. 1)."
+private def alcance := "El contraste de tres reformas seleccionadas tiene corte el 31 de octubre de 2013. Las demás comprobaciones corresponden a las versiones históricas del Código Tributario, la Ley de Renta y la Ley de IVA publicadas hasta diciembre de 2009. Los montos se muestran en la moneda original. La equivalencia legal es de 8.75 colones por dólar estadounidense (D.L. 201, art. 1)."
 
 private structure Informe where
   total : Nat

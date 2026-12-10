@@ -10,6 +10,10 @@ Las 163 páginas del PDF se extrajeron con `pdftotext -layout`. Se rotularon las
 
 Busca posibles errores, contradicciones y diferencias de cálculo en tres leyes tributarias salvadoreñas. La idea es estudiar las consecuencias de las disposiciones como un sistema de reglas relacionadas: una conclusión de un artículo puede servir como punto de partida para aplicar otro, aunque no se citen entre sí. Lean comprueba matemáticamente el razonamiento formalizado; los hallazgos siguen sujetos a revisión jurídica. Se utilizan ediciones históricas de 2009, no la legislación vigente.
 
+## Reformas posteriores a 2009
+
+El corte del primer cotejo es el **31 de octubre de 2013**. Incluye la derogación del segundo inciso del art. 35 de Renta, el anticipo general del art. 151 del Código y la exención de una transferencia de vehículos de transporte público del art. 45(i) de IVA. La auditoría mantiene los cálculos históricos y explica cuáles de estos efectos se verificaron después. [Decretos, vigencia y cobertura pendiente](fuentes/reformas-2011-2013.md) · [Consultas por fecha](CodigoTributario/Reformas.lean)
+
 ## Uso
 
 Importe `CodigoTributario` para consultar el articulado y evaluar los supuestos de un artículo. `ct` identifica artículos del Código. Para una disposición reproducida de otro decreto, use su número de decreto y su número de artículo. El ordinal de una cláusula empieza en uno y sigue el orden de los bloques de ese artículo en la edición. `partesDocumento` conserva el orden físico de la transcripción, incluidos las rúbricas y los materiales de la edición que rodean el articulado. [Estructura de la edición](CodigoTributario/TextoEstructura.lean)
