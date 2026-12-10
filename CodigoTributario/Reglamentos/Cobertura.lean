@@ -1,4 +1,5 @@
 import CodigoTributario.Reglamentos.RentaIva
+import CodigoTributario.Reglamentos.IndiceFinal
 
 namespace CodigoTributario.Reglamentos.Cobertura
 open Lean RentaIva
@@ -8,7 +9,7 @@ inductive Norma where
   deriving DecidableEq, BEq, Repr
 
 inductive Estado where
-  | derogadoLista | derogadoAnterior | discrepancia | pendiente | cotejoParcial | modeloParcial
+  | derogadoLista | derogadoAnterior | discrepancia | pendiente | cotejoReferencial | cotejoParcial | modeloParcial
   deriving DecidableEq, BEq, Repr
 
 def Norma.nombre : Norma → String
@@ -21,6 +22,7 @@ def Estado.nombre : Estado → String
   | .derogadoAnterior => "derogado_anterior"
   | .discrepancia => "discrepancia_documental"
   | .pendiente => "pendiente"
+  | .cotejoReferencial => "cotejo_referencial"
   | .cotejoParcial => "cotejo_parcial"
   | .modeloParcial => "modelo_parcial"
 
@@ -34,7 +36,7 @@ def articulos : Norma → List String
 def modelados : Norma → List String
   | .renta => ["12","17","29","32","38","39"]
   | .iva => ["9","17","20","22","23","30"]
-  | .codigo => ["1","2","11","12","19","90","92","103","147"]
+  | .codigo => ["1","2","11","12","19","90","92","103","147","28","45","135"]
 
 def cotejados : Norma → List String
   | .renta => ["2","6","7","9","10","11","59"]
@@ -51,10 +53,11 @@ def estado (n : Norma) (a : String) : Estado :=
   else if n == .iva && ["36","45"].contains a then .derogadoAnterior
   else if (modelados n).contains a then .modeloParcial
   else if (cotejados n).contains a then .cotejoParcial
+  else if IndiceFinal.existe n.nombre a then .cotejoReferencial
   else .pendiente
 
 def normas : List Norma := [.renta,.iva,.codigo]
-def estados : List Estado := [.derogadoLista,.derogadoAnterior,.discrepancia,.pendiente,.cotejoParcial,.modeloParcial]
+def estados : List Estado := [.derogadoLista,.derogadoAnterior,.discrepancia,.pendiente,.cotejoReferencial,.cotejoParcial,.modeloParcial]
 
 def cuenta (n : Norma) (e : Estado) : Nat :=
   ((articulos n).filter fun a => estado n a == e).length
@@ -74,5 +77,11 @@ example : estado .iva "36" = .derogadoAnterior := by decide
 example : estado .iva "45" = .derogadoAnterior := by decide
 example : (articulos .renta).contains "199" = false := by decide
 example : (normas.all fun n => (estados.map (cuenta n)).foldl (· + ·) 0 == (articulos n).length) = true := by native_decide
+
+example : normas.all (fun n => cuenta n .pendiente == 0) = true := by native_decide
+example : normas.all (fun n => (articulos n).all (fun a =>
+    if IndiceFinal.existe n.nombre a then
+      estado n a == .cotejoReferencial || (n == .codigo && ["28","45","135"].contains a)
+    else true)) = true := by native_decide
 
 end CodigoTributario.Reglamentos.Cobertura

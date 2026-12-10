@@ -4,12 +4,14 @@ Universo de las compilaciones consultadas: [RIR, D.E. 101](https://www.transpare
 
 El inventario individual se genera en el campo `cobertura` de `lake exe reglamentos`. Las categorías son disjuntas: derogación en ambas listas de 2001, derogación anterior indicada por la compilación de IVA (36 y 45, D.E. 60 de 1993), discrepancia documental (RIR 84 y 119; la lectura 199 queda fuera del universo), cotejo parcial, modelo parcial y pendiente. Una prueba verifica la partición. El estado modelo parcial indica al menos una regla o comparación formalizada, no todo el artículo. No se cuenta un artículo completo solo porque se comprobó una referencia. Ninguna categoría certifica vigencia.
 
-| Reglamento | IDs | Derogados por listas coincidentes | Derogados antes | Discrepancia | Modelo parcial | Cotejo parcial | Pendiente |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| RIR | 145 | 107 | 0 | 2 | 6 | 7 | 23 |
-| RIVA | 52 | 24 | 2 | 0 | 6 | 3 | 17 |
-| RAC | 148 | 0 | 0 | 0 | 9 | 19 | 120 |
-| Total | 345 | 131 | 2 | 2 | 21 | 29 | 160 |
+| Reglamento | IDs | Derogados por listas coincidentes | Derogados antes | Discrepancia | Modelo parcial | Cotejo parcial | Cotejo referencial | Pendiente |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| RIR | 145 | 107 | 0 | 2 | 6 | 7 | 23 | 0 |
+| RIVA | 52 | 24 | 2 | 0 | 6 | 3 | 17 | 0 |
+| RAC | 148 | 0 | 0 | 0 | 12 | 19 | 117 | 0 |
+| Total | 345 | 131 | 2 | 2 | 24 | 29 | 157 | 0 |
+
+El [barrido referencial final](reglamentos-barrido-final.md) identifica los 160 pendientes del inventario anterior, con tres comparaciones nuevas formalizadas. La categoría referencial indica tema, posición en fuente y objetivos legales localizados, no cotejo semántico de todas las cláusulas.
 
 ## Primer barrido en orden y controles transversales
 
@@ -37,4 +39,4 @@ El [cotejo RAC 3–23](reglamentos-rac-3-23.md) añade 21 artículos con revisi�
 
 ## Continuación
 
-Trabajar por identificador en cada reglamento: primero completar los artículos parcialmente modelados o cotejados, luego los pendientes en orden, registrando en cada caso fuente, cláusulas, hecho, consecuencia, excepciones y alcance temporal. No cerrar la fase por número de hallazgos. Persisten las limitaciones de las fuentes oficiales completas y de vigencia simultánea.
+Trabajar por identificador en cada reglamento: primero completar los artículos parcialmente modelados o cotejados, luego los artículos con cotejo referencial en orden, registrando en cada caso fuente, cláusulas, hecho, consecuencia, excepciones y alcance temporal. No cerrar la fase por número de hallazgos. Persisten las limitaciones de las fuentes oficiales completas y de vigencia simultánea.
