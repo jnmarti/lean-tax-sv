@@ -24,9 +24,13 @@ jobs:
           use-mathlib-cache: 'false'
       - name: Build and generate report
         run: |
-          lake build auditar
+          lake build auditar revisar actualizar
           lake exe auditar --json > "$RUNNER_TEMP/audit.json"
           jq --arg sha "$GITHUB_SHA" '. + {sha: $sha}' "$RUNNER_TEMP/audit.json" > site/audit.json
+          lake exe revisar --json > "$RUNNER_TEMP/revision.json"
+          jq --arg sha "$GITHUB_SHA" '. + {sha: $sha}' "$RUNNER_TEMP/revision.json" > site/revision.json
+          lake exe actualizar --json > "$RUNNER_TEMP/actualizar.json"
+          jq --arg sha "$GITHUB_SHA" '. + {sha: $sha}' "$RUNNER_TEMP/actualizar.json" > site/reformas.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
