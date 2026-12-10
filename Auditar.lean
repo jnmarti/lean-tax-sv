@@ -80,7 +80,8 @@ private def describirCuantia (hallazgo : ChoqueCuantiaRenta) : String :=
   let normas := normasCuantiaRenta.filter fun norma => norma.magnitud == hallazgo.magnitud &&
     (norma.fuente == hallazgo.primera || norma.fuente == hallazgo.segunda)
   let hechos := describirHechos hallazgo.hechos (normas.flatMap (·.supuesto.atomos))
-  let vigencia := if hallazgo.primera == ⟨lisr "35", 1⟩ && hallazgo.segunda == ⟨lisr "35", 2⟩ then
+  let vigencia := if hallazgo.primera == ⟨lisr "35", 1⟩ && hallazgo.segunda == ⟨lisr "35", 2⟩ &&
+      Reformas.derogacionIncisoSegundo35 2012 date("2012-01-01") == .aplicable then
       s!" Hallazgo histórico corregido para el ejercicio 2012: el [D.L. 957, arts. 10(a), 11(a) y 12]({Reformas.renta957.url}) derogó el segundo inciso. La tabla histórica tampoco corresponde al nuevo ejercicio."
     else ""
   s!"Posible diferencia en el cálculo de {magnitud hallazgo.magnitud}. Para una base de ¢{entrada}, {describirUbicacion hallazgo.primera} da ¢{hallazgo.importePrimera}, mientras que {describirUbicacion hallazgo.segunda} da ¢{hallazgo.importeSegunda}. Conviene confirmar si ambas normas regulan el mismo pago.{hechos}{vigencia}"

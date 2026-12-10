@@ -383,7 +383,7 @@ example : derogacionIncisoSegundo35 2012 date("2026-12-10") = .incierto := by de
 -- Umbral temporal, importe antes de redondeo y límite de cobertura.
 example : anticipoGeneral958 date("2011-12-31") 10000 = none := by decide
 example : anticipoGeneral958 date("2012-01-01") 10000 = some 175 := by decide
-example : anticipoGeneral958 date("2012-01-31") 1 = some (7/400) := by decide
+#guard anticipoGeneral958 date("2012-01-31") 1 == some (7/400)
 example : anticipoGeneral958 date("2013-11-01") 10000 = none := by decide
 
 example : estado498 date("2013-10-21") = .anterior := by decide

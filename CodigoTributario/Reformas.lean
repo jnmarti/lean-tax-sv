@@ -1,4 +1,3 @@
-import CodigoTributario.Clausulas
 import Std.Time
 
 /-! Efectos de tres decretos concretos. El catálogo no consolida leyes completas.
@@ -65,5 +64,17 @@ def exencionTransferencia498 (fecha : PlainDate) (vendeImportador
     some (vendeImportador && adquirenteTransportista && vehiculoComprendido &&
       destinoPublico && cumpleReglamento)
   else none
+
+/-- Si se reconoce el beneficio, la transferencia ocurrió en el intervalo revisado
+y reunió todos los requisitos formalizados de la primera venta. -/
+theorem requisitosTransferencia498 {fecha : PlainDate} {i t v d r : Bool}
+    (h : exencionTransferencia498 fecha i t v d r = some true) :
+    estado498 fecha = .aplicable ∧ i = true ∧ t = true ∧ v = true ∧
+      d = true ∧ r = true := by
+  unfold exencionTransferencia498 at h
+  split at h
+  · rename_i estado
+    simp_all [Bool.and_eq_true, and_assoc]
+  · contradiction
 
 end CodigoTributario.Reformas
