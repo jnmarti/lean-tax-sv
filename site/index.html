@@ -52,10 +52,11 @@
 <div class="status">Los hallazgos son cuestiones pendientes de revisión jurídica. La fecha de cada fuente indica el alcance de la comprobación, no una garantía de vigencia actual.</div>
 <p id="findings-status" class="small" role="status">Cargando hallazgos…</p>
 <div class="results" id="findings-content"></div>
-<noscript><p>Para consultar los hallazgos sin JavaScript, se encuentran disponibles los <a href="revision.json">resultados documentales</a> y las <a href="reformas.json">comprobaciones de reformas</a>.</p></noscript>
+<noscript><p>Para consultar los hallazgos sin JavaScript, se encuentran disponibles los <a href="revision.json">resultados documentales</a>, las <a href="reformas.json">comprobaciones de reformas</a> y el <a href="reglamentos.json">cotejo reglamentario</a>.</p></noscript>
 <div class="report" id="documentacion"><details><summary>Fuentes, metodología y archivo de resultados</summary>
 <p class="small">Se conservan las versiones originales para reproducir las comprobaciones, incluidos resultados que ya no representan un problema del texto analizado, errores de edición y disposiciones transitorias.</p>
 <ul>
+<li><a href="https://github.com/jnmarti/lean-tax-sv/blob/main/fuentes/reglamento-codigo-auditoria.md">Cotejo de reglamentos</a> · <a href="reglamentos.json">Datos de comprobaciones</a></li>
 <li><a href="https://github.com/jnmarti/lean-tax-sv/blob/main/fuentes/fase-iii.md">Inventario de reformas, cobertura y límites del modelo</a> · <a href="reformas.json">Datos de comprobaciones</a></li>
 <li><a href="https://github.com/jnmarti/lean-tax-sv/blob/main/fuentes/revision-fase-ii.md">Revisión documental de hallazgos y fuentes</a> · <a href="revision.json">Datos de revisión</a></li>
 <li><a href="audit.json">Informe automático de la edición histórica de 2009</a> · <a href="https://github.com/jnmarti/lean-tax-sv/blob/main/informes/historico-2009.json">Informe original reproducible</a></li>
@@ -106,6 +107,10 @@ return x.alertas.map(a=>({
  examples:a.casos.map(c=>'Ejemplo: '+(c.centavos/100).toLocaleString('es-SV',{style:'currency',currency:'USD'})+'; factura solicitada para deducir: '+(c.deducir?'sí':'no')+'.')
 }))
 }
+async function reglamentos(){
+const x=await read('reglamentos');if(!Array.isArray(x.hallazgos))throw Error('reglamentos');
+return x.hallazgos.map(h=>({label:h.clase,title:h.titulo,articles:h.articulos,description:h.descripcion,cut:h.corte,sources:h.fuentes}));
+}
 async function revision(){
 const x=await read('revision');if(!Array.isArray(x.hallazgos))throw Error('revision');
 const relevant=x.hallazgos.filter(h=>Object.hasOwn(labels,h.estado));
@@ -115,7 +120,7 @@ return [...relevant.filter(h=>h.estado==='conflicto_condicional'),...relevant.fi
 }))
 }
 const status=document.querySelector('#findings-status'),target=document.querySelector('#findings-content');
-const outcomes=await Promise.allSettled([reformas(),revision()]);
+const outcomes=await Promise.allSettled([reglamentos(),reformas(),revision()]);
 let index=0;let partial=false;
 for(const outcome of outcomes){
   if(outcome.status==='rejected'){partial=true;continue}
