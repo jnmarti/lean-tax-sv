@@ -1,9 +1,12 @@
 import CodigoTributario.Renta.Auditoria
 import CodigoTributario.Iva.Auditoria
+import CodigoTributario.ReformasPosteriores
+import CodigoTributario.Renta.Vigencia
 import Lean.Data.Json
 
 open CodigoTributario CodigoTributario.Auditoria
 open Lean (Json toJson)
+open Std.Time
 
 private def nombreDecreto (decreto : Nat) : String :=
   match decreto with
@@ -78,8 +81,9 @@ private def describirCuantia (hallazgo : ChoqueCuantiaRenta) : String :=
   let normas := normasCuantiaRenta.filter fun norma => norma.magnitud == hallazgo.magnitud &&
     (norma.fuente == hallazgo.primera || norma.fuente == hallazgo.segunda)
   let hechos := describirHechos hallazgo.hechos (normas.flatMap (·.supuesto.atomos))
-  let vigencia := if hallazgo.primera == ⟨lisr "35", 1⟩ && hallazgo.segunda == ⟨lisr "35", 2⟩ then
-      " El D.L. 957 de 2011 derogó el segundo inciso a partir del ejercicio 2012 y sustituyó la tabla del art. 37 por una en dólares."
+  let vigencia := if hallazgo.primera == ⟨lisr "35", 1⟩ && hallazgo.segunda == ⟨lisr "35", 2⟩ &&
+      Reformas.derogacionIncisoSegundo35 2012 date("2012-01-01") == .aplicable then
+      s!" Hallazgo histórico corregido para el ejercicio 2012: el [D.L. 957, arts. 10(a), 11(a) y 12]({Reformas.renta957.url}) derogó el segundo inciso. La tabla histórica tampoco corresponde al nuevo ejercicio."
     else ""
   s!"Posible diferencia en el cálculo de {magnitud hallazgo.magnitud}. Para una base de ¢{entrada}, {describirUbicacion hallazgo.primera} da ¢{hallazgo.importePrimera}, mientras que {describirUbicacion hallazgo.segunda} da ¢{hallazgo.importeSegunda}. Conviene confirmar si ambas normas regulan el mismo pago.{hechos}{vigencia}"
 
@@ -109,9 +113,25 @@ private def observaciones : List String :=
     s!"Cambio brusco en la tabla de {describirArticulo (lisr "37")}. Al pasar de una base ¢{anterior} a ¢{siguiente}, el impuesto pasa de ¢{salto.impuestoAnterior} a ¢{salto.impuestoSiguiente}."
   let reformasIva := derogatoriasConTextoPosteriorIva.map fun articulo =>
     s!"Revisar secuencia de reformas de {describirArticulo articulo}. El {describirArticulo (ct "281")}, literal b), incluyó este artículo entre los derogados y el D.L. 224 de 2009 le dio texto posterior. Conviene verificar cuándo volvió a estar vigente."
-  sanciones ++ derogatorias ++ saltos ++ reformasIva
+  let anticipo := Reformas.anticipoGeneral958 date("2012-01-01") 10000
+  let nuevoIva := Reformas.exencionTransferencia498 date("2013-10-31") true true true true true
+  let posteriores := [
+    s!"Anticipo mensual. La edición histórica de {describirUbicacion ⟨ct "151", 3⟩} indica 1,5 %. En enero de 2012, si se aplica la tasa general, US$10 000 de ingresos dan US${anticipo.map toString |>.getD "indeterminado"}. [D.L. 958, arts. 1 y 3]({Reformas.codigo958.url}).",
+    s!"IVA en transporte público. Al comparar {describirUbicacion ⟨iva "45", 13⟩} con el [D.L. 498, art. 1]({Reformas.iva498.url}), la transferencia del importador a un transportista el 31 de octubre de 2013, cumplidos los demás requisitos modelados, {if nuevoIva == some true then "queda comprendida en la exención" else "requiere revisión"}. Una reventa dentro del quinquenio exige otro análisis."]
+  let credito := Reformas.creditoDisponible71 date("2015-08-25") 200 50 .ivaImportacionBienes true
+  let fisicos := Reformas.usoExistencias487 date("2022-09-30") true true
+  let renta := Reformas.efectosRenta969 date("2024-03-25") .exterior true
+  let nombre := Reformas.nombreComprador94 date("2024-09-30") 2500000 false
+  let bolsa := Reformas.exclusionBursatil544 date("2026-04-24") true true true true
+  let cotejos := [
+    s!"IVA art. 76, inciso segundo (D.L. 71). El 25/08/2015, de US$200 de crédito elegible y US$50 de débito quedan US${credito.map toString |>.getD "indeterminado"} disponibles para acreditar a solicitud contra IVA de importación de bienes.",
+    s!"Código, D.L. 487, art. 13. El 30/09/2022, aun con formularios en existencia, si la Administración ya emitió la resolución que informa la obligación de emitir DTE, {if fisicos == some false then "cesa el permiso transitorio" else "se requiere revisión"}.",
+    s!"Renta art. 3, núm. 4 (D.L. 969). El 25/03/2024, un mismo sujeto recibe valores de fuente exterior y rentas gravadas. {if renta == some ⟨true, true⟩ then "El valor exterior se excluye del concepto de renta y el sujeto queda exceptuado de la prorrata del art. 28." else "El resultado requiere revisión."}",
+    s!"Código arts. 114 y 119-G (D.L. 94). Para una persona natural nacional y una factura de exactamente US$25 000 el 30/09/2024, {if nombre == .incierta then "la identificación queda indeterminada por la diferencia de redacción entre el considerando y los artículos" else "revisar el umbral"}.",
+    s!"Código art. 158 inc. 4 (D.L. 544). Para un pago el 24/04/2026 a un inversionista no domiciliado por un rendimiento comprendido a través de la Bolsa en el mercado salvadoreño, {if bolsa == some true then "opera la exclusión de retención y pago del inciso primero" else "se requiere revisión"}. La casa de corredores domiciliada mantiene su obligación de informar."]
+  sanciones ++ derogatorias ++ saltos ++ reformasIva ++ posteriores ++ cotejos
 
-private def alcance := "Se revisaron las versiones históricas del Código Tributario, la Ley de Renta y la Ley de IVA publicadas hasta diciembre de 2009. Los montos se muestran en la moneda original. La equivalencia legal es de 8.75 colones por dólar estadounidense (D.L. 201, art. 1)."
+private def alcance := "Tres reformas seleccionadas tienen corte el 31 de octubre de 2013. Otros cinco decretos se contrastan en ventanas de 2015, 2022, 2024 y abril de 2026. Las demás comprobaciones corresponden a las versiones históricas del Código Tributario, la Ley de Renta y la Ley de IVA publicadas hasta diciembre de 2009. Los montos se muestran en la moneda original. La equivalencia legal es de 8.75 colones por dólar estadounidense (D.L. 201, art. 1)."
 
 private structure Informe where
   total : Nat
@@ -151,7 +171,7 @@ private def Informe.json (informe : Informe) : Json :=
     ("failed", toJson informe.hallazgos.length), ("findings", toJson informe.hallazgos),
     ("observations", toJson observaciones)]
 
-def main (args : List String) : IO UInt32 := do
+private def auditarHistorico (args : List String) : IO UInt32 := do
   if args.any (fun arg => arg != "--estricto" && arg != "--json") || args.eraseDups.length != args.length then
     IO.eprintln "Uso de lake exe auditar [--estricto] [--json]"
     return 2
@@ -173,3 +193,30 @@ def main (args : List String) : IO UInt32 := do
         for observacion in observaciones do
           IO.println s!"- {observacion}"
     return if args.contains "--estricto" && !informe.hallazgos.isEmpty then 1 else 0
+
+
+private def auditarTemporal (fecha : String) (ejercicio : String) : IO UInt32 := do
+  match Vigencia.leerFecha fecha, ejercicio.toNat? with
+  | some al, some periodo =>
+    let textoTabla := match RentaTemporal.tablaEn al with
+      | .unica .dl957 => "D.L. 957 (tabla en dólares)"
+      | .unica .dl293 => "D.L. 293 (tabla en dólares)"
+      | _ => "Indeterminado dentro de la cobertura disponible"
+    let resultado := match RentaTemporal.conflicto35 periodo al with
+      | .unica false => "El par histórico no produce conflicto: se derogó el inciso segundo para el ejercicio indicado."
+      | .unica true => "El comparador encuentra una diferencia."
+      | _ => "Indeterminado: se requiere revisión de vigencia."
+    IO.println s!"Auditoría temporal parcial: fecha documental {fecha}, ejercicio {periodo}."
+    IO.println s!"Art. 37 (texto a la fecha, no liquidación anual): {textoTabla}."
+    IO.println s!"Art. 35 (hallazgo histórico): {resultado}"
+    IO.println "Solo se reevalúa el par del art. 35. Los otros 21 hallazgos no se han reevaluado; no se certifica la legislación vigente."
+    return 0
+  | _, _ =>
+    IO.eprintln "Fecha o ejercicio inválido; usar AAAA-MM-DD y AAAA."
+    return 2
+
+def main (args : List String) : IO UInt32 :=
+  match args with
+  | "--version" :: "historica-2009" :: resto => auditarHistorico resto
+  | ["--fecha", fecha, "--ejercicio", ejercicio] => auditarTemporal fecha ejercicio
+  | _ => auditarHistorico args

@@ -10,6 +10,46 @@ Las 163 páginas del PDF se extrajeron con `pdftotext -layout`. Se rotularon las
 
 Busca posibles errores, contradicciones y diferencias de cálculo en tres leyes tributarias salvadoreñas. La idea es estudiar las consecuencias de las disposiciones como un sistema de reglas relacionadas: una conclusión de un artículo puede servir como punto de partida para aplicar otro, aunque no se citen entre sí. Lean comprueba matemáticamente el razonamiento formalizado; los hallazgos siguen sujetos a revisión jurídica. Se utilizan ediciones históricas de 2009, no la legislación vigente.
 
+## Reformas posteriores a 2009
+
+El [inventario de las tres compilaciones oficiales](fuentes/inventario-reformas.md) recoge 33 entradas posteriores al corte histórico. Cinco decretos adicionales tienen [consultas en Lean](CodigoTributario/ReformasPosteriores.lean) sobre crédito de exportación, documentos electrónicos, rentas exteriores, identificación en facturas y retención bursátil. Las ventanas documentales llegan hasta abril de 2026.
+
+El corte del primer cotejo es el **31 de octubre de 2013**. Incluye la derogación del segundo inciso del art. 35 de Renta, el anticipo general del art. 151 del Código y la exención de una transferencia de vehículos de transporte público del art. 45(i) de IVA. La auditoría mantiene los cálculos históricos y explica cuáles de estos efectos se verificaron después. [Decretos, vigencia y cobertura pendiente](fuentes/reformas-2011-2013.md) · [Consultas por fecha](CodigoTributario/Reformas.lean)
+
+## Auditoría temporal (fase I)
+
+La edición histórica y sus 22 hallazgos se conservan sin cambios. CI compara el informe completo con el [resultado congelado](informes/historico-2009.json). La consulta temporal reevalúa únicamente el par del art. 35 de Renta y selecciona la tabla del art. 37 según la fecha documental:
+
+```sh
+lake exe auditar --version historica-2009 --json
+lake exe auditar --fecha 2012-04-01 --ejercicio 2011
+lake exe auditar --fecha 2012-04-01 --ejercicio 2012
+lake exe auditar --fecha 2025-05-09 --ejercicio 2025
+```
+
+El ejercicio es independiente de la fecha de consulta. Las consultas de texto abarcan las reformas D.L. 957 (2012) y D.L. 293 (2025) hasta el corte documental del 31 de mayo de 2025. Se conserva la incertidumbre del día limítrofe y no se presume el tratamiento de liquidaciones anuales de transición de 2025. No es una auditoría de la legislación vigente completa. [Fuentes, supuestos y límites](fuentes/vigencia-renta-35-37.md) · [Modelo](CodigoTributario/Renta/Vigencia.lean).
+
+## Revisión de hallazgos (fase II)
+
+Se cotejaron las 22 entradas históricas con decretos y compilaciones oficiales posteriores. Los resultados distinguen remisiones persistentes, numeración reutilizada, diferencias documentales, normas transitorias, errores editoriales, conflictos condicionados y pares resueltos por reforma. Cada entrada identifica su fuente y corte; los cortes son distintos y no certifican vigencia integral.
+
+```sh
+lake exe revisar
+lake exe revisar --json
+```
+
+[Revisión en lenguaje accesible](fuentes/revision-fase-ii.md) · [Resultado JSON](informes/revision-fase-ii.json) · [Modelo y pruebas](CodigoTributario/RevisionHallazgos.lean). La consulta de fase I por fecha sigue limitada al art. 35, y la auditoría histórica permanece intacta.
+
+## Auditoría de reformas (fase III)
+
+El [inventario ampliado y documentación](fuentes/fase-iii.md) registra 35 publicaciones por ley, incluidas dos adicionales. El [modelo](CodigoTributario/FaseIII.lean) incorpora consultas acotadas sobre anticipos, retenciones, documentación, auditor fiscal, depreciación, IVA y aguinaldo 2026. Ejecuta búsquedas de casos para la reforma de identificación de facturas de 2024, distingue lagunas de posibles solapamientos y conserva los dos informes previos.
+
+```sh
+lake exe actualizar --json
+```
+
+La [herramienta de importación](herramientas/preparar_ediciones.py) permite preparar y verificar las tres ediciones oficiales completas por huella y páginas, sin sobrescribir el corpus histórico. Su adquisición binaria no pudo completarse en el entorno de trabajo; el nuevo corpus aún es parcial. No se certifica legislación vigente integral.
+
 ## Uso
 
 Importe `CodigoTributario` para consultar el articulado y evaluar los supuestos de un artículo. `ct` identifica artículos del Código. Para una disposición reproducida de otro decreto, use su número de decreto y su número de artículo. El ordinal de una cláusula empieza en uno y sigue el orden de los bloques de ese artículo en la edición. `partesDocumento` conserva el orden físico de la transcripción, incluidos las rúbricas y los materiales de la edición que rodean el articulado. [Estructura de la edición](CodigoTributario/TextoEstructura.lean)
@@ -137,3 +177,22 @@ El fragmento admite implicaciones de Horn positivas, dos objetivos positivos y g
 La agenda indexa cada aparición de una premisa y descuenta un contador por aviso. En una hoja, construir el índice, propagar y comprobar el cierre requieren trabajo esperado lineal en datos, reglas y apariciones de premisas con operaciones hash de coste esperado constante y acceso amortizado a los arreglos. La comprobación independiente valida la inclusión de los datos y el cierre de todas las reglas. Si falla, un saturador de reserva vuelve a recorrer las reglas pendientes y puede costar más. La búsqueda puede explorar hasta el producto de los tamaños de los grupos no vacíos, con trabajo adicional por rama para comprobar el grupo y filtrar los observables. Un grupo vacío descarta toda la rama. La búsqueda se detiene en el primer testigo y reconstruye su traza. Con 65 observables y sin grupos hay una sola hoja frente a los 2⁶⁵ subconjuntos de la enumeración anterior. La regresión comprueba este caso sin construir el conjunto potencia.
 
 **Ampliación del catálogo.** Seleccione cláusulas de la edición histórica y resuelva sus identificadores por decreto, artículo y ordinal. Introduzca constructores compartidos para hechos y consecuencias solo después de cotejar sujeto, conducta, objeto, período y unidades. Distinga hechos observables de consecuencias inferidas al generar escenarios. Normalice cada conjunción en premisas, y cada alternativa en otra regla. Modele excepciones mediante premisas explícitas y documente el filtro de factibilidad. Añada una derivación esperada con sus fuentes y un caso que deba fallar. Las reglas con descripciones libres siguen disponibles en el auditor original. Las prioridades generales, las excepciones sobre hechos inferidos y la equivalencia con el conjunto de reglas históricas quedan fuera de este fragmento. [Pruebas del piloto](CodigoTributario/Investigacion/Pruebas.lean)
+
+## Red de proposiciones en Lex SV
+
+`python3 herramientas/generar_grafo.py` compila todos los módulos de la biblioteca
+`CodigoTributario` y exporta el archivo `site/grafo.json`. Las conexiones se extraen
+del tipo y del cuerpo elaborados de cada declaración (incluidas las pruebas,
+declaraciones privadas y auxiliares de Lean), no de coincidencias de nombres en el
+texto. La red conserva las declaraciones aisladas. Los vínculos se limitan al
+proyecto, no incluyen dependencias de Lean ni de la biblioteca estándar.
+
+El explorador permite filtrar teoremas, consultar todas las declaraciones y navegar
+sus dependencias directas en ambos sentidos. Además exporta las implicaciones
+explícitas de clasificación y retención del piloto deductivo y el catálogo de
+reglas generales, mandatos, cuantías, tasas, multas, plazos y preferencias. La
+red de declaraciones es exhaustiva dentro de la biblioteca; el modelo de leyes
+sigue siendo parcial. El catálogo de reglas no presume conexiones deductivas
+entre descripciones textuales. La publicación de Pages regenera los datos
+asociados al commit analizado; CI comprueba la extracción y la identificación de
+todos los teoremas explícitos.

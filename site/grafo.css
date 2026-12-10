@@ -1,0 +1,27 @@
+.graph-shell{background:var(--white);border:1px solid var(--line);padding:20px}
+.graph-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.graph-controls button,.graph-controls select,.graph-controls input,.graph-detail button,.graph-legal button{font:inherit;font-size:13px;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:8px 12px}
+.graph-controls button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.graph-controls button,.graph-detail button,.graph-legal button{cursor:pointer}
+.graph-controls input{flex:1;min-width:140px}
+.graph-controls select{max-width:100%}
+.graph-meta{font-size:13px;color:var(--muted);margin:8px 0}
+.graph-frame{background:#edf0e9;border:1px solid var(--line);overflow:auto;max-height:640px;min-height:200px;position:relative}
+.graph-frame svg{display:block;max-width:none}
+.graph-node{cursor:pointer;outline:none}.graph-node:focus rect,.graph-node:hover rect,.graph-node:focus circle,.graph-node:hover circle{stroke:#152f3c;stroke-width:3}
+.graph-detail{margin-top:12px;border-top:1px solid var(--line);padding:15px 0 0;overflow-wrap:anywhere}
+.graph-detail h3,.graph-legal h3{font:400 24px Georgia,serif;margin:0 0 8px}
+.graph-detail ul{padding-left:20px;margin:6px 0;max-height:230px;overflow:auto}
+.graph-detail li{font-size:13px;margin:3px 0}
+.graph-detail button{padding:2px 4px;border:0;background:transparent;text-decoration:underline;text-align:left;overflow-wrap:anywhere}
+.graph-detail .graph-parts{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.graph-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:9px 0}
+.graph-legend span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;background:var(--c,#213f58)}
+.graph-legal{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.graph-legal .graph-rule{display:grid;grid-template-columns:1fr 45px 1fr;align-items:center;gap:12px}
+.graph-rule>div{padding:14px;border:1px solid var(--line);background:var(--paper);overflow-wrap:anywhere}
+.graph-rule>div:last-child{background:#e6edc5}.graph-rule>span{text-align:center}
+.graph-legal select{width:100%;font:inherit;font-size:14px;padding:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.graph-legal .graph-controls select{width:auto;max-width:100%}
+.graph-legal pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace}
+@media(max-width:760px){.graph-shell{padding:12px}.graph-detail .graph-parts,.graph-legal .graph-rule{grid-template-columns:1fr}.graph-rule>span{transform:rotate(90deg)}.graph-frame{max-height:480px}}

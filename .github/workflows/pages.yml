@@ -1,0 +1,50 @@
+name: Publish Lex SV
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lex-sv-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: 'false'
+          build: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+      - name: Build and generate report
+        run: |
+          lake build auditar revisar actualizar
+          python3 herramientas/generar_grafo.py
+          lake exe auditar --json > "$RUNNER_TEMP/audit.json"
+          jq --arg sha "$GITHUB_SHA" '. + {sha: $sha}' "$RUNNER_TEMP/audit.json" > site/audit.json
+          lake exe revisar --json > "$RUNNER_TEMP/revision.json"
+          jq --arg sha "$GITHUB_SHA" '. + {sha: $sha}' "$RUNNER_TEMP/revision.json" > site/revision.json
+          lake exe actualizar --json > "$RUNNER_TEMP/actualizar.json"
+          jq --arg sha "$GITHUB_SHA" '. + {sha: $sha}' "$RUNNER_TEMP/actualizar.json" > site/reformas.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
