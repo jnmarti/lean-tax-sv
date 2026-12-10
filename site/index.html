@@ -12,25 +12,41 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="grafo.css">
+<link rel="stylesheet" href="portada.css">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="wrap">
-<header class="nav"><a class="brand" href="#">lex<span>sv</span></a><nav class="navlinks" aria-label="Navegación"><a href="#metodo">Metodología</a><a href="#estructura">Estructura lógica</a><a href="#hallazgos">Hallazgos</a><a href="https://github.com/jnmarti/lean-tax-sv">GitHub ↗</a></nav></header>
+<header class="nav"><a class="brand" href="#contenido" aria-label="Lex SV, inicio">lex<span>sv</span></a><nav class="navlinks" aria-label="Navegación"><a href="#proyecto">El proyecto</a><a href="#metodo">Metodología</a><a href="#estructura">Estructura lógica</a><a href="#hallazgos">Hallazgos</a><a href="https://github.com/jnmarti/lean-tax-sv">GitHub ↗</a></nav></header>
 <main id="contenido">
 <section class="hero" aria-labelledby="titulo">
-<div><div class="eyebrow">Investigación independiente · El Salvador</div><h1 id="titulo">La ley como<br>modelo <em>matemático.</em></h1><p class="lead">Este proyecto formaliza la legislación tributaria de El Salvador mediante un modelo matemático verificable con Lean. El objetivo es deducir las consecuencias de sus reglas y detectar posibles contradicciones que merecen revisión.</p><a class="cta" href="#hallazgos">Explorar hallazgos ↓</a></div>
+<div><div class="eyebrow">Investigación independiente · El Salvador</div><h1 id="titulo">La ley como<br>modelo <em>matemático.</em></h1><p class="lead">Un modelo matemático de la legislación tributaria de El Salvador permite deducir sus consecuencias y detectar posibles contradicciones mediante Lean.</p></div>
 <div class="graphic"><div class="mono">Fig. 01 / Un modelo lógico</div>
 <svg viewBox="0 0 400 280" role="img" aria-label="Tres reglas se conectan hacia dos consecuencias incompatibles; el sistema señala el punto que debe revisarse.">
 <g stroke="#9aafba" stroke-width="1" fill="none"><path d="M72 64 V100 H200 V132 M200 64 V132 M328 64 V100 H200 M200 165 V185 H102 V207 M200 185 H298 V207"/><path d="M155 231 H245" stroke-dasharray="4 5"/></g>
+<g class="model-traces" stroke="#d9e89d" stroke-width="2" fill="none" aria-hidden="true">
+<path class="trace trace-in" pathLength="1" d="M72 64 V100 H200 V132"/><path class="trace trace-in" pathLength="1" d="M200 64 V132"/><path class="trace trace-in" pathLength="1" d="M328 64 V100 H200 V132"/>
+<path class="trace trace-out" pathLength="1" d="M200 165 V185 H102 V207"/><path class="trace trace-out" pathLength="1" d="M200 165 V185 H298 V207"/>
+</g>
 <g fill="#213f58" stroke="#e0e8e3"><rect x="16" y="24" width="112" height="40"/><rect x="144" y="24" width="112" height="40"/><rect x="272" y="24" width="112" height="40"/><rect x="143" y="132" width="114" height="33"/><rect x="49" y="207" width="106" height="49"/><rect x="245" y="207" width="106" height="49"/></g>
 <g text-anchor="middle" font-family="monospace" font-size="12" fill="#f5f3ea"><text x="72" y="49">Regla A</text><text x="200" y="49">Regla B</text><text x="328" y="49">Regla C</text><text x="200" y="153">Mismo caso</text><text x="102" y="236">Exige</text><text x="298" y="236">Excluye</text></g>
-<circle cx="200" cy="231" r="17" fill="#d9e89d"/><text x="200" y="237" text-anchor="middle" fill="#172c32" font-size="21" font-family="Georgia">!</text>
+<circle class="model-signal" cx="200" cy="231" r="17" fill="none" stroke="#d9e89d" aria-hidden="true"/><circle cx="200" cy="231" r="17" fill="#d9e89d"/><text x="200" y="237" text-anchor="middle" fill="#172c32" font-size="21" font-family="Georgia">!</text>
 </svg><div class="foot mono"><span>Modelo ilustrativo</span><span>Revisión jurídica ↗</span></div></div>
+<section class="entry" aria-labelledby="explorar">
+<div class="entry-heading"><h2 id="explorar" class="mono">Explorar Lex SV</h2><span class="small">Tres formas de conocer el proyecto.</span></div>
+<div class="entry-grid">
+<a class="entry-card entry-primary" href="#hallazgos"><span class="entry-top mono">Resultados <span class="entry-arrow" aria-hidden="true">↗</span></span><h3>Hallazgos</h3><p>Consultar posibles contradicciones, referencias defectuosas y otros problemas identificados en las normas.</p><span class="entry-action">Ir a los hallazgos <span aria-hidden="true">→</span></span></a>
+<a class="entry-card" href="#metodo"><span class="entry-top mono">Cómo funciona <span class="entry-arrow" aria-hidden="true">↗</span></span><h3>Metodología</h3><p>Entender cómo se traducen las leyes a reglas matemáticas y se verifican sus consecuencias.</p><span class="entry-action">Conocer el método <span aria-hidden="true">→</span></span></a>
+<a class="entry-card" href="#proyecto"><span class="entry-top mono">Contexto <span class="entry-arrow" aria-hidden="true">↗</span></span><h3>El proyecto</h3><p>Conocer qué es Lex SV, qué legislación estudia y cuáles son los límites de la investigación.</p><span class="entry-action">Acerca de Lex SV <span aria-hidden="true">→</span></span></a>
+</div>
 </section>
+</section>
+<section class="section about" id="proyecto" tabindex="-1" aria-labelledby="proyecto-titulo">
+<div class="section-head"><div class="mono">Acerca de Lex SV</div><div><h2 id="proyecto-titulo">Las leyes también<br>se pueden modelar.</h2><p>Lex SV es un proyecto de investigación independiente que representa reglas de la legislación tributaria salvadoreña como proposiciones matemáticas. Con Lean, un sistema de verificación de pruebas, se comprueba qué consecuencias se deducen de las reglas formalizadas y en qué casos pueden entrar en conflicto.</p><p class="about-detail">El objetivo es aportar evidencia reproducible que facilite el análisis de la legislación. Los hallazgos no sustituyen la interpretación jurídica ni constituyen una certificación de la normativa vigente.</p></div></div>
 <div class="stats"><div class="stat"><div class="number">3</div><p>Leyes tributarias</p></div><div class="stat"><div class="number">263</div><p>Páginas transcritas</p></div><div class="stat"><div class="number">2.501</div><p>Cláusulas indexadas</p></div></div>
 <p class="scope"><strong>Alcance:</strong> Código Tributario, Ley de Renta y Ley de IVA, con textos de referencia y reformas seleccionadas hasta 2026. El modelo es parcial y no certifica la legislación vigente. <a href="#documentacion">Fuentes y alcance ↗</a>.</p>
-<section class="section" id="metodo"><div class="section-head"><div class="mono">01 / Metodología</div><div><h2>De las palabras<br>a las consecuencias.</h2><p>No basta comparar artículos uno por uno: una regla puede llevar a otra, incluso si los artículos no se citan entre sí. Lean permite comprobar el razonamiento construido a partir de las reglas ya formalizadas.</p></div></div>
+</section>
+<section class="section" id="metodo" tabindex="-1"><div class="section-head"><div class="mono">01 / Metodología</div><div><h2>De las palabras<br>a las consecuencias.</h2><p>No basta comparar artículos uno por uno: una regla puede llevar a otra, incluso si los artículos no se citan entre sí. Lean permite comprobar el razonamiento construido a partir de las reglas ya formalizadas.</p></div></div>
 <div class="steps"><article class="step"><span class="mono">01 — Texto</span><h3>Leer y localizar</h3><p>Se transcriben los textos de referencia y se identifica cada artículo, inciso y literal para poder volver a la fuente.</p></article><article class="step"><span class="mono">02 — Reglas</span><h3>Traducir a lógica</h3><p>Se representan condiciones, obligaciones, excepciones, plazos y cálculos. Si falta un dato, no se supone que sea falso.</p></article><article class="step"><span class="mono">03 — Comprobar</span><h3>Buscar casos problemáticos</h3><p>Se comparan consecuencias aplicables a un mismo caso y se encadenan reglas mediante el razonamiento deductivo. Los resultados requieren criterio jurídico.</p></article></div>
 <div class="example"><div><span class="mono">Ejemplo de razonamiento deductivo</span><h3>Una conclusión lleva a otra.</h3></div><div><div class="chain"><div><b>Art. 14</b>Un servicio público individualizado: tasa</div><span class="arrow" aria-hidden="true">→</span><div><b>Art. 12</b>Se clasifica como tributo</div><span class="arrow" aria-hidden="true">→</span><div><b>Art. 11</b>Se deriva una prestación pecuniaria</div></div><p>Este ejemplo utiliza tres artículos reales del Código Tributario. <a href="https://github.com/jnmarti/lean-tax-sv/blob/main/CodigoTributario/Investigacion/Piloto.lean">Ver razonamiento formal ↗</a>. La prueba de Lean verifica la deducción bajo las reglas elegidas, no su interpretación jurídica definitiva.</p></div></div>
 </section>
@@ -48,7 +64,7 @@
 <p id="legal-count" class="graph-meta" role="status"></p><div id="legal-graph"></div></div>
 <p class="small">Cobertura exhaustiva de las declaraciones de la biblioteca Lean y de las implicaciones deductivas incluidas en esta vista; la formalización jurídica aún es parcial. Una conexión no acredita por sí sola una contradicción ni la vigencia de la norma. <a href="grafo.json">Descargar datos de la red (JSON) ↗</a>.</p>
 <noscript><p>Sin JavaScript, los datos completos están disponibles en el <a href="grafo.json">archivo JSON</a>.</p></noscript></div></section>
-<section class="section" id="hallazgos"><div class="section-head"><div class="mono">03 / Hallazgos</div><div><h2>Hallazgos del proyecto.</h2><p>Posibles contradicciones, referencias a disposiciones derogadas y problemas de redacción que pueden dificultar la aplicación de las leyes tributarias. Cada hallazgo incluye la evidencia que permite examinarlo.</p></div></div>
+<section class="section" id="hallazgos" tabindex="-1"><div class="section-head"><div class="mono">03 / Hallazgos</div><div><h2>Hallazgos del proyecto.</h2><p>Posibles contradicciones, referencias a disposiciones derogadas y problemas de redacción que pueden dificultar la aplicación de las leyes tributarias. Cada hallazgo incluye la evidencia que permite examinarlo.</p></div></div>
 <div class="status">Los hallazgos son cuestiones pendientes de revisión jurídica. La fecha de cada fuente indica el alcance de la comprobación, no una garantía de vigencia actual.</div>
 <p id="findings-status" class="small" role="status">Cargando hallazgos…</p>
 <div class="results" id="findings-content"></div>
@@ -136,4 +152,5 @@ if(!status.textContent)status.hidden=true;
 })();
 </script>
 <script src="grafo.js" defer></script>
+<script src="portada.js" type="module"></script>
 </body></html>
