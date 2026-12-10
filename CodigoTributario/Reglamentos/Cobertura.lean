@@ -36,7 +36,7 @@ def articulos : Norma → List String
 def modelados : Norma → List String
   | .renta => ["12","17","29","32","38","39"]
   | .iva => ["9","17","20","22","23","30"]
-  | .codigo => ["1","2","11","12","19","90","92","103","147","28","45"]
+  | .codigo => ["1","2","11","12","19","90","92","103","147","28","45","135"]
 
 def cotejados : Norma → List String
   | .renta => ["2","6","7","9","10","11","59"]
@@ -81,7 +81,7 @@ example : (normas.all fun n => (estados.map (cuenta n)).foldl (· + ·) 0 == (ar
 example : normas.all (fun n => cuenta n .pendiente == 0) = true := by native_decide
 example : normas.all (fun n => (articulos n).all (fun a =>
     if IndiceFinal.existe n.nombre a then
-      estado n a == .cotejoReferencial || (n == .codigo && ["28","45"].contains a)
+      estado n a == .cotejoReferencial || (n == .codigo && ["28","45","135"].contains a)
     else true)) = true := by native_decide
 
 end CodigoTributario.Reglamentos.Cobertura

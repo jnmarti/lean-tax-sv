@@ -135,7 +135,7 @@ def informe : Json := Json.mkObj [
   ("hallazgos", Json.arr (hallazgos ++ RentaIva.hallazgos ++ Comparaciones.hallazgos ++ Cuantias.hallazgos ++ Barrido.hallazgos ++ Responsabilidad.hallazgos ++ Documentacion.hallazgos).toArray),
   ("cobertura", Cobertura.informe),
   ("indiceReferencial", IndiceFinal.informe),
-  ("remisionesComprobadas", toJson (referencias90.length + RentaIva.referenciasIVA.length + 1))]
+  ("remisionesComprobadas", toJson (referencias90.length + RentaIva.referenciasIVA.length + 2))]
 
 example : hallazgos.length = 2 := by native_decide
 

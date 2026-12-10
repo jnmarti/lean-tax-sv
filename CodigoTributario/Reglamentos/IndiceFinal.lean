@@ -208,4 +208,3 @@ example : entradas.all (fun e => decide (e.lineaWeb > 0)) = true := by native_de
 example : entradas.all (fun e => e.objetivos.all (fun a => (localizar a).isSome)) = true := by native_decide
 
 end CodigoTributario.Reglamentos.IndiceFinal
-

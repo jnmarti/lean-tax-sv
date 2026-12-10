@@ -8,10 +8,10 @@ El inventario individual se genera en el campo `cobertura` de `lake exe reglamen
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | RIR | 145 | 107 | 0 | 2 | 6 | 7 | 23 | 0 |
 | RIVA | 52 | 24 | 2 | 0 | 6 | 3 | 17 | 0 |
-| RAC | 148 | 0 | 0 | 0 | 11 | 19 | 118 | 0 |
-| Total | 345 | 131 | 2 | 2 | 23 | 29 | 158 | 0 |
+| RAC | 148 | 0 | 0 | 0 | 12 | 19 | 117 | 0 |
+| Total | 345 | 131 | 2 | 2 | 24 | 29 | 157 | 0 |
 
-El [barrido referencial final](reglamentos-barrido-final.md) identifica los 160 pendientes del inventario anterior, con dos comparaciones nuevas formalizadas. La categoría referencial indica tema, posición en fuente y objetivos legales localizados, no cotejo semántico de todas las cláusulas.
+El [barrido referencial final](reglamentos-barrido-final.md) identifica los 160 pendientes del inventario anterior, con tres comparaciones nuevas formalizadas. La categoría referencial indica tema, posición en fuente y objetivos legales localizados, no cotejo semántico de todas las cláusulas.
 
 ## Primer barrido en orden y controles transversales
 

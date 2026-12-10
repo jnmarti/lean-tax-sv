@@ -58,7 +58,7 @@ El [cotejo de Renta e IVA](fuentes/reglamentos-renta-iva.md) incorpora la lista 
 El [cotejo de requisitos y anticipos](fuentes/reglamentos-comparaciones.md) añade dos testigos sobre documentación, una concordancia sobre anticipos y controles del reintegro.
 El [cotejo de cuantías y retenciones](fuentes/reglamentos-cuantias.md) amplía las comparaciones a deudas incobrables, arrendamiento con opción de compra y retención definitiva de no domiciliados.
 El [inventario de cobertura](fuentes/reglamentos-cobertura.md) registra los 345 identificadores y genera estados por artículo en el JSON, sin equiparar cobertura parcial con vigencia.
-El [barrido referencial final](fuentes/reglamentos-barrido-final.md) identifica todos los restantes y formaliza dos diferencias adicionales; no certifica modelos completos ni vigencia.
+El [barrido referencial final](fuentes/reglamentos-barrido-final.md) identifica todos los restantes y formaliza tres diferencias adicionales; no certifica modelos completos ni vigencia.
 
 El [barrido RAC 3–23](fuentes/reglamentos-rac-3-23.md) incorpora los primeros 21 artículos pendientes del reglamento del Código y tres comparaciones de responsabilidad y compensación.
 
