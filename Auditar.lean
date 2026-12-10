@@ -1,6 +1,7 @@
 import CodigoTributario.Renta.Auditoria
 import CodigoTributario.Iva.Auditoria
 import CodigoTributario.ReformasPosteriores
+import CodigoTributario.Renta.Vigencia
 import Lean.Data.Json
 
 open CodigoTributario CodigoTributario.Auditoria
@@ -170,7 +171,7 @@ private def Informe.json (informe : Informe) : Json :=
     ("failed", toJson informe.hallazgos.length), ("findings", toJson informe.hallazgos),
     ("observations", toJson observaciones)]
 
-def main (args : List String) : IO UInt32 := do
+private def auditarHistorico (args : List String) : IO UInt32 := do
   if args.any (fun arg => arg != "--estricto" && arg != "--json") || args.eraseDups.length != args.length then
     IO.eprintln "Uso de lake exe auditar [--estricto] [--json]"
     return 2
@@ -192,3 +193,30 @@ def main (args : List String) : IO UInt32 := do
         for observacion in observaciones do
           IO.println s!"- {observacion}"
     return if args.contains "--estricto" && !informe.hallazgos.isEmpty then 1 else 0
+
+
+private def auditarTemporal (fecha : String) (ejercicio : String) : IO UInt32 := do
+  match Vigencia.leerFecha fecha, ejercicio.toNat? with
+  | some al, some periodo =>
+    let textoTabla := match RentaTemporal.tablaEn al with
+      | .unica .dl957 => "D.L. 957 (tabla en dólares)"
+      | .unica .dl293 => "D.L. 293 (tabla en dólares)"
+      | _ => "Indeterminado dentro de la cobertura disponible"
+    let resultado := match RentaTemporal.conflicto35 periodo al with
+      | .unica false => "El par histórico no produce conflicto: se derogó el inciso segundo para el ejercicio indicado."
+      | .unica true => "El comparador encuentra una diferencia."
+      | _ => "Indeterminado: se requiere revisión de vigencia."
+    IO.println s!"Auditoría temporal parcial: fecha documental {fecha}, ejercicio {periodo}."
+    IO.println s!"Art. 37 (texto a la fecha, no liquidación anual): {textoTabla}."
+    IO.println s!"Art. 35 (hallazgo histórico): {resultado}"
+    IO.println "Solo se reevalúa el par del art. 35. Los otros 21 hallazgos no se han reevaluado; no se certifica la legislación vigente."
+    return 0
+  | _, _ =>
+    IO.eprintln "Fecha o ejercicio inválido; usar AAAA-MM-DD y AAAA."
+    return 2
+
+def main (args : List String) : IO UInt32 :=
+  match args with
+  | "--version" :: "historica-2009" :: resto => auditarHistorico resto
+  | ["--fecha", fecha, "--ejercicio", ejercicio] => auditarTemporal fecha ejercicio
+  | _ => auditarHistorico args

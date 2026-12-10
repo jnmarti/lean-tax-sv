@@ -38,9 +38,15 @@ jobs:
           lake build CodigoTributario auditar investigar CodigoTributario.Investigacion.Pruebas
           lake exe investigar
           lake env lean Ejemplos.lean
+          lake env lean CodigoTributario/Renta/PruebasVigencia.lean
+          lake exe auditar --fecha 2012-04-01 --ejercicio 2011
+          lake exe auditar --fecha 2012-04-01 --ejercicio 2012
       - name: Run the legal audit
         run: |
           lake exe auditar --json > "$RUNNER_TEMP/lean-audit.json"
+          python3 -c 'import json,sys; assert json.load(open(sys.argv[1])) == json.load(open(sys.argv[2])), "La auditoría histórica cambió"' informes/historico-2009.json "$RUNNER_TEMP/lean-audit.json"
+          lake exe auditar --version historica-2009 --json > "$RUNNER_TEMP/lean-historico.json"
+          cmp "$RUNNER_TEMP/lean-audit.json" "$RUNNER_TEMP/lean-historico.json"
           jq . "$RUNNER_TEMP/lean-audit.json"
           printf '%s\n' LEAN_TAX_AUDIT_BEGIN
           base64 --wrap=120 "$RUNNER_TEMP/lean-audit.json"
