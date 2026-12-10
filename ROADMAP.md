@@ -11,6 +11,8 @@ El objetivo es ampliar las relaciones jurídicas que pueden verificarse matemát
 - [ ] **5. Tributos municipales, aduanas y recursos.** Incorporar la Ley General Tributaria Municipal y legislación municipal pertinente; CAUCA, RECAUCA, Ley de Simplificación Aduanera y Ley Especial para Sancionar Infracciones Aduaneras; Ley de Organización y Funcionamiento del Tribunal de Apelaciones de los Impuestos Internos y de Aduanas.
 - [ ] **6. Impuestos específicos y contribuciones especiales.** Incorporar la legislación sobre alcohol, tabaco, bebidas, combustibles y demás tributos específicos pertinentes.
 
+**Avance de la fase 1.** Se incorporaron tres cambios seleccionados con corte al 31 de octubre de 2013. Siguen pendientes el inventario completo y su actualización hasta un corte contemporáneo. [Cláusulas y fuentes](fuentes/reformas-2011-2013.md)
+
 ## Criterios de aceptación
 
 - Fuentes oficiales identificadas por decreto, Diario Oficial, fecha, artículo y cláusula; fechas de vigencia verificadas y dudas documentadas.

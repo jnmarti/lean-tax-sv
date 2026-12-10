@@ -369,3 +369,27 @@ example : creditoProporcionalIva 1300 0 0 0 = none := by decide
 example : reintegroExportadorMixtoIva 300 500 1000 = some 65 := by decide
 example : reintegroExportadorMixtoIva 50 500 1000 = some 25 := by decide
 example : reintegroExportadorMixtoIva 50 1001 1000 = none := by decide
+
+section ReformasPosteriores
+open Reformas
+
+-- Publicación y ejercicio son condiciones distintas.
+example : derogacionIncisoSegundo35 2011 date("2012-01-01") = .anterior := by decide
+example : derogacionIncisoSegundo35 2012 date("2012-01-01") = .aplicable := by decide
+example : derogacionIncisoSegundo35 2012 date("2011-12-15") = .anterior := by decide
+example : derogacionIncisoSegundo35 2014 date("2013-10-31") = .incierto := by decide
+example : derogacionIncisoSegundo35 2012 date("2026-12-10") = .incierto := by decide
+
+-- Umbral temporal, importe antes de redondeo y límite de cobertura.
+example : anticipoGeneral958 date("2011-12-31") 10000 = none := by decide
+example : anticipoGeneral958 date("2012-01-01") 10000 = some 175 := by decide
+example : anticipoGeneral958 date("2012-01-31") 1 = some (7/400) := by decide
+example : anticipoGeneral958 date("2013-11-01") 10000 = none := by decide
+
+example : estado498 date("2013-10-21") = .anterior := by decide
+example : estado498 date("2013-10-29") = .incierto := by decide
+example : exencionTransferencia498 date("2013-10-30") true true true true true = some true := by decide
+example : exencionTransferencia498 date("2013-10-30") false true true true true = some false := by decide
+example : exencionTransferencia498 date("2013-11-01") true true true true true = none := by decide
+
+end ReformasPosteriores
