@@ -1,6 +1,6 @@
 import CodigoTributario.Renta.Auditoria
 import CodigoTributario.Iva.Auditoria
-import CodigoTributario.Reformas
+import CodigoTributario.ReformasPosteriores
 import Lean.Data.Json
 
 open CodigoTributario CodigoTributario.Auditoria
@@ -117,9 +117,20 @@ private def observaciones : List String :=
   let posteriores := [
     s!"Anticipo mensual. La edición histórica de {describirUbicacion ⟨ct "151", 3⟩} indica 1,5 %. En enero de 2012, si se aplica la tasa general, US$10 000 de ingresos dan US${anticipo.map toString |>.getD "indeterminado"}. [D.L. 958, arts. 1 y 3]({Reformas.codigo958.url}).",
     s!"IVA en transporte público. Al comparar {describirUbicacion ⟨iva "45", 13⟩} con el [D.L. 498, art. 1]({Reformas.iva498.url}), la transferencia del importador a un transportista el 31 de octubre de 2013, cumplidos los demás requisitos modelados, {if nuevoIva == some true then "queda comprendida en la exención" else "requiere revisión"}. Una reventa dentro del quinquenio exige otro análisis."]
-  sanciones ++ derogatorias ++ saltos ++ reformasIva ++ posteriores
+  let credito := Reformas.creditoDisponible71 date("2015-08-25") 200 50 .ivaImportacionBienes true
+  let fisicos := Reformas.usoExistencias487 date("2022-09-30") true true
+  let renta := Reformas.efectosRenta969 date("2024-03-25") .exterior true
+  let nombre := Reformas.nombreComprador94 date("2024-09-30") 2500000 false
+  let bolsa := Reformas.exclusionBursatil544 date("2026-04-24") true true true true
+  let cotejos := [
+    s!"IVA art. 76, inciso segundo (D.L. 71). El 25/08/2015, de US$200 de crédito elegible y US$50 de débito quedan US${credito.map toString |>.getD "indeterminado"} disponibles para acreditar a solicitud contra IVA de importación de bienes.",
+    s!"Código, D.L. 487, art. 13. El 30/09/2022, aun con formularios en existencia, si la Administración ya emitió la resolución que informa la obligación de emitir DTE, {if fisicos == some false then "cesa el permiso transitorio" else "se requiere revisión"}.",
+    s!"Renta art. 3, núm. 4 (D.L. 969). El 25/03/2024, un mismo sujeto recibe valores de fuente exterior y rentas gravadas. {if renta == some ⟨true, true⟩ then "El valor exterior se excluye del concepto de renta y el sujeto queda exceptuado de la prorrata del art. 28." else "El resultado requiere revisión."}",
+    s!"Código arts. 114 y 119-G (D.L. 94). Para una persona natural nacional y una factura de exactamente US$25 000 el 30/09/2024, {if nombre == .incierta then "la identificación queda indeterminada por la diferencia de redacción entre el considerando y los artículos" else "revisar el umbral"}.",
+    s!"Código art. 158 inc. 4 (D.L. 544). Para un pago el 24/04/2026 a un inversionista no domiciliado por un rendimiento comprendido a través de la Bolsa en el mercado salvadoreño, {if bolsa == some true then "opera la exclusión de retención y pago del inciso primero" else "se requiere revisión"}. La casa de corredores domiciliada mantiene su obligación de informar."]
+  sanciones ++ derogatorias ++ saltos ++ reformasIva ++ posteriores ++ cotejos
 
-private def alcance := "El contraste de tres reformas seleccionadas tiene corte el 31 de octubre de 2013. Las demás comprobaciones corresponden a las versiones históricas del Código Tributario, la Ley de Renta y la Ley de IVA publicadas hasta diciembre de 2009. Los montos se muestran en la moneda original. La equivalencia legal es de 8.75 colones por dólar estadounidense (D.L. 201, art. 1)."
+private def alcance := "Tres reformas seleccionadas tienen corte el 31 de octubre de 2013. Otros cinco decretos se contrastan en ventanas de 2015, 2022, 2024 y abril de 2026. Las demás comprobaciones corresponden a las versiones históricas del Código Tributario, la Ley de Renta y la Ley de IVA publicadas hasta diciembre de 2009. Los montos se muestran en la moneda original. La equivalencia legal es de 8.75 colones por dólar estadounidense (D.L. 201, art. 1)."
 
 private structure Informe where
   total : Nat

@@ -12,6 +12,8 @@ Busca posibles errores, contradicciones y diferencias de cálculo en tres leyes 
 
 ## Reformas posteriores a 2009
 
+El [inventario de las tres compilaciones oficiales](fuentes/inventario-reformas.md) recoge 33 entradas posteriores al corte histórico. Cinco decretos adicionales tienen [consultas en Lean](CodigoTributario/ReformasPosteriores.lean) sobre crédito de exportación, documentos electrónicos, rentas exteriores, identificación en facturas y retención bursátil. Las ventanas documentales llegan hasta abril de 2026.
+
 El corte del primer cotejo es el **31 de octubre de 2013**. Incluye la derogación del segundo inciso del art. 35 de Renta, el anticipo general del art. 151 del Código y la exención de una transferencia de vehículos de transporte público del art. 45(i) de IVA. La auditoría mantiene los cálculos históricos y explica cuáles de estos efectos se verificaron después. [Decretos, vigencia y cobertura pendiente](fuentes/reformas-2011-2013.md) · [Consultas por fecha](CodigoTributario/Reformas.lean)
 
 ## Uso

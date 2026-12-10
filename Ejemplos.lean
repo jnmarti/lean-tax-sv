@@ -392,4 +392,35 @@ example : exencionTransferencia498 date("2013-10-30") true true true true true =
 example : exencionTransferencia498 date("2013-10-30") false true true true true = some false := by decide
 example : exencionTransferencia498 date("2013-11-01") true true true true true = none := by decide
 
+-- D.L. 71: el arrastre y la acreditación solicitada son vías alternativas.
+example : creditoDisponible71 date("2015-08-22") 200 50 .ivaRetenido true = none := by decide
+example : creditoDisponible71 date("2015-08-23") 200 50 .periodoSiguiente false = some 150 := by decide
+example : creditoDisponible71 date("2015-08-23") 200 50 .ivaPercibido false = some 0 := by decide
+example : creditoDisponible71 date("2015-08-23") 200 50 .ivaImportacionBienes true = some 150 := by decide
+example : creditoDisponible71 date("2015-08-23") 49 50 .ivaRetenido true = some 0 := by decide
+
+example : documentoTributario487 date("2022-09-29") true true true false = some false := by decide
+example : documentoTributario487 date("2022-09-29") true true true true = some true := by decide
+example : usoExistencias487 date("2022-09-29") true false = some true := by decide
+example : usoExistencias487 date("2022-09-29") true true = some false := by decide
+example : usoExistencias487 date("2022-09-29") false false = some false := by decide
+
+example : efectosRenta969 date("2024-03-22") .exterior true = none := by decide
+example : efectosRenta969 date("2024-03-23") .exterior true = some ⟨true, true⟩ := by decide
+example : efectosRenta969 date("2024-03-23") .exterior false = some ⟨true, false⟩ := by decide
+example : efectosRenta969 date("2024-03-23") .nacional true = some ⟨false, false⟩ := by decide
+example : efectosRenta969 date("2024-03-23") .sinDeterminar true = none := by decide
+example : efectosRenta969 date("2026-12-10") .exterior true = none := by decide
+
+example : nombreComprador94 date("2024-09-28") 2499999 false = .noExigir := by decide
+example : nombreComprador94 date("2024-09-28") 2499999 true = .exigir := by decide
+example : nombreComprador94 date("2024-09-28") 2500000 false = .incierta := by decide
+example : nombreComprador94 date("2024-09-28") 2500001 false = .exigir := by decide
+#guard multaIdentificacion94 date("2024-09-28") 1000 350 == some 700
+#guard multaIdentificacion94 date("2024-09-28") 4000 350 == some 1200
+
+example : exclusionBursatil544 date("2026-04-21") true true true true = none := by decide
+example : exclusionBursatil544 date("2026-04-22") true true true true = some true := by decide
+example : exclusionBursatil544 date("2026-04-22") true true true false = some false := by decide
+
 end ReformasPosteriores
