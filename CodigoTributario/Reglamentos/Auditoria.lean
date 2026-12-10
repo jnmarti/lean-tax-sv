@@ -49,7 +49,7 @@ def corregir (r : Remision) : Remision :=
 
 theorem correccion_coherente (r : Remision) : compatible (corregir r) = true := by
   cases r with
-  | mk i l d => cases d <;> decide
+  | mk i l d => cases d <;> rfl
 
 example : (errores referencias90).length = 2 := by decide
 example : errores (referencias90.map corregir) = [] := by decide
