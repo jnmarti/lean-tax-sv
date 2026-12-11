@@ -6,12 +6,14 @@ El inventario individual se genera en el campo `cobertura` de `lake exe reglamen
 
 | Reglamento | IDs | Derogados por listas coincidentes | Derogados antes | Discrepancia | Modelo parcial | Cotejo parcial | Cotejo referencial | Pendiente |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| RIR | 145 | 107 | 0 | 2 | 6 | 7 | 23 | 0 |
-| RIVA | 52 | 24 | 2 | 0 | 6 | 3 | 17 | 0 |
-| RAC | 148 | 0 | 0 | 0 | 12 | 19 | 117 | 0 |
-| Total | 345 | 131 | 2 | 2 | 24 | 29 | 157 | 0 |
+| RIR | 145 | 107 | 0 | 2 | 36 | 0 | 0 | 0 |
+| RIVA | 52 | 24 | 2 | 0 | 26 | 0 | 0 | 0 |
+| RAC | 148 | 0 | 0 | 0 | 148 | 0 | 0 | 0 |
+| Total | 345 | 131 | 2 | 2 | 210 | 0 | 0 | 0 |
 
 El [barrido referencial final](reglamentos-barrido-final.md) identifica los 160 pendientes del inventario anterior, con tres comparaciones nuevas formalizadas. La categoría referencial indica tema, posición en fuente y objetivos legales localizados, no cotejo semántico de todas las cláusulas.
+
+La [formalización ampliada](reglamentos-formalizacion.md) cubre los 210 identificadores con al menos un modelo o regla (no equivale a cobertura de cada cláusula). El índice referencial se conserva para trazabilidad del barrido original.
 
 ## Primer barrido en orden y controles transversales
 
@@ -39,4 +41,4 @@ El [cotejo RAC 3–23](reglamentos-rac-3-23.md) añade 21 artículos con revisi�
 
 ## Continuación
 
-Trabajar por identificador en cada reglamento: primero completar los artículos parcialmente modelados o cotejados, luego los artículos con cotejo referencial en orden, registrando en cada caso fuente, cláusulas, hecho, consecuencia, excepciones y alcance temporal. No cerrar la fase por número de hallazgos. Persisten las limitaciones de las fuentes oficiales completas y de vigencia simultánea.
+El siguiente paso es desagregar los requisitos agrupados y cotejar cada cláusula con fuentes oficiales completas, incluyendo excepciones y alcance temporal. No cerrar la fase por número de hallazgos. Persisten las limitaciones de las fuentes oficiales completas y de vigencia simultánea.

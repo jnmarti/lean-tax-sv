@@ -1,4 +1,6 @@
 import CodigoTributario.Reglamentos.Documentacion
+import CodigoTributario.Reglamentos.ClausulasIntegradas
+import CodigoTributario.Reglamentos.ClausulasCalculos
 import CodigoTributario.Reglamentos.Responsabilidad
 import CodigoTributario.Reglamentos.Cobertura
 import CodigoTributario.Reglamentos.Barrido
@@ -132,9 +134,12 @@ def hallazgos : List Json :=
 
 def informe : Json := Json.mkObj [
   ("alcance", toJson ("Cotejo parcial de remisiones, obligaciones y derogaciones; no certifica vigencia integral." : String)),
-  ("hallazgos", Json.arr (hallazgos ++ RentaIva.hallazgos ++ Comparaciones.hallazgos ++ Cuantias.hallazgos ++ Barrido.hallazgos ++ Responsabilidad.hallazgos ++ Documentacion.hallazgos).toArray),
+  ("hallazgos", Json.arr (hallazgos ++ RentaIva.hallazgos ++ Comparaciones.hallazgos ++ Cuantias.hallazgos ++ Barrido.hallazgos ++ Responsabilidad.hallazgos ++ Documentacion.hallazgos ++ ClausulasRAC.hallazgos ++ ClausulasRAC.hallazgosRemisiones ++ ClausulasRentaIva.hallazgos).toArray),
   ("cobertura", Cobertura.informe),
   ("indiceReferencial", IndiceFinal.informe),
+  ("reglasClausulasRAC", ClausulasRAC.informe),
+  ("reglasClausulasRentaIva", ClausulasRentaIva.informe),
+  ("enlacesClausulas", ClausulasIntegradas.informe),
   ("remisionesComprobadas", toJson (referencias90.length + RentaIva.referenciasIVA.length + 2))]
 
 example : hallazgos.length = 2 := by native_decide
