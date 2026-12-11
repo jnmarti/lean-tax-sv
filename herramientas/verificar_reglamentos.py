@@ -56,3 +56,30 @@ for norma, decreto in (("RIR",101),("RIVA",83)):
 assert all(r["premisas"] and r["conclusion"] and r["ordinal"] > 0 for r in reglas_ri)
 assert all(hallazgos[k]["clase"] == "Posible contradicción" for k in ("RAC61","RAC70","RIVA26"))
 assert all(hallazgos[k]["clase"] == "Referencia defectuosa" for k in ("RAC79","RAC125"))
+
+# Las reglas detalladas conservan coordenadas textuales no confundibles con
+# los ordinales internos de la primera modelización.
+detalle = data["detalleRAC"]
+detalle_ri = data["detalleRentaIva"]
+assert len(detalle) == 290
+assert len({r["articulo"] for r in detalle}) == 37
+assert len(detalle_ri) == 45
+assert len({r["ordinal"] for r in detalle + detalle_ri}) == len(detalle + detalle_ri)
+assert all(r["literal"] and r["premisas"] and r["conclusion"] for r in detalle + detalle_ri)
+assert all(estados["RAC", r["articulo"]] == "modelo_parcial" for r in detalle)
+assert all(estados["RIR" if r["decreto"] == 101 else "RIVA", r["articulo"]] == "modelo_parcial" for r in detalle_ri)
+assert {"a","b","c","d","e","f","g","h","i"} <= {r["literal"] for r in detalle if r["articulo"] == "45"}
+assert set("abcdefghijklm") <= {r["literal"] for r in detalle_ri if r["decreto"] == 101 and r["articulo"] == "33"}
+vigencia = data["vigenciaReglamentaria"]
+assert len(vigencia["publicaciones"]) == 9
+assert len(vigencia["estados"]) == 345
+from collections import Counter
+assert Counter(r["estado"] for r in vigencia["estados"]) == {
+    "derogado_desde_20011219_segun_textos_coincidentes": 131,
+    "derogacion_anterior_fecha_incierta": 2,
+    "discrepancia_documental": 2,
+    "vigencia_no_certificada": 210,
+}
+assert all(p["fuente"].startswith("https://") for p in vigencia["publicaciones"])
+assert all(p["entradaCalculada"] is None for p in vigencia["publicaciones"] if p["decreto"] in (8,39,60,10))
+assert vigencia["fuenteJudicial"] in hallazgos["RAC147"]["fuentes"]

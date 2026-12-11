@@ -30,3 +30,5 @@ El objetivo es ampliar las relaciones jurídicas que pueden verificarse matemát
 - [Reforma de documentos tributarios de septiembre de 2024](https://asamblea.gob.sv/node/13291).
 
 Estas referencias son puntos de partida, no una certificación de vigencia ni un inventario exhaustivo de reformas.
+
+**Segunda pasada fase 2:** [detalle literal y cronología reglamentaria](fuentes/reglamentos-formalizacion.md#segunda-pasada-literales-numerales-y-cronología-reglamentaria): 335 reglas adicionales, índice de 301 marcadores RAC, nueve registros de publicación y consulta temporal con fechas y discrepancias explícitas. No equivale a cobertura semántica exhaustiva ni a certificación integral de vigencia.

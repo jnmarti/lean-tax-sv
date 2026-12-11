@@ -1,4 +1,6 @@
 import CodigoTributario.Reglamentos.ClausulasRentaIva
+import CodigoTributario.Reglamentos.DetalleRAC
+import CodigoTributario.Reglamentos.DetalleRentaIva
 
 namespace CodigoTributario.Reglamentos.ClausulasIntegradas
 open Lean Investigacion
@@ -15,7 +17,7 @@ def enlaces : List (Implicacion String) := [
   ClausulasRAC.rac "84" 1 ["mercancia libre circulacion enviada uso definitivo exterior"] "anexar detalle exportacion con factura cliente aduana valor y total mensual"
 ]
 
-def reglas := ClausulasRAC.reglas ++ ClausulasRentaIva.reglas ++ enlaces
+def reglas := ClausulasRAC.reglas ++ ClausulasRentaIva.reglas ++ DetalleRAC.reglas ++ DetalleRentaIva.reglas ++ enlaces
 
 def cierre (datos : List String) : List String := (deducir reglas datos).map Resultado.hecho
 

@@ -27,6 +27,7 @@ jobs:
       - name: Verify source indexes
         run: |
           python3 herramientas/generar_indice.py --verificar
+          python3 herramientas/inventario_literales_rac.py --verificar
           python3 herramientas/generar_clausulas.py --verificar
           python3 herramientas/generar_remisiones.py --verificar
           python3 herramientas/generar_renta.py --verificar

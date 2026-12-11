@@ -41,3 +41,59 @@ Las fuentes históricas de los tres decretos se han podido leer, pero no se ha r
 ## Modelos cuantitativos adicionales
 
 El módulo [ClausulasCalculos](../CodigoTributario/Reglamentos/ClausulasCalculos.lean) incorpora cálculos exactos de recobro de bienes (RIR 13), intereses y reintegro del precio de rentas vitalicias (RIR 25, con dominio explícito), proporción de obras plurianuales (RIR 27), renta de seguros y exportaciones (RIR 33–34), conversión aduanera (RIVA 18), remanente de crédito (RIVA 24), cuota histórica por inventarios (RIVA 50) y multa por declaración tardía (RAC 136/CT 238). No atribuye deducciones a partidas no comprobadas ni extrapola el régimen transitorio de 1992 a otros años.
+
+## Segunda pasada: literales, numerales y cronología reglamentaria
+
+Se incorporan 290 reglas con coordenadas textuales de 37 artículos del RAC en
+[DetalleRAC](../CodigoTributario/Reglamentos/DetalleRAC.lean), y 45 reglas de Renta e IVA en
+[DetalleRentaIva](../CodigoTributario/Reglamentos/DetalleRentaIva.lean).
+Estas reglas forman parte del cierre deductivo común y se exportan con el literal
+y un ordinal interno separado. Se prueba explícitamente, entre otros:
+los subtotales de tiquetes solo cuando el giro lo requiere, la no comparación de
+estados financieros de períodos menores de un año, documentos de equipos donados,
+deducciones de seguros con su correspondiente hecho y distribución de créditos
+fiscales no identificables de exportadores con ventas locales.
+
+El [inventario de marcadores RAC](inventario-literales-rac.json) conserva 301
+candidatos de literales/numerales extraídos de la copia archivada, con página,
+línea y sangría. Es un índice de revisión, no una certificación de que cada
+marcador tenga ya una interpretación completa. Las frases sin marcador,
+subcondiciones, referencias externas y demás literales todavía requieren
+revisión semántica. No debe inferirse completitud por el número de reglas.
+
+### Cotejo de reformas
+
+[VigenciaReglamentaria](../CodigoTributario/Reglamentos/VigenciaReglamentaria.lean)
+registra los decretos y publicaciones de los tres reglamentos: tres emisiones
+y seis relaciones de reforma, incluidas las dos derogatorias de D.E. 117.
+Las fechas iniciales se calculan usando los artículos 144 RIR, 52 RIVA y 148 RAC
+(ocho días después de la publicación), sin extrapolar esta cláusula a otros
+decretos. La consulta de fecha separa 131 derogaciones coincidentes desde
+el 19/12/2001, dos derogaciones anteriores de fecha de efecto todavía no cotejada,
+dos discrepancias y 210 identificadores sin vigencia integral certificada.
+Se demuestra en Lean que la clasificación de derogación de 2001 no se aplica
+retroactivamente antes de esa fecha.
+
+| Decreto | Emisión | D.O. fecha, número y tomo | Efecto documentado |
+|---|---|---|---|
+| 8 (RIR) | 08/01/1993 | 21/01/1993, 14, 318 | Notas RIR 32 y 141, supresión inciso tercero de 141. |
+| 39 (RIR) | 15/04/1993 | 15/04/1993, 68, 319 | Notas RIR 12, 16, 18 y 33. |
+| 60 (RIVA) | 07/06/1993 | 28/07/1993, 142, 320 | Notas RIVA 2, 28, 29, 30, 36, 45 y 50. |
+| 10 (RIVA) | 02/02/1996 | 09/02/1996, 28, 330 | Nota RIVA 30. |
+| 117 (RAC, RIR, RIVA) | 11/12/2001 | 11/12/2001, 234, 353 | Lista de derogaciones desde entrada en vigor calculada. |
+
+La [copia judicial de D.E. 117](https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2000-2009/2001/12/89024.PDF)
+incluye tanto RIR 84 como 119, a diferencia de Hacienda (119, no 84) y
+eRegulations (84 y lectura anómala 199). La discrepancia no se declara resuelta.
+La [Sala de lo Contencioso Administrativo, 593-2013](https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/1/2010-2019/2018/10/D336C.PDF)
+corrobora la derogación de los arts. RIR 45, 69 y 70 y explica la transición
+de procedimientos; refuerza que fecha de derogación y aplicación a un trámite
+anterior son preguntas distintas.
+
+Se buscaron reformas posteriores en el índice de Hacienda y el portal judicial
+sin encontrar un decreto posterior que modifique expresamente estos tres
+reglamentos. Esto **no** demuestra su ausencia ni sustituye la revisión del
+Diario Oficial. Las reformas de las leyes habilitantes pueden afectar la
+aplicabilidad reglamentaria aunque el texto reglamentario no cambie.
+Las fechas de efecto de D.E. 8, 39, 60 y 10 y el texto previo a sus reformas
+siguen pendientes de cotejo de los decretos originales. La fase no se cierra.
