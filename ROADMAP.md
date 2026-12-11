@@ -32,3 +32,5 @@ El objetivo es ampliar las relaciones jurídicas que pueden verificarse matemát
 Estas referencias son puntos de partida, no una certificación de vigencia ni un inventario exhaustivo de reformas.
 
 **Segunda pasada fase 2:** [detalle literal y cronología reglamentaria](fuentes/reglamentos-formalizacion.md#segunda-pasada-literales-numerales-y-cronología-reglamentaria): 335 reglas adicionales, índice de 301 marcadores RAC, nueve registros de publicación y consulta temporal con fechas y discrepancias explícitas. No equivale a cobertura semántica exhaustiva ni a certificación integral de vigencia.
+
+**Tercera pasada fase 2:** [inventario verificable de cláusulas](fuentes/reglamentos-formalizacion.md#tercera-pasada-inventario-verificable-de-cláusulas). 284 reglas adicionales; los 301 marcadores explícitos RAC tienen disposición documentada, y el inventario de 877 bloques clasifica todos los bloques y conserva vínculos parciales sin confundir cobertura documental con cobertura semántica.

@@ -28,6 +28,8 @@ jobs:
         run: |
           python3 herramientas/generar_indice.py --verificar
           python3 herramientas/inventario_literales_rac.py --verificar
+          python3 herramientas/cobertura_proposiciones_rac.py --verificar
+          python3 herramientas/inventario_parrafos_rac.py --verificar
           python3 herramientas/generar_clausulas.py --verificar
           python3 herramientas/generar_remisiones.py --verificar
           python3 herramientas/generar_renta.py --verificar

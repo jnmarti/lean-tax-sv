@@ -61,13 +61,13 @@ assert all(hallazgos[k]["clase"] == "Referencia defectuosa" for k in ("RAC79","R
 # los ordinales internos de la primera modelización.
 detalle = data["detalleRAC"]
 detalle_ri = data["detalleRentaIva"]
-assert len(detalle) == 290
-assert len({r["articulo"] for r in detalle}) == 37
-assert len(detalle_ri) == 45
+assert len(detalle) == 451
+assert len({r["articulo"] for r in detalle}) == 65
+assert len(detalle_ri) == 168
 assert len({r["ordinal"] for r in detalle + detalle_ri}) == len(detalle + detalle_ri)
 assert all(r["literal"] and r["premisas"] and r["conclusion"] for r in detalle + detalle_ri)
 assert all(estados["RAC", r["articulo"]] == "modelo_parcial" for r in detalle)
-assert all(estados["RIR" if r["decreto"] == 101 else "RIVA", r["articulo"]] == "modelo_parcial" for r in detalle_ri)
+assert all(estados["RIR" if r["decreto"] == 101 else "RIVA", r["articulo"]] in ("modelo_parcial","discrepancia_documental") for r in detalle_ri)
 assert {"a","b","c","d","e","f","g","h","i"} <= {r["literal"] for r in detalle if r["articulo"] == "45"}
 assert set("abcdefghijklm") <= {r["literal"] for r in detalle_ri if r["decreto"] == 101 and r["articulo"] == "33"}
 vigencia = data["vigenciaReglamentaria"]
@@ -83,3 +83,34 @@ assert Counter(r["estado"] for r in vigencia["estados"]) == {
 assert all(p["fuente"].startswith("https://") for p in vigencia["publicaciones"])
 assert all(p["entradaCalculada"] is None for p in vigencia["publicaciones"] if p["decreto"] in (8,39,60,10))
 assert vigencia["fuenteJudicial"] in hallazgos["RAC147"]["fuentes"]
+
+
+# Todo marcador explícito válido tiene una regla o una clasificación estructural.
+from pathlib import Path
+root = Path(__file__).resolve().parents[1]
+ledger = json.loads((root / "fuentes/cobertura-proposiciones-rac.json").read_text())
+by_id = {r["ordinal"]: r for r in detalle}
+assert len(ledger) == 301
+assert Counter(r["estado"] for r in ledger) == {
+    "modelo_vinculado": 287, "encabezado_con_hijos": 11, "continuacion_referencia": 3}
+assert len({r["linea"] for r in ledger}) == len(ledger)
+for row in ledger:
+    assert bool(row["reglas"]) == (row["estado"] == "modelo_vinculado")
+    for rid in row["reglas"]:
+        assert by_id[rid]["articulo"] == row["articulo"]
+        assert (by_id[rid]["literal"] == row["literal"] or
+                by_id[rid]["literal"].startswith(row["literal"] + "."))
+paragraphs = json.loads((root / "fuentes/inventario-parrafos-rac.json").read_text())
+assert len(paragraphs["bloques"]) == 877
+assert Counter(r["estado"] for r in paragraphs["bloques"]) == {
+    "vinculo_explicito_parcial": 357, "vinculo_base_parcial": 244,
+    "titulo_estructural": 256, "encabezado_con_hijos": 11,
+    "introduccion_lista_o_definiciones": 9,
+}
+base_coords = {(r["articulo"],r["ordinal"]) for r in reglas if r["decreto"] == 117}
+assert {r["articulo"] for r in paragraphs["bloques"]} == {str(a) for a in range(1,149)}
+for row in paragraphs["bloques"]:
+    assert all(by_id[rid]["articulo"] == row["articulo"] for rid in row["reglas"])
+    assert all((row["articulo"], o) in base_coords for o in row["ordinalesBase"])
+    assert row["lineaInicio"] <= row["lineaFin"]
+    assert len(row["sha256"]) == 64

@@ -97,3 +97,40 @@ Diario Oficial. Las reformas de las leyes habilitantes pueden afectar la
 aplicabilidad reglamentaria aunque el texto reglamentario no cambie.
 Las fechas de efecto de D.E. 8, 39, 60 y 10 y el texto previo a sus reformas
 siguen pendientes de cotejo de los decretos originales. La fase no se cierra.
+
+## Tercera pasada: inventario verificable de cláusulas
+
+La revisión añade 284 reglas: 161 RAC y 123 RIR/RIVA. El detalle acumulado
+contiene 451 reglas RAC y 168 RIR/RIVA; junto con la primera modelización
+se agregan 1.216 reglas y enlaces en esta propuesta. Las nuevas reglas
+separan definiciones, obligaciones documentales, tipos de sujetos, condiciones
+de deducciones y requisitos concurrentes de reincidencia, entre otros.
+
+El [registro de cobertura de marcadores](cobertura-proposiciones-rac.json)
+coteja los 301 candidatos del RAC: 287 marcadores con reglas explícitas,
+11 encabezados con hijos y tres continuaciones de referencias, sin marcadores
+no clasificados. Los identificadores numéricos enlazan con las reglas
+exportadas por Lean; no aseguran que todas las proposiciones contenidas en
+un marcador compuesto estén modeladas.
+
+El [inventario de bloques del RAC](inventario-parrafos-rac.json) cubre los
+148 artículos de la edición archivada y conserva los intervalos de líneas,
+huellas SHA-256 y vínculos parciales a reglas de detalle y de primera pasada.
+De 877 bloques documentales candidatos, 357 tienen vínculo explícito parcial,
+244 tienen vínculo base parcial, 11 son encabezados con hijos, 9 son
+introducciones de listas y 256 títulos estructurales. No quedan bloques sin
+clasificación documental. Los vínculos siguen requiriendo cotejo semántico
+para confirmar que cada proposición atómica está representada. CI comprueba
+reproducibilidad de inventarios y existencia de sus vínculos a reglas.
+
+Para RIR y RIVA se volvieron a consultar los textos oficiales indexados
+(TAIIA, Ministerio de Salud); las descargas directas y sus alternativas
+agotaron tiempo o devolvieron HTML, por lo que no se dispone todavía de
+archivos locales completos con huella verificable. Los modelos adicionales
+se refieren al texto visible de esas compilaciones, incluyendo RIR 84 como
+texto disputado, sin atribuirle vigencia.
+
+No se certifica cobertura semántica exhaustiva: los marcadores son un
+subconjunto de las proposiciones, y las equivalencias de interpretación y
+los bloques no numerados requieren cotejo. La verificación temporal es
+independiente de esta tarea.
