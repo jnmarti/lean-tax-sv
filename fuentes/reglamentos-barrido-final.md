@@ -13,6 +13,8 @@ Fuentes: [RIR D.E. 101](https://www.transparenciafiscal.gob.sv/downloads/pdf/DC5
 
 ## Alcance y próximos pasos
 
+**Actualización posterior:** la [formalización ampliada](reglamentos-formalizacion.md) incorporó un modelo inicial para todos los identificadores no derogados ni controvertidos. Las prioridades que siguen corresponden al cierre del barrido referencial anterior.
+
 Cero artículos sin clasificación documental inicial no significa cero artículos sin formalizar. El estado de cotejo referencial señala que el tema y la ubicación están identificados, no que todas las cláusulas se compararon. Las discrepancias RIR 84 y 119 y la vigencia actual quedan pendientes. No se certifica que los 19 hallazgos reglamentarios sean contradicciones jurídicas vigentes. Prioridades para convertir el índice en reglas: RAC 32–55 (recepción y documentos), RAC 59–72 (auditoría y plazos), RAC 109–116 (notificación y recursos), RAC 131–143 (devolución y cobro), y las reglas sustantivas de Renta e IVA. Los arts. RAC 114, 125 y 129 exigen además leyes fuera del corpus. Cada regla deberá incluir excepciones y fechas de vigencia.
 
 La salida JSON de `lake exe reglamentos` incluye el campo `indiceReferencial`; la comprobación de CI verifica que cubra exactamente los 160 pendientes previos, que no haya IDs repetidos y que todos los objetivos legales estén localizados.

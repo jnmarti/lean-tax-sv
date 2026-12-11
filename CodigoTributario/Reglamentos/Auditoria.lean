@@ -1,4 +1,7 @@
 import CodigoTributario.Reglamentos.Documentacion
+import CodigoTributario.Reglamentos.VigenciaReglamentaria
+import CodigoTributario.Reglamentos.ClausulasIntegradas
+import CodigoTributario.Reglamentos.ClausulasCalculos
 import CodigoTributario.Reglamentos.Responsabilidad
 import CodigoTributario.Reglamentos.Cobertura
 import CodigoTributario.Reglamentos.Barrido
@@ -127,14 +130,20 @@ def hallazgos : List Json :=
   (if (soloEn rentaHacienda rentaEregulations).isEmpty && (soloEn rentaEregulations rentaHacienda).isEmpty then [] else [
     hallazgo "RAC147" "Dos ediciones discrepan sobre cuál artículo del reglamento de Renta fue derogado"
       "Reglamento del Código Tributario, art. 147(a) · Reglamento de Renta, D.E. 101"
-      (s!"En la secuencia examinada, la copia de Hacienda contiene {(soloEn rentaHacienda rentaEregulations)} y la de eRegulations contiene {(soloEn rentaEregulations rentaHacienda)}. Además, la copia de eRegulations incluye el artículo 84 y la de Hacienda no. Debe cotejarse el Diario Oficial antes de afirmar cuáles disposiciones quedaron derogadas.")
-      "Diferencia documental" [fuenteHacienda ++ "#page=85", fuenteEregulations ++ "#page=63"]])
+      (s!"En la secuencia examinada, la copia de Hacienda contiene {(soloEn rentaHacienda rentaEregulations)} y la de eRegulations contiene {(soloEn rentaEregulations rentaHacienda)}. Además, la copia de eRegulations incluye el artículo 84 y la de Hacienda no. La copia judicial incluye tanto 84 como 119. Debe cotejarse el Diario Oficial antes de afirmar cuáles disposiciones quedaron derogadas.")
+      "Diferencia documental" [fuenteHacienda ++ "#page=85", fuenteEregulations ++ "#page=63", VigenciaReglamentaria.judicialFuente]])
 
 def informe : Json := Json.mkObj [
   ("alcance", toJson ("Cotejo parcial de remisiones, obligaciones y derogaciones; no certifica vigencia integral." : String)),
-  ("hallazgos", Json.arr (hallazgos ++ RentaIva.hallazgos ++ Comparaciones.hallazgos ++ Cuantias.hallazgos ++ Barrido.hallazgos ++ Responsabilidad.hallazgos ++ Documentacion.hallazgos).toArray),
+  ("hallazgos", Json.arr (hallazgos ++ RentaIva.hallazgos ++ Comparaciones.hallazgos ++ Cuantias.hallazgos ++ Barrido.hallazgos ++ Responsabilidad.hallazgos ++ Documentacion.hallazgos ++ ClausulasRAC.hallazgos ++ ClausulasRAC.hallazgosRemisiones ++ ClausulasRentaIva.hallazgos).toArray),
   ("cobertura", Cobertura.informe),
   ("indiceReferencial", IndiceFinal.informe),
+  ("reglasClausulasRAC", ClausulasRAC.informe),
+  ("reglasClausulasRentaIva", ClausulasRentaIva.informe),
+  ("enlacesClausulas", ClausulasIntegradas.informe),
+  ("detalleRAC", DetalleRAC.informe),
+  ("detalleRentaIva", DetalleRentaIva.informe),
+  ("vigenciaReglamentaria", VigenciaReglamentaria.informe),
   ("remisionesComprobadas", toJson (referencias90.length + RentaIva.referenciasIVA.length + 2))]
 
 example : hallazgos.length = 2 := by native_decide

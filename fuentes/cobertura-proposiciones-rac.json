@@ -1,0 +1,3326 @@
+[
+  {
+    "articulo": "2",
+    "linea": 86,
+    "pagina": 2,
+    "marcador": "1)",
+    "literal": "1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1290
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 92,
+    "pagina": 2,
+    "marcador": "2)",
+    "literal": "2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1291
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 98,
+    "pagina": 2,
+    "marcador": "3)",
+    "literal": "3",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1009,
+      1292
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 109,
+    "pagina": 2,
+    "marcador": "4)",
+    "literal": "4",
+    "estado": "encabezado_con_hijos",
+    "reglas": []
+  },
+  {
+    "articulo": "2",
+    "linea": 115,
+    "pagina": 2,
+    "marcador": "a)",
+    "literal": "4.a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1000
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 122,
+    "pagina": 3,
+    "marcador": "b)",
+    "literal": "4.b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1001
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 127,
+    "pagina": 3,
+    "marcador": "c)",
+    "literal": "4.c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1002
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 131,
+    "pagina": 3,
+    "marcador": "d)",
+    "literal": "4.d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1003
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 145,
+    "pagina": 3,
+    "marcador": "5)",
+    "literal": "5",
+    "estado": "encabezado_con_hijos",
+    "reglas": []
+  },
+  {
+    "articulo": "2",
+    "linea": 147,
+    "pagina": 3,
+    "marcador": "a)",
+    "literal": "5.a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1006
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 151,
+    "pagina": 3,
+    "marcador": "b)",
+    "literal": "5.b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1007
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 157,
+    "pagina": 3,
+    "marcador": "c)",
+    "literal": "5.c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1008
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 163,
+    "pagina": 3,
+    "marcador": "6)",
+    "literal": "6",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1293,
+      1294,
+      1295
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 168,
+    "pagina": 3,
+    "marcador": "7)",
+    "literal": "7",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1296
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 178,
+    "pagina": 4,
+    "marcador": "8)",
+    "literal": "8",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1010,
+      1297
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 192,
+    "pagina": 4,
+    "marcador": "9)",
+    "literal": "9",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1298
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 197,
+    "pagina": 4,
+    "marcador": "10)",
+    "literal": "10",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1011,
+      1299,
+      1300
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 206,
+    "pagina": 4,
+    "marcador": "11)",
+    "literal": "11",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1012,
+      1301
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 215,
+    "pagina": 4,
+    "marcador": "12)",
+    "literal": "12",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1013
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 219,
+    "pagina": 4,
+    "marcador": "13)",
+    "literal": "13",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1302
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 224,
+    "pagina": 4,
+    "marcador": "14)",
+    "literal": "14",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1303
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 229,
+    "pagina": 4,
+    "marcador": "15)",
+    "literal": "15",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1014
+    ]
+  },
+  {
+    "articulo": "2",
+    "linea": 239,
+    "pagina": 5,
+    "marcador": "16)",
+    "literal": "16",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1304,
+      1305
+    ]
+  },
+  {
+    "articulo": "4",
+    "linea": 282,
+    "pagina": 5,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1306
+    ]
+  },
+  {
+    "articulo": "4",
+    "linea": 285,
+    "pagina": 5,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1307
+    ]
+  },
+  {
+    "articulo": "4",
+    "linea": 287,
+    "pagina": 5,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1308
+    ]
+  },
+  {
+    "articulo": "12",
+    "linea": 459,
+    "pagina": 8,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1309
+    ]
+  },
+  {
+    "articulo": "12",
+    "linea": 461,
+    "pagina": 8,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1310
+    ]
+  },
+  {
+    "articulo": "12",
+    "linea": 463,
+    "pagina": 8,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1311
+    ]
+  },
+  {
+    "articulo": "12",
+    "linea": 466,
+    "pagina": 8,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1312
+    ]
+  },
+  {
+    "articulo": "12",
+    "linea": 469,
+    "pagina": 9,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1313
+    ]
+  },
+  {
+    "articulo": "13",
+    "linea": 498,
+    "pagina": 9,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1314
+    ]
+  },
+  {
+    "articulo": "13",
+    "linea": 500,
+    "pagina": 9,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1315
+    ]
+  },
+  {
+    "articulo": "13",
+    "linea": 502,
+    "pagina": 9,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1316
+    ]
+  },
+  {
+    "articulo": "13",
+    "linea": 504,
+    "pagina": 9,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1317
+    ]
+  },
+  {
+    "articulo": "21",
+    "linea": 624,
+    "pagina": 11,
+    "marcador": "1)",
+    "literal": "1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1318
+    ]
+  },
+  {
+    "articulo": "21",
+    "linea": 628,
+    "pagina": 11,
+    "marcador": "2)",
+    "literal": "2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1319
+    ]
+  },
+  {
+    "articulo": "29",
+    "linea": 718,
+    "pagina": 13,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "continuacion_referencia",
+    "reglas": []
+  },
+  {
+    "articulo": "41",
+    "linea": 905,
+    "pagina": 16,
+    "marcador": "1)",
+    "literal": "1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1015
+    ]
+  },
+  {
+    "articulo": "41",
+    "linea": 913,
+    "pagina": 16,
+    "marcador": "2)",
+    "literal": "2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1016
+    ]
+  },
+  {
+    "articulo": "41",
+    "linea": 916,
+    "pagina": 16,
+    "marcador": "3)",
+    "literal": "3",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1017
+    ]
+  },
+  {
+    "articulo": "42",
+    "linea": 936,
+    "pagina": 17,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "continuacion_referencia",
+    "reglas": []
+  },
+  {
+    "articulo": "45",
+    "linea": 999,
+    "pagina": 18,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1031
+    ]
+  },
+  {
+    "articulo": "45",
+    "linea": 1002,
+    "pagina": 18,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1032
+    ]
+  },
+  {
+    "articulo": "45",
+    "linea": 1005,
+    "pagina": 18,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1033
+    ]
+  },
+  {
+    "articulo": "45",
+    "linea": 1007,
+    "pagina": 18,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1034
+    ]
+  },
+  {
+    "articulo": "45",
+    "linea": 1009,
+    "pagina": 18,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1035
+    ]
+  },
+  {
+    "articulo": "45",
+    "linea": 1011,
+    "pagina": 18,
+    "marcador": "f)",
+    "literal": "f",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1036
+    ]
+  },
+  {
+    "articulo": "45",
+    "linea": 1016,
+    "pagina": 18,
+    "marcador": "g)",
+    "literal": "g",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1037
+    ]
+  },
+  {
+    "articulo": "45",
+    "linea": 1018,
+    "pagina": 18,
+    "marcador": "h)",
+    "literal": "h",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1039
+    ]
+  },
+  {
+    "articulo": "45",
+    "linea": 1021,
+    "pagina": 18,
+    "marcador": "i)",
+    "literal": "i",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1038
+    ]
+  },
+  {
+    "articulo": "47",
+    "linea": 1058,
+    "pagina": 19,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1045
+    ]
+  },
+  {
+    "articulo": "47",
+    "linea": 1061,
+    "pagina": 19,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1046
+    ]
+  },
+  {
+    "articulo": "47",
+    "linea": 1064,
+    "pagina": 19,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1047
+    ]
+  },
+  {
+    "articulo": "47",
+    "linea": 1067,
+    "pagina": 19,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1049
+    ]
+  },
+  {
+    "articulo": "47",
+    "linea": 1072,
+    "pagina": 19,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1048
+    ]
+  },
+  {
+    "articulo": "49",
+    "linea": 1110,
+    "pagina": 20,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1055
+    ]
+  },
+  {
+    "articulo": "49",
+    "linea": 1114,
+    "pagina": 20,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1056
+    ]
+  },
+  {
+    "articulo": "49",
+    "linea": 1117,
+    "pagina": 20,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1057
+    ]
+  },
+  {
+    "articulo": "50",
+    "linea": 1135,
+    "pagina": 20,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1059
+    ]
+  },
+  {
+    "articulo": "50",
+    "linea": 1142,
+    "pagina": 20,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1060
+    ]
+  },
+  {
+    "articulo": "50",
+    "linea": 1147,
+    "pagina": 20,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1061,
+      1062,
+      1063,
+      1064,
+      1065,
+      1066
+    ]
+  },
+  {
+    "articulo": "50",
+    "linea": 1175,
+    "pagina": 21,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1067,
+      1068,
+      1069,
+      1070,
+      1071,
+      1072,
+      1073,
+      1074,
+      1075
+    ]
+  },
+  {
+    "articulo": "50",
+    "linea": 1178,
+    "pagina": 21,
+    "marcador": "1.-",
+    "literal": "d.1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1067,
+      1068
+    ]
+  },
+  {
+    "articulo": "50",
+    "linea": 1182,
+    "pagina": 21,
+    "marcador": "2.-",
+    "literal": "d.2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1070
+    ]
+  },
+  {
+    "articulo": "50",
+    "linea": 1186,
+    "pagina": 21,
+    "marcador": "3.-",
+    "literal": "d.3",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1071
+    ]
+  },
+  {
+    "articulo": "50",
+    "linea": 1189,
+    "pagina": 21,
+    "marcador": "4.-",
+    "literal": "d.4",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1072
+    ]
+  },
+  {
+    "articulo": "50",
+    "linea": 1191,
+    "pagina": 21,
+    "marcador": "5.-",
+    "literal": "d.5",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1073
+    ]
+  },
+  {
+    "articulo": "50",
+    "linea": 1193,
+    "pagina": 21,
+    "marcador": "6.-",
+    "literal": "d.6",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1074
+    ]
+  },
+  {
+    "articulo": "50",
+    "linea": 1197,
+    "pagina": 21,
+    "marcador": "7.-",
+    "literal": "d.7",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1069
+    ]
+  },
+  {
+    "articulo": "50",
+    "linea": 1201,
+    "pagina": 21,
+    "marcador": "8.-",
+    "literal": "d.8",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1075
+    ]
+  },
+  {
+    "articulo": "52",
+    "linea": 1243,
+    "pagina": 22,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1079
+    ]
+  },
+  {
+    "articulo": "52",
+    "linea": 1247,
+    "pagina": 22,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1080
+    ]
+  },
+  {
+    "articulo": "53",
+    "linea": 1283,
+    "pagina": 23,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1087
+    ]
+  },
+  {
+    "articulo": "53",
+    "linea": 1289,
+    "pagina": 23,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "encabezado_con_hijos",
+    "reglas": []
+  },
+  {
+    "articulo": "53",
+    "linea": 1291,
+    "pagina": 23,
+    "marcador": "1.",
+    "literal": "b.1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1088
+    ]
+  },
+  {
+    "articulo": "53",
+    "linea": 1295,
+    "pagina": 23,
+    "marcador": "2.",
+    "literal": "b.2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1089
+    ]
+  },
+  {
+    "articulo": "53",
+    "linea": 1298,
+    "pagina": 23,
+    "marcador": "3.",
+    "literal": "b.3",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1090
+    ]
+  },
+  {
+    "articulo": "55",
+    "linea": 1346,
+    "pagina": 24,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1095
+    ]
+  },
+  {
+    "articulo": "55",
+    "linea": 1349,
+    "pagina": 24,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1096
+    ]
+  },
+  {
+    "articulo": "55",
+    "linea": 1356,
+    "pagina": 24,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1097
+    ]
+  },
+  {
+    "articulo": "55",
+    "linea": 1362,
+    "pagina": 24,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "encabezado_con_hijos",
+    "reglas": []
+  },
+  {
+    "articulo": "55",
+    "linea": 1365,
+    "pagina": 24,
+    "marcador": "1.-",
+    "literal": "d.1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1103,
+      1104
+    ]
+  },
+  {
+    "articulo": "55",
+    "linea": 1371,
+    "pagina": 24,
+    "marcador": "2.-",
+    "literal": "d.2",
+    "estado": "encabezado_con_hijos",
+    "reglas": []
+  },
+  {
+    "articulo": "55",
+    "linea": 1374,
+    "pagina": 24,
+    "marcador": "i.",
+    "literal": "d.2.i",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1098
+    ]
+  },
+  {
+    "articulo": "55",
+    "linea": 1377,
+    "pagina": 24,
+    "marcador": "ii.",
+    "literal": "d.2.ii",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1099
+    ]
+  },
+  {
+    "articulo": "55",
+    "linea": 1379,
+    "pagina": 24,
+    "marcador": "iii.",
+    "literal": "d.2.iii",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1100
+    ]
+  },
+  {
+    "articulo": "55",
+    "linea": 1381,
+    "pagina": 24,
+    "marcador": "iv.",
+    "literal": "d.2.iv",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1101
+    ]
+  },
+  {
+    "articulo": "55",
+    "linea": 1384,
+    "pagina": 24,
+    "marcador": "v.",
+    "literal": "d.2.v",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1102
+    ]
+  },
+  {
+    "articulo": "58",
+    "linea": 1437,
+    "pagina": 25,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1320,
+      1324
+    ]
+  },
+  {
+    "articulo": "58",
+    "linea": 1441,
+    "pagina": 25,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1321
+    ]
+  },
+  {
+    "articulo": "58",
+    "linea": 1445,
+    "pagina": 25,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1322
+    ]
+  },
+  {
+    "articulo": "58",
+    "linea": 1450,
+    "pagina": 25,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1323
+    ]
+  },
+  {
+    "articulo": "59",
+    "linea": 1464,
+    "pagina": 26,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "encabezado_con_hijos",
+    "reglas": []
+  },
+  {
+    "articulo": "59",
+    "linea": 1466,
+    "pagina": 26,
+    "marcador": "1.",
+    "literal": "a.1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1325
+    ]
+  },
+  {
+    "articulo": "59",
+    "linea": 1470,
+    "pagina": 26,
+    "marcador": "2.",
+    "literal": "a.2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1326
+    ]
+  },
+  {
+    "articulo": "59",
+    "linea": 1476,
+    "pagina": 26,
+    "marcador": "3.",
+    "literal": "a.3",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1327
+    ]
+  },
+  {
+    "articulo": "59",
+    "linea": 1480,
+    "pagina": 26,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1328,
+      1329
+    ]
+  },
+  {
+    "articulo": "61",
+    "linea": 1503,
+    "pagina": 26,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1330
+    ]
+  },
+  {
+    "articulo": "61",
+    "linea": 1504,
+    "pagina": 26,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "continuacion_referencia",
+    "reglas": []
+  },
+  {
+    "articulo": "61",
+    "linea": 1508,
+    "pagina": 26,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1331,
+      1332,
+      1333
+    ]
+  },
+  {
+    "articulo": "61",
+    "linea": 1520,
+    "pagina": 27,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1334,
+      1335,
+      1336
+    ]
+  },
+  {
+    "articulo": "61",
+    "linea": 1531,
+    "pagina": 27,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1337
+    ]
+  },
+  {
+    "articulo": "61",
+    "linea": 1547,
+    "pagina": 27,
+    "marcador": "1.",
+    "literal": "1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1338
+    ]
+  },
+  {
+    "articulo": "61",
+    "linea": 1549,
+    "pagina": 27,
+    "marcador": "2.",
+    "literal": "2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1339
+    ]
+  },
+  {
+    "articulo": "61",
+    "linea": 1551,
+    "pagina": 27,
+    "marcador": "3.",
+    "literal": "3",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1340
+    ]
+  },
+  {
+    "articulo": "61",
+    "linea": 1553,
+    "pagina": 27,
+    "marcador": "4.",
+    "literal": "4",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1341
+    ]
+  },
+  {
+    "articulo": "61",
+    "linea": 1556,
+    "pagina": 27,
+    "marcador": "5.",
+    "literal": "5",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1342
+    ]
+  },
+  {
+    "articulo": "65",
+    "linea": 1608,
+    "pagina": 28,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1105
+    ]
+  },
+  {
+    "articulo": "65",
+    "linea": 1615,
+    "pagina": 28,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1106
+    ]
+  },
+  {
+    "articulo": "65",
+    "linea": 1618,
+    "pagina": 28,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1109
+    ]
+  },
+  {
+    "articulo": "65",
+    "linea": 1625,
+    "pagina": 28,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1107
+    ]
+  },
+  {
+    "articulo": "65",
+    "linea": 1634,
+    "pagina": 29,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1108
+    ]
+  },
+  {
+    "articulo": "66",
+    "linea": 1650,
+    "pagina": 29,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1110
+    ]
+  },
+  {
+    "articulo": "66",
+    "linea": 1653,
+    "pagina": 29,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1111,
+      1113
+    ]
+  },
+  {
+    "articulo": "66",
+    "linea": 1657,
+    "pagina": 29,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1112,
+      1114
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1672,
+    "pagina": 29,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1115
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1681,
+    "pagina": 29,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "encabezado_con_hijos",
+    "reglas": []
+  },
+  {
+    "articulo": "67",
+    "linea": 1685,
+    "pagina": 29,
+    "marcador": "1.",
+    "literal": "b.1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1116
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1695,
+    "pagina": 30,
+    "marcador": "2.",
+    "literal": "b.2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1117
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1704,
+    "pagina": 30,
+    "marcador": "3.",
+    "literal": "b.3",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1118,
+      1119,
+      1120,
+      1121,
+      1122,
+      1123,
+      1124
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1714,
+    "pagina": 30,
+    "marcador": "i.",
+    "literal": "b.3.i",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1119
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1718,
+    "pagina": 30,
+    "marcador": "ii.",
+    "literal": "b.3.ii",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1120
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1721,
+    "pagina": 30,
+    "marcador": "iii.",
+    "literal": "b.3.iii",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1121
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1724,
+    "pagina": 30,
+    "marcador": "iv.",
+    "literal": "b.3.iv",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1122
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1728,
+    "pagina": 30,
+    "marcador": "v.",
+    "literal": "b.3.v",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1123
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1733,
+    "pagina": 30,
+    "marcador": "vi.",
+    "literal": "b.3.vi",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1124
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1745,
+    "pagina": 30,
+    "marcador": "4.",
+    "literal": "b.4",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1125
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1755,
+    "pagina": 31,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "encabezado_con_hijos",
+    "reglas": []
+  },
+  {
+    "articulo": "67",
+    "linea": 1758,
+    "pagina": 31,
+    "marcador": "1.",
+    "literal": "c.1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1126
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1760,
+    "pagina": 31,
+    "marcador": "2.",
+    "literal": "c.2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1127
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1762,
+    "pagina": 31,
+    "marcador": "3.",
+    "literal": "c.3",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1128
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1764,
+    "pagina": 31,
+    "marcador": "4.",
+    "literal": "c.4",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1129
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1766,
+    "pagina": 31,
+    "marcador": "5.",
+    "literal": "c.5",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1130
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1768,
+    "pagina": 31,
+    "marcador": "6.",
+    "literal": "c.6",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1131
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1773,
+    "pagina": 31,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1132
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1784,
+    "pagina": 31,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1133
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1791,
+    "pagina": 31,
+    "marcador": "f)",
+    "literal": "f",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1134
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1797,
+    "pagina": 31,
+    "marcador": "g)",
+    "literal": "g",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1135
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1802,
+    "pagina": 31,
+    "marcador": "h)",
+    "literal": "h",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1136
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1812,
+    "pagina": 32,
+    "marcador": "i)",
+    "literal": "i",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1139
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1820,
+    "pagina": 32,
+    "marcador": "j)",
+    "literal": "j",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1140
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1824,
+    "pagina": 32,
+    "marcador": "k)",
+    "literal": "k",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1141
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1835,
+    "pagina": 32,
+    "marcador": "l)",
+    "literal": "l",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1142
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1849,
+    "pagina": 32,
+    "marcador": "m)",
+    "literal": "m",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1137
+    ]
+  },
+  {
+    "articulo": "67",
+    "linea": 1857,
+    "pagina": 32,
+    "marcador": "n)",
+    "literal": "n",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1143
+    ]
+  },
+  {
+    "articulo": "68",
+    "linea": 1872,
+    "pagina": 33,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1144
+    ]
+  },
+  {
+    "articulo": "68",
+    "linea": 1879,
+    "pagina": 33,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1145
+    ]
+  },
+  {
+    "articulo": "68",
+    "linea": 1884,
+    "pagina": 33,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1146,
+      1158,
+      1159
+    ]
+  },
+  {
+    "articulo": "68",
+    "linea": 1901,
+    "pagina": 33,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1147
+    ]
+  },
+  {
+    "articulo": "68",
+    "linea": 1907,
+    "pagina": 33,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "encabezado_con_hijos",
+    "reglas": []
+  },
+  {
+    "articulo": "68",
+    "linea": 1912,
+    "pagina": 33,
+    "marcador": "1)",
+    "literal": "e.1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1148
+    ]
+  },
+  {
+    "articulo": "68",
+    "linea": 1915,
+    "pagina": 33,
+    "marcador": "2)",
+    "literal": "e.2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1149
+    ]
+  },
+  {
+    "articulo": "68",
+    "linea": 1920,
+    "pagina": 33,
+    "marcador": "3)",
+    "literal": "e.3",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1150
+    ]
+  },
+  {
+    "articulo": "68",
+    "linea": 1923,
+    "pagina": 33,
+    "marcador": "f)",
+    "literal": "f",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1151
+    ]
+  },
+  {
+    "articulo": "68",
+    "linea": 1931,
+    "pagina": 34,
+    "marcador": "g)",
+    "literal": "g",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1152
+    ]
+  },
+  {
+    "articulo": "68",
+    "linea": 1935,
+    "pagina": 34,
+    "marcador": "h)",
+    "literal": "h",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1153
+    ]
+  },
+  {
+    "articulo": "68",
+    "linea": 1945,
+    "pagina": 34,
+    "marcador": "i)",
+    "literal": "i",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1154
+    ]
+  },
+  {
+    "articulo": "68",
+    "linea": 1953,
+    "pagina": 34,
+    "marcador": "j)",
+    "literal": "j",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1155
+    ]
+  },
+  {
+    "articulo": "68",
+    "linea": 1957,
+    "pagina": 34,
+    "marcador": "k)",
+    "literal": "k",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1156
+    ]
+  },
+  {
+    "articulo": "72",
+    "linea": 2028,
+    "pagina": 35,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1343
+    ]
+  },
+  {
+    "articulo": "72",
+    "linea": 2031,
+    "pagina": 35,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1344
+    ]
+  },
+  {
+    "articulo": "72",
+    "linea": 2035,
+    "pagina": 35,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1345
+    ]
+  },
+  {
+    "articulo": "75",
+    "linea": 2091,
+    "pagina": 36,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1346
+    ]
+  },
+  {
+    "articulo": "75",
+    "linea": 2094,
+    "pagina": 36,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1347
+    ]
+  },
+  {
+    "articulo": "75",
+    "linea": 2098,
+    "pagina": 36,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1348
+    ]
+  },
+  {
+    "articulo": "78",
+    "linea": 2147,
+    "pagina": 37,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1160
+    ]
+  },
+  {
+    "articulo": "78",
+    "linea": 2151,
+    "pagina": 37,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1161
+    ]
+  },
+  {
+    "articulo": "78",
+    "linea": 2161,
+    "pagina": 37,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1162
+    ]
+  },
+  {
+    "articulo": "78",
+    "linea": 2167,
+    "pagina": 38,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1163
+    ]
+  },
+  {
+    "articulo": "81",
+    "linea": 2259,
+    "pagina": 39,
+    "marcador": "1)",
+    "literal": "1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1164
+    ]
+  },
+  {
+    "articulo": "81",
+    "linea": 2261,
+    "pagina": 39,
+    "marcador": "2)",
+    "literal": "2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1165
+    ]
+  },
+  {
+    "articulo": "81",
+    "linea": 2268,
+    "pagina": 39,
+    "marcador": "3)",
+    "literal": "3",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1166
+    ]
+  },
+  {
+    "articulo": "81",
+    "linea": 2270,
+    "pagina": 39,
+    "marcador": "4)",
+    "literal": "4",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1167
+    ]
+  },
+  {
+    "articulo": "81",
+    "linea": 2274,
+    "pagina": 39,
+    "marcador": "5)",
+    "literal": "5",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1168
+    ]
+  },
+  {
+    "articulo": "81",
+    "linea": 2278,
+    "pagina": 39,
+    "marcador": "6)",
+    "literal": "6",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1169
+    ]
+  },
+  {
+    "articulo": "83",
+    "linea": 2322,
+    "pagina": 40,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1171
+    ]
+  },
+  {
+    "articulo": "83",
+    "linea": 2324,
+    "pagina": 40,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1172,
+      1350
+    ]
+  },
+  {
+    "articulo": "83",
+    "linea": 2332,
+    "pagina": 40,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1173
+    ]
+  },
+  {
+    "articulo": "83",
+    "linea": 2336,
+    "pagina": 40,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1174
+    ]
+  },
+  {
+    "articulo": "83",
+    "linea": 2338,
+    "pagina": 40,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1175
+    ]
+  },
+  {
+    "articulo": "83",
+    "linea": 2340,
+    "pagina": 40,
+    "marcador": "f)",
+    "literal": "f",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1176
+    ]
+  },
+  {
+    "articulo": "83",
+    "linea": 2342,
+    "pagina": 40,
+    "marcador": "g)",
+    "literal": "g",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1177
+    ]
+  },
+  {
+    "articulo": "83",
+    "linea": 2345,
+    "pagina": 41,
+    "marcador": "h)",
+    "literal": "h",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1349
+    ]
+  },
+  {
+    "articulo": "84",
+    "linea": 2364,
+    "pagina": 41,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1178
+    ]
+  },
+  {
+    "articulo": "84",
+    "linea": 2366,
+    "pagina": 41,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1179
+    ]
+  },
+  {
+    "articulo": "84",
+    "linea": 2368,
+    "pagina": 41,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1180
+    ]
+  },
+  {
+    "articulo": "84",
+    "linea": 2370,
+    "pagina": 41,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1181
+    ]
+  },
+  {
+    "articulo": "84",
+    "linea": 2372,
+    "pagina": 41,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1182
+    ]
+  },
+  {
+    "articulo": "84",
+    "linea": 2374,
+    "pagina": 41,
+    "marcador": "f)",
+    "literal": "f",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1183
+    ]
+  },
+  {
+    "articulo": "85",
+    "linea": 2388,
+    "pagina": 41,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1184
+    ]
+  },
+  {
+    "articulo": "85",
+    "linea": 2390,
+    "pagina": 41,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1185
+    ]
+  },
+  {
+    "articulo": "85",
+    "linea": 2395,
+    "pagina": 41,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1194
+    ]
+  },
+  {
+    "articulo": "85",
+    "linea": 2398,
+    "pagina": 41,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1186
+    ]
+  },
+  {
+    "articulo": "85",
+    "linea": 2401,
+    "pagina": 42,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1187
+    ]
+  },
+  {
+    "articulo": "85",
+    "linea": 2404,
+    "pagina": 42,
+    "marcador": "f)",
+    "literal": "f",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1188
+    ]
+  },
+  {
+    "articulo": "85",
+    "linea": 2406,
+    "pagina": 42,
+    "marcador": "g)",
+    "literal": "g",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1189
+    ]
+  },
+  {
+    "articulo": "85",
+    "linea": 2408,
+    "pagina": 42,
+    "marcador": "h)",
+    "literal": "h",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1190
+    ]
+  },
+  {
+    "articulo": "85",
+    "linea": 2410,
+    "pagina": 42,
+    "marcador": "i)",
+    "literal": "i",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1195
+    ]
+  },
+  {
+    "articulo": "85",
+    "linea": 2413,
+    "pagina": 42,
+    "marcador": "j)",
+    "literal": "j",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1196
+    ]
+  },
+  {
+    "articulo": "85",
+    "linea": 2416,
+    "pagina": 42,
+    "marcador": "k)",
+    "literal": "k",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1191
+    ]
+  },
+  {
+    "articulo": "85",
+    "linea": 2418,
+    "pagina": 42,
+    "marcador": "l)",
+    "literal": "l",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1192
+    ]
+  },
+  {
+    "articulo": "86",
+    "linea": 2436,
+    "pagina": 42,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1197
+    ]
+  },
+  {
+    "articulo": "86",
+    "linea": 2438,
+    "pagina": 42,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1198
+    ]
+  },
+  {
+    "articulo": "86",
+    "linea": 2442,
+    "pagina": 42,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1199
+    ]
+  },
+  {
+    "articulo": "86",
+    "linea": 2446,
+    "pagina": 42,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1200
+    ]
+  },
+  {
+    "articulo": "86",
+    "linea": 2448,
+    "pagina": 42,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1209
+    ]
+  },
+  {
+    "articulo": "86",
+    "linea": 2451,
+    "pagina": 42,
+    "marcador": "f)",
+    "literal": "f",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1201
+    ]
+  },
+  {
+    "articulo": "86",
+    "linea": 2453,
+    "pagina": 42,
+    "marcador": "g)",
+    "literal": "g",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1202
+    ]
+  },
+  {
+    "articulo": "86",
+    "linea": 2455,
+    "pagina": 42,
+    "marcador": "h)",
+    "literal": "h",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1203
+    ]
+  },
+  {
+    "articulo": "86",
+    "linea": 2458,
+    "pagina": 43,
+    "marcador": "i)",
+    "literal": "i",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1204
+    ]
+  },
+  {
+    "articulo": "86",
+    "linea": 2461,
+    "pagina": 43,
+    "marcador": "j)",
+    "literal": "j",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1205
+    ]
+  },
+  {
+    "articulo": "86",
+    "linea": 2463,
+    "pagina": 43,
+    "marcador": "k)",
+    "literal": "k",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1206
+    ]
+  },
+  {
+    "articulo": "86",
+    "linea": 2465,
+    "pagina": 43,
+    "marcador": "l)",
+    "literal": "l",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1207
+    ]
+  },
+  {
+    "articulo": "106",
+    "linea": 2751,
+    "pagina": 47,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1352
+    ]
+  },
+  {
+    "articulo": "106",
+    "linea": 2754,
+    "pagina": 48,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1353
+    ]
+  },
+  {
+    "articulo": "106",
+    "linea": 2756,
+    "pagina": 48,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1354
+    ]
+  },
+  {
+    "articulo": "107",
+    "linea": 2771,
+    "pagina": 48,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1355
+    ]
+  },
+  {
+    "articulo": "107",
+    "linea": 2773,
+    "pagina": 48,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1356
+    ]
+  },
+  {
+    "articulo": "107",
+    "linea": 2775,
+    "pagina": 48,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1357
+    ]
+  },
+  {
+    "articulo": "107",
+    "linea": 2777,
+    "pagina": 48,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1358
+    ]
+  },
+  {
+    "articulo": "107",
+    "linea": 2780,
+    "pagina": 48,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1359
+    ]
+  },
+  {
+    "articulo": "107",
+    "linea": 2782,
+    "pagina": 48,
+    "marcador": "f)",
+    "literal": "f",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1360
+    ]
+  },
+  {
+    "articulo": "115",
+    "linea": 2941,
+    "pagina": 51,
+    "marcador": "1)",
+    "literal": "1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1361
+    ]
+  },
+  {
+    "articulo": "115",
+    "linea": 2943,
+    "pagina": 51,
+    "marcador": "2)",
+    "literal": "2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1362
+    ]
+  },
+  {
+    "articulo": "115",
+    "linea": 2947,
+    "pagina": 51,
+    "marcador": "3)",
+    "literal": "3",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1363
+    ]
+  },
+  {
+    "articulo": "115",
+    "linea": 2950,
+    "pagina": 51,
+    "marcador": "4)",
+    "literal": "4",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1364
+    ]
+  },
+  {
+    "articulo": "115",
+    "linea": 2952,
+    "pagina": 51,
+    "marcador": "5)",
+    "literal": "5",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1365
+    ]
+  },
+  {
+    "articulo": "119",
+    "linea": 3014,
+    "pagina": 52,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1367
+    ]
+  },
+  {
+    "articulo": "119",
+    "linea": 3018,
+    "pagina": 52,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1368
+    ]
+  },
+  {
+    "articulo": "119",
+    "linea": 3022,
+    "pagina": 52,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1369
+    ]
+  },
+  {
+    "articulo": "119",
+    "linea": 3026,
+    "pagina": 52,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1370
+    ]
+  },
+  {
+    "articulo": "120",
+    "linea": 3039,
+    "pagina": 52,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1210
+    ]
+  },
+  {
+    "articulo": "120",
+    "linea": 3044,
+    "pagina": 53,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1211
+    ]
+  },
+  {
+    "articulo": "120",
+    "linea": 3048,
+    "pagina": 53,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1212
+    ]
+  },
+  {
+    "articulo": "120",
+    "linea": 3052,
+    "pagina": 53,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1213
+    ]
+  },
+  {
+    "articulo": "120",
+    "linea": 3055,
+    "pagina": 53,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1214
+    ]
+  },
+  {
+    "articulo": "120",
+    "linea": 3060,
+    "pagina": 53,
+    "marcador": "f)",
+    "literal": "f",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1215
+    ]
+  },
+  {
+    "articulo": "120",
+    "linea": 3062,
+    "pagina": 53,
+    "marcador": "g)",
+    "literal": "g",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1216
+    ]
+  },
+  {
+    "articulo": "120",
+    "linea": 3064,
+    "pagina": 53,
+    "marcador": "h)",
+    "literal": "h",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1218
+    ]
+  },
+  {
+    "articulo": "120",
+    "linea": 3066,
+    "pagina": 53,
+    "marcador": "i)",
+    "literal": "i",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1219
+    ]
+  },
+  {
+    "articulo": "121",
+    "linea": 3080,
+    "pagina": 53,
+    "marcador": "1)",
+    "literal": "1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1220
+    ]
+  },
+  {
+    "articulo": "121",
+    "linea": 3085,
+    "pagina": 53,
+    "marcador": "2)",
+    "literal": "2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1221
+    ]
+  },
+  {
+    "articulo": "121",
+    "linea": 3089,
+    "pagina": 53,
+    "marcador": "3)",
+    "literal": "3",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1222
+    ]
+  },
+  {
+    "articulo": "121",
+    "linea": 3101,
+    "pagina": 54,
+    "marcador": "4)",
+    "literal": "4",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1223
+    ]
+  },
+  {
+    "articulo": "121",
+    "linea": 3105,
+    "pagina": 54,
+    "marcador": "5)",
+    "literal": "5",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1224
+    ]
+  },
+  {
+    "articulo": "121",
+    "linea": 3114,
+    "pagina": 54,
+    "marcador": "6)",
+    "literal": "6",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1225
+    ]
+  },
+  {
+    "articulo": "121",
+    "linea": 3118,
+    "pagina": 54,
+    "marcador": "7)",
+    "literal": "7",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1226
+    ]
+  },
+  {
+    "articulo": "121",
+    "linea": 3121,
+    "pagina": 54,
+    "marcador": "8)",
+    "literal": "8",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1227
+    ]
+  },
+  {
+    "articulo": "121",
+    "linea": 3125,
+    "pagina": 54,
+    "marcador": "9)",
+    "literal": "9",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1228
+    ]
+  },
+  {
+    "articulo": "121",
+    "linea": 3128,
+    "pagina": 54,
+    "marcador": "10)",
+    "literal": "10",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1229
+    ]
+  },
+  {
+    "articulo": "121",
+    "linea": 3131,
+    "pagina": 54,
+    "marcador": "11)",
+    "literal": "11",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1230
+    ]
+  },
+  {
+    "articulo": "121",
+    "linea": 3136,
+    "pagina": 54,
+    "marcador": "12)",
+    "literal": "12",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1231
+    ]
+  },
+  {
+    "articulo": "122",
+    "linea": 3163,
+    "pagina": 55,
+    "marcador": "1)",
+    "literal": "1",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1234
+    ]
+  },
+  {
+    "articulo": "122",
+    "linea": 3171,
+    "pagina": 55,
+    "marcador": "2)",
+    "literal": "2",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1235
+    ]
+  },
+  {
+    "articulo": "122",
+    "linea": 3175,
+    "pagina": 55,
+    "marcador": "3)",
+    "literal": "3",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1236
+    ]
+  },
+  {
+    "articulo": "122",
+    "linea": 3182,
+    "pagina": 55,
+    "marcador": "4)",
+    "literal": "4",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1237
+    ]
+  },
+  {
+    "articulo": "122",
+    "linea": 3189,
+    "pagina": 55,
+    "marcador": "5)",
+    "literal": "5",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1238
+    ]
+  },
+  {
+    "articulo": "123",
+    "linea": 3201,
+    "pagina": 55,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1239
+    ]
+  },
+  {
+    "articulo": "123",
+    "linea": 3204,
+    "pagina": 55,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1240
+    ]
+  },
+  {
+    "articulo": "123",
+    "linea": 3207,
+    "pagina": 55,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1241
+    ]
+  },
+  {
+    "articulo": "123",
+    "linea": 3210,
+    "pagina": 55,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1242
+    ]
+  },
+  {
+    "articulo": "123",
+    "linea": 3214,
+    "pagina": 55,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1243
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3224,
+    "pagina": 56,
+    "marcador": "1.-",
+    "literal": "1",
+    "estado": "encabezado_con_hijos",
+    "reglas": []
+  },
+  {
+    "articulo": "124",
+    "linea": 3226,
+    "pagina": 56,
+    "marcador": "a)",
+    "literal": "1.a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1244
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3229,
+    "pagina": 56,
+    "marcador": "b)",
+    "literal": "1.b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1252
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3232,
+    "pagina": 56,
+    "marcador": "c)",
+    "literal": "1.c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1245
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3235,
+    "pagina": 56,
+    "marcador": "d)",
+    "literal": "1.d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1246
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3238,
+    "pagina": 56,
+    "marcador": "e)",
+    "literal": "1.e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1247
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3242,
+    "pagina": 56,
+    "marcador": "f)",
+    "literal": "1.f",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1248
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3245,
+    "pagina": 56,
+    "marcador": "g)",
+    "literal": "1.g",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1249
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3250,
+    "pagina": 56,
+    "marcador": "h)",
+    "literal": "1.h",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1250
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3253,
+    "pagina": 56,
+    "marcador": "i)",
+    "literal": "1.i",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1251
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3257,
+    "pagina": 56,
+    "marcador": "2.-",
+    "literal": "2",
+    "estado": "encabezado_con_hijos",
+    "reglas": []
+  },
+  {
+    "articulo": "124",
+    "linea": 3259,
+    "pagina": 56,
+    "marcador": "a)",
+    "literal": "2.a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1253
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3263,
+    "pagina": 56,
+    "marcador": "b)",
+    "literal": "2.b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1258
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3268,
+    "pagina": 56,
+    "marcador": "c)",
+    "literal": "2.c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1254
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3270,
+    "pagina": 56,
+    "marcador": "d)",
+    "literal": "2.d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1255
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3273,
+    "pagina": 57,
+    "marcador": "e)",
+    "literal": "2.e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1256
+    ]
+  },
+  {
+    "articulo": "124",
+    "linea": 3277,
+    "pagina": 57,
+    "marcador": "f)",
+    "literal": "2.f",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1257
+    ]
+  },
+  {
+    "articulo": "125",
+    "linea": 3287,
+    "pagina": 57,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1259
+    ]
+  },
+  {
+    "articulo": "125",
+    "linea": 3290,
+    "pagina": 57,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1260
+    ]
+  },
+  {
+    "articulo": "125",
+    "linea": 3295,
+    "pagina": 57,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1261
+    ]
+  },
+  {
+    "articulo": "125",
+    "linea": 3298,
+    "pagina": 57,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1262
+    ]
+  },
+  {
+    "articulo": "125",
+    "linea": 3302,
+    "pagina": 57,
+    "marcador": "e)",
+    "literal": "e",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1263
+    ]
+  },
+  {
+    "articulo": "125",
+    "linea": 3305,
+    "pagina": 57,
+    "marcador": "f)",
+    "literal": "f",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1264
+    ]
+  },
+  {
+    "articulo": "125",
+    "linea": 3308,
+    "pagina": 57,
+    "marcador": "g)",
+    "literal": "g",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1265
+    ]
+  },
+  {
+    "articulo": "125",
+    "linea": 3310,
+    "pagina": 57,
+    "marcador": "h)",
+    "literal": "h",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1266
+    ]
+  },
+  {
+    "articulo": "125",
+    "linea": 3312,
+    "pagina": 57,
+    "marcador": "i)",
+    "literal": "i",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1267
+    ]
+  },
+  {
+    "articulo": "126",
+    "linea": 3325,
+    "pagina": 57,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1371
+    ]
+  },
+  {
+    "articulo": "126",
+    "linea": 3327,
+    "pagina": 57,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1372
+    ]
+  },
+  {
+    "articulo": "126",
+    "linea": 3331,
+    "pagina": 58,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1373
+    ]
+  },
+  {
+    "articulo": "126",
+    "linea": 3333,
+    "pagina": 58,
+    "marcador": "d)",
+    "literal": "d",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1374
+    ]
+  },
+  {
+    "articulo": "129",
+    "linea": 3383,
+    "pagina": 58,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1375
+    ]
+  },
+  {
+    "articulo": "129",
+    "linea": 3386,
+    "pagina": 58,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1376
+    ]
+  },
+  {
+    "articulo": "129",
+    "linea": 3388,
+    "pagina": 58,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1377
+    ]
+  },
+  {
+    "articulo": "137",
+    "linea": 3496,
+    "pagina": 60,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1378
+    ]
+  },
+  {
+    "articulo": "137",
+    "linea": 3498,
+    "pagina": 60,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1379
+    ]
+  },
+  {
+    "articulo": "137",
+    "linea": 3501,
+    "pagina": 60,
+    "marcador": "c)",
+    "literal": "c",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1380,
+      1381
+    ]
+  },
+  {
+    "articulo": "147",
+    "linea": 3627,
+    "pagina": 63,
+    "marcador": "a)",
+    "literal": "a",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1384
+    ]
+  },
+  {
+    "articulo": "147",
+    "linea": 3637,
+    "pagina": 63,
+    "marcador": "b)",
+    "literal": "b",
+    "estado": "modelo_vinculado",
+    "reglas": [
+      1385
+    ]
+  }
+]

@@ -62,6 +62,8 @@ El [barrido referencial final](fuentes/reglamentos-barrido-final.md) identifica 
 
 El [barrido RAC 3–23](fuentes/reglamentos-rac-3-23.md) incorpora los primeros 21 artículos pendientes del reglamento del Código y tres comparaciones de responsabilidad y compensación.
 
+La [formalización ampliada de los reglamentos](fuentes/reglamentos-formalizacion.md) incorpora reglas deductivas y comprobaciones de los 210 identificadores no derogados ni controvertidos en el inventario; incluye consultas encadenadas entre reglamentos. No certifica la vigencia ni una interpretación completa de cada cláusula.
+
 ## Uso
 
 Importe `CodigoTributario` para consultar el articulado y evaluar los supuestos de un artículo. `ct` identifica artículos del Código. Para una disposición reproducida de otro decreto, use su número de decreto y su número de artículo. El ordinal de una cláusula empieza en uno y sigue el orden de los bloques de ese artículo en la edición. `partesDocumento` conserva el orden físico de la transcripción, incluidos las rúbricas y los materiales de la edición que rodean el articulado. [Estructura de la edición](CodigoTributario/TextoEstructura.lean)
